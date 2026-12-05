@@ -1,30 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0f">
-  <title>FRAME — Stories worth staying for</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1117">
+<title>FRAME — Sunshine Through the Rain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar glass">
-    <a class="brand" href="#" aria-label="FRAME home"><span class="brand-mark">F</span><span>FRAME</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#browse">Discover</a><a class="nav-link" href="#my-list">My List</a></nav>
-    <div class="top-actions"><button class="icon-btn" id="search-toggle" aria-label="Search">⌕</button><div class="search-wrap" id="search-wrap"><input id="search-input" type="search" placeholder="Search titles..." aria-label="Search titles"></div><button class="profile-button" id="profile-button"><span class="avatar" id="avatar">G</span><span class="profile-label" id="profile-label">Guest</span><span class="chevron">⌄</span></button></div>
-  </header>
-  <main id="home">
-    <section class="hero"><div class="hero-art"></div><div class="hero-shade"></div><div class="hero-content"><div class="eyebrow"><span class="eyebrow-line"></span> A FRAME FEATURE</div><p class="hero-kicker">A LITTLE WONDER GOES A LONG WAY</p><h1>Big Buck<br><em>Bunny.</em></h1><div class="hero-meta"><span class="rating">★ 8.0</span><span>2008</span><span>10 min</span><span class="tag">Animation</span><span class="tag">Short film</span></div><p class="hero-description">A gentle giant finds his peaceful afternoon interrupted by three mischievous forest creatures. A charming animated short from the Blender Foundation.</p><div class="hero-buttons"><button class="primary-btn" id="hero-play"><span>▶</span> Watch now</button><button class="secondary-btn glass" id="hero-details">More information <span>↗</span></button></div><div class="license-note">Demo title · Creative Commons Attribution 3.0</div></div><div class="hero-index"><span>01</span><span class="index-line"></span><span>01</span></div></section>
-    <section class="content-section" id="browse"><div class="section-heading"><div><p class="section-overline">HANDPICKED FOR YOU</p><h2>Now showing</h2></div><span class="section-count">01 TITLE</span></div><article class="title-card glass" id="title-card"><div class="poster-wrap"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Sunlit forest" class="poster"><span class="poster-label">FEATURED</span></div><div class="title-info"><div class="title-topline"><span class="tiny-category">SHORT FILM</span><span class="runtime">10 MIN</span></div><h3>Big Buck Bunny</h3><p class="title-subtitle">A Blender Foundation film</p><p class="title-copy">A peaceful forest, a kind-hearted giant rabbit, and a trio of troublemakers. A delightful animated short to settle in with.</p><div class="card-actions"><button class="small-play" id="card-play">▶ Play</button><button class="round-action" id="watchlist-button" aria-label="Add to My List">＋</button><span class="list-feedback" id="list-feedback"></span></div></div></article><div class="empty-row" id="search-empty" hidden>No titles match your search yet.</div></section>
-    <section class="continue-section" id="my-list"><div class="section-heading"><div><p class="section-overline">YOUR SPACE</p><h2>My List</h2></div></div><div class="my-list-panel glass" id="my-list-panel"><span class="list-icon">＋</span><div><strong>Your watchlist starts here</strong><p>Save a title and it will appear in your personal list.</p></div></div></section>
-  </main>
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">F</span><span>FRAME</span></a><span>Stories worth staying for.</span><span class="footer-right">Prototype experience · 2026</span></footer>
-  <div class="modal-backdrop" id="auth-modal" hidden><section class="modal glass" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="modal-close" data-close="auth-modal" aria-label="Close">×</button><div class="modal-brand"><span class="brand-mark">F</span></div><p class="section-overline">WELCOME TO FRAME</p><h2 id="auth-title">Your space for stories.</h2><p class="modal-copy">This prototype uses a local demo session. No account is created and no password is sent to a server.</p><form id="login-form"><label for="display-name">What should we call you?</label><input id="display-name" type="text" maxlength="24" placeholder="Your name" required><button class="primary-btn full-btn" type="submit">Continue <span>→</span></button></form><p class="demo-hint">Demo sign-in · No password required</p></section></div>
-  <div class="modal-backdrop" id="details-modal" hidden><section class="modal glass details-modal" role="dialog" aria-modal="true" aria-labelledby="details-title"><button class="modal-close" data-close="details-modal" aria-label="Close">×</button><p class="section-overline">TITLE DETAILS</p><h2 id="details-title">Big Buck Bunny</h2><p class="modal-copy">2008 · 10 minutes · Animation · Short film</p><p class="details-description">Big Buck Bunny is a short animated film created by the Blender Institute. It follows a giant rabbit whose peaceful day in the forest is interrupted by three mischievous rodents.</p><p class="license-note">Film by the Blender Foundation. Distributed under Creative Commons Attribution 3.0.</p><button class="primary-btn full-btn" id="details-play">▶ Watch now</button></section></div>
-  <div class="player-backdrop" id="player-modal" hidden><section class="player-shell" role="dialog" aria-modal="true" aria-label="Video player"><div class="player-top"><div><span class="player-brand">FRAME</span><span class="player-divider">/</span><span>Big Buck Bunny</span></div><button class="player-close" id="player-close" aria-label="Close player">×</button></div><video id="video" controls playsinline preload="metadata" poster="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="player-caption"><span>BIG BUCK BUNNY</span><span>Demo stream · External sample video</span></div></section></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div><script src="app.js"></script>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar glass">
+<a class="brand" href="#home" aria-label="FRAME home"><span class="brand-mark">F</span><span>FRAME</span></a>
+<nav class="desktop-nav"><a class="nav-link active" href="#home">Home</a><a class="nav-link" href="#episodes">Episodes</a><a class="nav-link" href="#my-list">My List</a></nav>
+<div class="top-actions"><button class="icon-btn" id="search-toggle" aria-label="Search">⌕</button><div class="search-wrap" id="search-wrap"><input id="search-input" type="search" placeholder="Search episodes..." aria-label="Search episodes"></div><button class="theme-toggle glass" id="theme-toggle" aria-label="Switch to light mode" title="Switch theme"><span id="theme-icon">☼</span></button><button class="profile-button" id="profile-button"><span class="avatar" id="avatar">G</span><span class="profile-label" id="profile-label">Guest</span><span class="chevron">⌄</span></button></div>
+</header>
+<main id="home">
+<section class="hero"><div class="hero-art"></div><div class="hero-shade"></div><div class="hero-content">
+<div class="eyebrow"><span class="eyebrow-line"></span> A FRAME FEATURE</div><p class="hero-kicker">SOMEWHERE BETWEEN SUNSHINE AND RAIN</p><h1>Sunshine<br><em>Through the Rain.</em></h1>
+<div class="hero-meta"><span class="rating">★ 9.2 <small>MDL*</small></span><span>2026</span><span>24 Episodes</span><span class="tag">Youth</span><span class="tag">Romance</span><span class="tag">Drama</span></div>
+<p class="hero-description">Two biology students begin as rivals in the race for a scholarship. As they face family struggles and personal storms, they slowly become each other's safe place.</p>
+<div class="hero-buttons"><a class="primary-btn" href="https://www.netflix.com/title/83112494" target="_blank" rel="noopener noreferrer"><span>▶</span> Watch officially <span class="external-mark">↗</span></a><button class="secondary-btn glass" id="hero-details">More information <span>↗</span></button></div>
+<div class="license-note">*Approximate MyDramaList rating · ratings may change</div></div><div class="hero-index"><span>01</span><span class="index-line"></span><span>01</span></div></section>
+
+<section class="content-section" id="browse"><div class="section-heading"><div><p class="section-overline">THE STORY</p><h2>Meet the leads</h2></div><span class="section-count">CHINA · 2026</span></div>
+<div class="lead-grid">
+<article class="lead-card glass"><img src="https://q3.itc.cn/q_70/images01/20251209/9b6282b7d10f4d39ac9a471692310ccd.jpeg" alt="Zheng Yu portrayed by Yang Chaoyue" loading="lazy"><div><p class="section-overline">YANG CHAOYUE</p><h3>Zheng Yu</h3><p>A determined biology student carrying heavy family responsibilities while working toward a scholarship.</p></div></article>
+<article class="lead-card glass"><img src="https://m.media-amazon.com/images/M/MV5BMGEzYWEzM2QtMWJhYy00NTYtM2ZiMjA2NGZjZmU5XkEyXkFqcGc%40._V1_QL75_UX582_.jpg" alt="Promotional still from Sunshine Through the Rain" loading="lazy"><div><p class="section-overline">DONG SICHENG · WINWIN</p><h3>Chen Yanzhou</h3><p>A reserved student whose unexpected return turns Zheng Yu's academic life upside down.</p></div></article>
+</div>
+</section>
+
+<section class="content-section episode-section" id="episodes"><div class="section-heading"><div><p class="section-overline">SEASON ONE</p><h2>Episodes</h2></div><span class="section-count">24 EPISODES</span></div>
+<p class="section-intro">Choose an episode to open the show's official streaming listing. FRAME is a fan-made prototype and does not host the drama files.</p>
+<div class="episode-grid" id="episode-grid"></div>
+</section>
+
+<section class="continue-section" id="my-list"><div class="section-heading"><div><p class="section-overline">YOUR SPACE</p><h2>My List</h2></div></div><div class="my-list-panel glass" id="my-list-panel"><span class="list-icon">＋</span><div><strong>Your watchlist starts here</strong><p>Save this drama and it will appear in your personal list.</p></div></div></section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">F</span><span>FRAME</span></a><span>Stories worth staying for.</span><span class="footer-right">Fan-made prototype · Not affiliated with the series</span></footer>
+
+<div class="modal-backdrop" id="auth-modal" hidden><section class="modal glass" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="modal-close" data-close="auth-modal" aria-label="Close">×</button><div class="modal-brand"><span class="brand-mark">F</span></div><p class="section-overline">WELCOME TO FRAME</p><h2 id="auth-title">Your space for stories.</h2><p class="modal-copy">This prototype uses a local demo session. No account is created and no password is sent to a server.</p><form id="login-form"><label for="display-name">What should we call you?</label><input id="display-name" type="text" maxlength="24" placeholder="Your name" required><button class="primary-btn full-btn" type="submit">Continue <span>→</span></button></form><p class="demo-hint">Demo sign-in · No password required</p></section></div>
+<div class="modal-backdrop" id="details-modal" hidden><section class="modal glass details-modal" role="dialog" aria-modal="true" aria-labelledby="details-title"><button class="modal-close" data-close="details-modal" aria-label="Close">×</button><p class="section-overline">SERIES DETAILS</p><h2 id="details-title">Sunshine Through the Rain</h2><p class="modal-copy">今天是太阳雨 · China · 2026 · 24 episodes · Youth / Romance / Drama</p><p class="details-description">Zheng Yu, a determined biology student under family financial pressure, sees returning student Chen Yanzhou as a rival. As they work toward their goals, they begin to understand each other's struggles and become a source of strength for one another.</p><p class="license-note">Starring Yang Chaoyue and Dong Sicheng (WINWIN). Directed by Mao De Shu.</p><a class="primary-btn full-btn" href="https://www.netflix.com/title/83112494" target="_blank" rel="noopener noreferrer">Open official listing ↗</a></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
 </body></html>
