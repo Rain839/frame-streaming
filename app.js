@@ -99,7 +99,7 @@ function playEpisode(number){
   }
   const wrap=$("youtube-frame-wrap");
   wrap.classList.toggle("vertical-short",!isVimeo&&videoId==="wlIigLIQ6I0");
-  wrap.innerHTML='<div class="player-tap-zone left" aria-label="Double tap to rewind 10 seconds"></div><div class="player-tap-zone right" aria-label="Double tap to forward 10 seconds"></div><div class="player-status" id="player-status" aria-live="polite"></div>';
+  wrap.innerHTML='<div class="player-interaction-layer" id="player-interaction-layer"><div class="player-tap-zone left" aria-label="Double tap to rewind 10 seconds"></div><div class="player-tap-zone right" aria-label="Double tap to forward 10 seconds"></div></div><div class="player-status" id="player-status" aria-live="polite"></div>';
   const frame=document.createElement("iframe");
   frame.id="frame-video-iframe";
   frame.title="FRAME episode "+number+" video player";
@@ -123,19 +123,19 @@ function playEpisode(number){
     }
   }).catch(()=>setPlayerStatus("Player controls could not load"));
   $("speed-select").value="1";
+  const layer=$("player-interaction-layer");
   const zones=wrap.querySelectorAll(".player-tap-zone");
   zones.forEach(zone=>zone.addEventListener("pointerup",()=>{
-    if(holdTimer||holdBoost)return;
+    if(holdBoost)return;
+    clearTimeout(holdTimer);holdTimer=null;
     const now=Date.now();
-    if(now-lastTap<320){seekBy(zone.classList.contains("right")?10:-10);lastTap=0}
+    if(now-lastTap<350){seekBy(zone.classList.contains("right")?10:-10);lastTap=0}
     else lastTap=now;
   }));
-  wrap.addEventListener("pointerdown",e=>{
-    if(e.target.closest(".player-tap-zone")||e.target===frame)startHoldBoost(e);
-  });
-  wrap.addEventListener("pointerup",stopHoldBoost);
-  wrap.addEventListener("pointercancel",stopHoldBoost);
-  wrap.addEventListener("pointerleave",stopHoldBoost);
+  layer.addEventListener("pointerdown",startHoldBoost);
+  layer.addEventListener("pointerup",stopHoldBoost);
+  layer.addEventListener("pointercancel",stopHoldBoost);
+  layer.addEventListener("pointerleave",stopHoldBoost);
   $("fullscreen-button").onclick=async()=>{
     try{
       if(!document.fullscreenElement)await wrap.requestFullscreen();
