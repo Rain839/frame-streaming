@@ -24,7 +24,7 @@
 
 
 <section class="content-section episode-section" id="episodes"><div class="section-heading"><div><p class="section-overline">SEASON ONE</p><h2>Episodes</h2></div><span class="section-count">24 EPISODES</span></div>
-<p class="section-intro">Choose an episode to play a video you have uploaded to YouTube and are authorized to distribute. Add its video ID in app.js to enable playback.</p>
+
 <div class="episode-grid" id="episode-grid"></div><div class="empty-row" id="episode-empty" hidden>No episodes match your search.</div>
 </section>
 
@@ -37,7 +37,8 @@
 <div class="player-backdrop" id="player-modal" hidden>
 <section class="player-shell glass" role="dialog" aria-modal="true" aria-labelledby="player-title">
 <div class="player-top"><div><span class="player-brand">FRAME</span><span class="player-divider">/</span><span id="player-title">Episode player</span></div><button class="player-close" data-close="player-modal" aria-label="Close player">×</button></div>
-<div class="youtube-frame-wrap" id="youtube-frame-wrap"><div class="player-placeholder"><strong>FRAME PLAYER</strong><span>Select an episode with an authorized video ID to begin.</span></div></div>
+<div class="youtube-frame-wrap" id="youtube-frame-wrap"></div>
+<div class="player-controls" id="player-controls" hidden><label for="speed-select">Speed</label><select id="speed-select" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button id="fullscreen-button" type="button">⛶ Fullscreen</button><span class="player-control-hint">Double-tap sides: ±10s · Hold 2s in fullscreen: 2×</span></div>
 <div class="player-caption"><span>YOUTUBE PLAYER</span><a id="youtube-watch-link" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
 </section></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
