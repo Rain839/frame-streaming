@@ -7,7 +7,7 @@ const OFFICIAL_URL = "https://www.netflix.com/ph/title/83112494";
 // Add only YouTube video IDs for videos you created or are authorized to distribute.
 // Example format: EPISODE_VIDEOS[1] = "dQw4w9WgXcQ";
 const EPISODE_VIDEOS = {
-  1: { provider: "vimeo", id: "1252890578", hash: "160920924f" }, 2: "", 3: "", 4: "", 5: "", 6: "",
+  1: { provider: "vimeo", id: "1252925809" }, 2: "", 3: "", 4: "", 5: "", 6: "",
   7: "", 8: "", 9: "", 10: "", 11: "", 12: "",
   13: "", 14: "", 15: "", 16: "", 17: "", 18: "",
   19: "", 20: "", 21: "", 22: "", 23: "", 24: "wlIigLIQ6I0"
@@ -174,13 +174,12 @@ document.addEventListener("fullscreenchange",()=>{
 $("speed-select").addEventListener("change",event=>setSpeed(event.target.value));
 function filterEpisodes(query){const q=query.trim().toLowerCase();let visible=0;document.querySelectorAll(".episode-card").forEach(card=>{const show=!q||card.dataset.search.includes(q);card.hidden=!show;if(show)visible++});$("episode-empty").hidden=visible>0}
 function search(){const q=$("search-input").value.trim().toLowerCase();filterEpisodes(q);if(q&&!SHOW.name.toLowerCase().includes(q)&&!q.includes("episode"))toast("No matching drama or episode title")}
-$("profile-button").addEventListener("click",()=>{if(user()){if(confirm("Log out of this demo session?")){localStorage.removeItem(USER_KEY);renderUser();toast("You are now logged out")}}else openModal("auth-modal")});
 $("login-form").addEventListener("submit",e=>{e.preventDefault();const name=$("display-name").value.trim();if(!name)return;localStorage.setItem(USER_KEY,JSON.stringify({name}));renderUser();closeModal("auth-modal");$("login-form").reset();toast("Welcome to FRAME, "+name)});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
 document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",e=>{if(e.target===backdrop)backdrop.hidden=true}));
 $("hero-details").addEventListener("click",()=>openModal("details-modal"));
-$("watch-now-button").addEventListener("click",()=>playEpisode(1));
-$("details-play-button").addEventListener("click",()=>{closeModal("details-modal");playEpisode(1)});
+$("watch-now-button").addEventListener("click",()=>location.href="episode-01.html");
+$("details-play-button").addEventListener("click",()=>location.href="episode-01.html");
 $("watchlist-button").addEventListener("click",toggleList);
 $("search-toggle").addEventListener("click",()=>{$("search-wrap").classList.toggle("open");if($("search-wrap").classList.contains("open"))$("search-input").focus()});
 $("search-input").addEventListener("input",search);
