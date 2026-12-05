@@ -38,3 +38,14 @@ html[data-theme="light"] .poster-label{color:#fff}
 @media(max-width:700px){.lead-grid{grid-template-columns:1fr}.lead-card{min-height:155px}.lead-card img{min-height:155px}.lead-card>div{padding:13px}.lead-card h3{font-size:17px}.episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.episode-card{padding:12px;gap:9px}.episode-number{width:31px;height:31px;flex-basis:31px}.theme-toggle{width:31px;height:31px}}
 
 .empty-row{margin-top:12px;padding:16px 18px;border:1px dashed var(--glass-border);border-radius:14px;color:var(--muted-ink);font-size:12px;background:var(--soft-surface)}
+
+/* YouTube episode player */
+.episode-card{width:100%;font:inherit;cursor:pointer}
+.youtube-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050708;display:grid;place-items:center}
+.youtube-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#aeb8b1;text-align:center;padding:24px}
+.player-placeholder strong{font:800 13px Manrope,sans-serif;letter-spacing:.2em;color:#e3ebe5}
+.player-placeholder span{font-size:11px;line-height:1.6}
+.player-caption a{color:#d5e2da;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="light"] .player-shell{background:#101714;color:#edf2ef}
+@media(max-width:700px){.player-backdrop{padding:10px}.player-shell{border-radius:13px}.player-top{height:48px;padding:0 13px}.player-caption{padding:12px 13px}}
