@@ -75,3 +75,5 @@ html[data-theme="light"] .player-shell{background:#101714;color:#edf2ef}
 .player-interaction-layer{position:absolute;z-index:3;inset:0;touch-action:pan-y}
 .player-tap-zone{z-index:4}
 .youtube-frame-wrap.is-fullscreen .player-interaction-layer{position:absolute;inset:0}
+
+.profile-button{text-decoration:none}.avatar{background-size:cover;background-position:center;overflow:hidden}
