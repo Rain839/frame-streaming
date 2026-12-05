@@ -45,7 +45,7 @@
     setMessage(authMessage, "Creating account…");
     const email = $("auth-email").value.trim(), password = $("auth-password").value, display_name = $("auth-name").value.trim();
     if (!display_name) { setMessage(authMessage, "Enter a display name before creating an account."); return; }
-    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name } } });
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name }, emailRedirectTo: "https://rain839.github.io/frame-streaming/profile.html" } });
     if (error) { setMessage(authMessage, error.message); return; }
     if (!data.session) setMessage(authMessage, "Check your email for the verification link, then sign in.");
     else await refresh();
