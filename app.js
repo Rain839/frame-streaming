@@ -26,131 +26,152 @@ function closeModal(id){
     stopHoldBoost();
     if(activePlayer){try{activePlayer.destroy?.()}catch{} activePlayer=null}
     $("youtube-frame-wrap").classList.remove("vertical-short","is-fullscreen");
-    $("youtube-frame-wrap").innerHTML="";
+    $("youtube-frame-wrap").replaceChildren();
     $("youtube-watch-link").href="#";
     $("player-controls").hidden=true;
+    if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});
   }
 }
-
 function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(THEME_KEY,theme);const light=theme==="light";$("theme-icon").textContent=light?"☾":"☼";$("theme-toggle").setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");$("theme-toggle").title=light?"Switch to dark mode":"Switch to light mode";document.querySelector('meta[name="theme-color"]').content=light?"#edf2ef":"#0b1117"}
 $("theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 applyTheme(localStorage.getItem(THEME_KEY)||"dark");
 function renderEpisodes(){const grid=$("episode-grid");grid.innerHTML="";for(let n=1;n<=24;n++){const button=document.createElement("button");const hasVideo=Boolean(EPISODE_VIDEOS[n]);button.type="button";button.className="episode-card glass";button.dataset.search=("episode "+n+" sunshine through the rain").toLowerCase();button.innerHTML='<span class="episode-number">'+String(n).padStart(2,"0")+'</span><span><strong>Episode '+n+'</strong><small>'+(hasVideo?"Play on FRAME":"Video not added yet")+'</small></span><span class="episode-arrow">'+(hasVideo?"▶":"＋")+'</span>';button.addEventListener("click",()=>playEpisode(n));grid.appendChild(button)}}
-let activePlayer=null, activeProvider="", holdTimer=null, holdBoost=false, holdPointer=null, lastTap=0, apiPromises={};
+let activePlayer=null, activeProvider="", holdTimer=null, holdBoost=false, lastTapAt=0, apiPromises={};
+function playerStatus(message){
+  const status=$("player-status");
+  if(status)status.textContent=message;
+}
 function loadPlayerApi(provider){
   if(apiPromises[provider])return apiPromises[provider];
   apiPromises[provider]=new Promise((resolve,reject)=>{
     if(provider==="youtube"&&window.YT?.Player){resolve();return}
     if(provider==="vimeo"&&window.Vimeo?.Player){resolve();return}
     const script=document.createElement("script");
-    script.src=provider==="youtube"?"https://www.youtube.com/iframe_api":"https://player.vimeo.com/api/player.js";
     script.async=true;
     if(provider==="youtube"){
+      script.src="https://www.youtube.com/iframe_api";
       const previous=window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady=()=>{previous?.();resolve()};
-    }else{script.onload=resolve;script.onerror=reject}
+      window.onYouTubeIframeAPIReady=()=>{if(typeof previous==="function")previous();resolve()};
+    }else{
+      script.src="https://player.vimeo.com/api/player.js";
+      script.onload=resolve;script.onerror=reject;
+    }
     document.head.appendChild(script);
-    setTimeout(()=>{if(provider==="vimeo"&&window.Vimeo?.Player)resolve();else if(provider==="youtube"&&window.YT?.Player)resolve()},8000);
+    setTimeout(()=>{if((provider==="youtube"&&window.YT?.Player)||(provider==="vimeo"&&window.Vimeo?.Player))resolve();},10000);
   });
   return apiPromises[provider];
 }
-function setPlayerStatus(message){$("player-status").textContent=message}
 function setSpeed(value){
   if(!activePlayer)return;
   const speed=Number(value);
-  if(activeProvider==="youtube")activePlayer.setPlaybackRate(speed);
-  else activePlayer.setPlaybackRate(speed).catch(()=>{});
+  if(activeProvider==="youtube"){
+    activePlayer.setPlaybackRate(speed);
+    playerStatus("Playback speed: "+speed+"×");
+  }else{
+    activePlayer.setPlaybackRate(speed).then(()=>playerStatus("Playback speed: "+speed+"×")).catch(()=>playerStatus("This video does not support that speed"));
+  }
   $("speed-select").value=String(speed);
-  setPlayerStatus(speed===2?"2× speed":speed+"× speed");
 }
 function seekBy(seconds){
   if(!activePlayer)return;
   if(activeProvider==="youtube"){
-    const now=activePlayer.getCurrentTime?.()||0;
-    const duration=activePlayer.getDuration?.()||Infinity;
-    activePlayer.seekTo(Math.max(0,Math.min(duration,now+seconds)),true);
+    const current=activePlayer.getCurrentTime?.()||0;
+    const duration=activePlayer.getDuration?.()||Number.MAX_SAFE_INTEGER;
+    activePlayer.seekTo(Math.max(0,Math.min(duration,current+seconds)),true);
   }else{
-    activePlayer.getCurrentTime().then(now=>activePlayer.getDuration().then(duration=>activePlayer.setCurrentTime(Math.max(0,Math.min(duration,now+seconds))))).catch(()=>{});
+    activePlayer.getCurrentTime().then(current=>activePlayer.getDuration().then(duration=>activePlayer.setCurrentTime(Math.max(0,Math.min(duration,current+seconds))))).catch(()=>{});
   }
-  setPlayerStatus(seconds>0?"+10 seconds":"−10 seconds");
+  playerStatus(seconds>0?"+10 seconds":"−10 seconds");
 }
 function stopHoldBoost(){
-  clearTimeout(holdTimer);holdTimer=null;
+  if(holdTimer)clearTimeout(holdTimer);
+  holdTimer=null;
   if(holdBoost){holdBoost=false;setSpeed(1)}
-  holdPointer=null;
 }
-function startHoldBoost(event){
+function startHoldBoost(){
   if(!document.fullscreenElement)return;
-  holdPointer=event.pointerId;
-  clearTimeout(holdTimer);
+  if(holdTimer)clearTimeout(holdTimer);
   holdTimer=setTimeout(()=>{holdBoost=true;setSpeed(2)},2000);
 }
 function playEpisode(number){
+  stopHoldBoost();
+  if(activePlayer){try{activePlayer.destroy?.()}catch{} activePlayer=null}
   const source=EPISODE_VIDEOS[number]||"";
   const isVimeo=Boolean(source&&typeof source==="object"&&source.provider==="vimeo");
   const videoId=String(isVimeo?source.id:source).trim();
-  const valid=isVimeo?/^\\d+$/.test(videoId)&&/^[a-f0-9]+$/i.test(source.hash||""):/^[a-zA-Z0-9_-]{11}$/.test(videoId);
-  if(!valid){
-    $("player-title").textContent="Episode "+number;
-    $("youtube-frame-wrap").classList.remove("vertical-short");
-    $("youtube-frame-wrap").innerHTML="<div class=\\"player-placeholder\\"><strong>EPISODE NOT CONFIGURED</strong><span>This episode is not available yet.</span></div>";
-    $("player-controls").hidden=true;$("youtube-watch-link").href="#";
-    openModal("player-modal");return;
-  }
+  const valid=isVimeo?/^\d+$/.test(videoId)&&/^[a-f0-9]+$/i.test(source.hash||""):/^[a-zA-Z0-9_-]{11}$/.test(videoId);
   const wrap=$("youtube-frame-wrap");
+  $("player-title").textContent="Episode "+number;
+  wrap.classList.remove("vertical-short");
+  $("youtube-watch-link").href="#";
+  $("player-controls").hidden=true;
+  if(!valid){
+    wrap.innerHTML='<div class="player-placeholder"><strong>EPISODE NOT AVAILABLE</strong></div>';
+    openModal("player-modal");
+    return;
+  }
   wrap.classList.toggle("vertical-short",!isVimeo&&videoId==="wlIigLIQ6I0");
-  wrap.innerHTML='<div class="player-interaction-layer" id="player-interaction-layer"><div class="player-tap-zone left" aria-label="Double tap to rewind 10 seconds"></div><div class="player-tap-zone right" aria-label="Double tap to forward 10 seconds"></div></div><div class="player-status" id="player-status" aria-live="polite"></div>';
+  wrap.innerHTML='<div class="player-interaction-layer"><div class="player-tap-zone left" aria-label="Double tap to rewind 10 seconds"></div><div class="player-tap-zone right" aria-label="Double tap to forward 10 seconds"></div></div><div class="player-status" id="player-status" aria-live="polite"></div>';
   const frame=document.createElement("iframe");
   frame.id="frame-video-iframe";
   frame.title="FRAME episode "+number+" video player";
   frame.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";
-  frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.allowFullscreen=true;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
   frame.loading="eager";
-  if(isVimeo)frame.src="https://player.vimeo.com/video/"+encodeURIComponent(videoId)+"?h="+encodeURIComponent(source.hash)+"&autoplay=1&playsinline=1&controls=0";
-  else frame.src="https://www.youtube.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&playsinline=1&rel=0&controls=0&enablejsapi=1";
+  frame.src=isVimeo
+    ?"https://player.vimeo.com/video/"+encodeURIComponent(videoId)+"?h="+encodeURIComponent(source.hash)+"&autoplay=1&playsinline=1&controls=0"
+    :"https://www.youtube.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&playsinline=1&rel=0&controls=0&enablejsapi=1";
   wrap.prepend(frame);
-  $("player-title").textContent="Episode "+number;
-  $("youtube-watch-link").href=isVimeo?"https://vimeo.com/"+encodeURIComponent(videoId)+"/"+encodeURIComponent(source.hash):"https://www.youtube.com/watch?v="+encodeURIComponent(videoId);
+  $("youtube-watch-link").href=isVimeo
+    ?"https://vimeo.com/"+encodeURIComponent(videoId)+"/"+encodeURIComponent(source.hash)
+    :"https://www.youtube.com/watch?v="+encodeURIComponent(videoId);
   $("youtube-watch-link").textContent=isVimeo?"Open on Vimeo ↗":"Open on YouTube ↗";
   $("player-controls").hidden=false;
-  activePlayer=null;activeProvider=isVimeo?"vimeo":"youtube";
+  $("speed-select").value="1";
+  activeProvider=isVimeo?"vimeo":"youtube";
   loadPlayerApi(activeProvider).then(()=>{
     if(isVimeo){
       activePlayer=new Vimeo.Player(frame);
-      activePlayer.ready().then(()=>setPlayerStatus("Ready")).catch(()=>setPlayerStatus("Player controls unavailable"));
-    }else{
-      activePlayer=new YT.Player(frame,{events:{onReady:()=>setPlayerStatus("Ready"),onError:()=>setPlayerStatus("Playback error")}});
+      return activePlayer.ready();
     }
-  }).catch(()=>setPlayerStatus("Player controls could not load"));
-  $("speed-select").value="1";
-  const layer=$("player-interaction-layer");
-  const zones=wrap.querySelectorAll(".player-tap-zone");
-  zones.forEach(zone=>zone.addEventListener("pointerup",()=>{
-    if(holdBoost)return;
-    clearTimeout(holdTimer);holdTimer=null;
-    const now=Date.now();
-    if(now-lastTap<350){seekBy(zone.classList.contains("right")?10:-10);lastTap=0}
-    else lastTap=now;
-  }));
+    return new Promise(resolve=>{
+      activePlayer=new YT.Player(frame,{events:{onReady:resolve,onError:()=>playerStatus("Playback error")}});
+    });
+  }).then(()=>playerStatus("Ready")).catch(()=>playerStatus("Player controls could not load"));
+  const layer=wrap.querySelector(".player-interaction-layer");
+  let lastTap=0;
+  wrap.querySelectorAll(".player-tap-zone").forEach(zone=>{
+    zone.addEventListener("pointerup",()=>{
+      const now=Date.now();
+      if(now-lastTap<350){
+        seekBy(zone.classList.contains("right")?10:-10);
+        lastTap=0;
+      }else lastTap=now;
+    });
+  });
   layer.addEventListener("pointerdown",startHoldBoost);
   layer.addEventListener("pointerup",stopHoldBoost);
   layer.addEventListener("pointercancel",stopHoldBoost);
   layer.addEventListener("pointerleave",stopHoldBoost);
-  $("fullscreen-button").onclick=async()=>{
-    try{
-      if(!document.fullscreenElement)await wrap.requestFullscreen();
-      else await document.exitFullscreen();
-    }catch{setPlayerStatus("Fullscreen is not available in this browser")}
-  };
   openModal("player-modal");
 }
+$("fullscreen-button").addEventListener("click",async()=>{
+  const wrap=$("youtube-frame-wrap");
+  try{
+    if(!document.fullscreenElement){
+      if(wrap.requestFullscreen)await wrap.requestFullscreen();
+      else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();
+      else playerStatus("Fullscreen is not supported in this browser");
+    }else await document.exitFullscreen();
+  }catch{playerStatus("Fullscreen is not available in this browser")}
+});
 document.addEventListener("fullscreenchange",()=>{
   const full=Boolean(document.fullscreenElement);
-  $("youtube-frame-wrap")?.classList.toggle("is-fullscreen",full);
+  $("youtube-frame-wrap").classList.toggle("is-fullscreen",full);
   if(!full)stopHoldBoost();
 });
-$("speed-select").addEventListener("change",e=>setSpeed(e.target.value));
-
+$("speed-select").addEventListener("change",event=>setSpeed(event.target.value));
 function filterEpisodes(query){const q=query.trim().toLowerCase();let visible=0;document.querySelectorAll(".episode-card").forEach(card=>{const show=!q||card.dataset.search.includes(q);card.hidden=!show;if(show)visible++});$("episode-empty").hidden=visible>0}
 function search(){const q=$("search-input").value.trim().toLowerCase();filterEpisodes(q);if(q&&!SHOW.name.toLowerCase().includes(q)&&!q.includes("episode"))toast("No matching drama or episode title")}
 $("profile-button").addEventListener("click",()=>{if(user()){if(confirm("Log out of this demo session?")){localStorage.removeItem(USER_KEY);renderUser();toast("You are now logged out")}}else openModal("auth-modal")});
