@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 const USER_KEY = "frame_demo_user";
 const LIST_KEY = "frame_demo_list";
 const THEME_KEY = "frame_theme";
-const SHOW = {id:"sunshine-through-the-rain",name:"Sunshine Through the Rain",image:"https://resize-image.vocus.cc/resize?norotation=true&quality=80&sign=deWkjP1xoHgLqAI3D2Qpuwjkf5k-eU0brLLloR9x2ZM&url=https%3A%2F%2Fimages.vocus.cc%2F9bac9e97-d7c6-4e4d-83c4-ab26bcd378b0.jpg&width=500"};
+const SHOW = {id:"sunshine-through-the-rain",name:"Sunshine Through the Rain",image:"https://static.tvmaze.com/uploads/images/medium_portrait/649/1624368.jpg"};
 const OFFICIAL_URL = "https://www.netflix.com/ph/title/83112494";
 // Add only YouTube video IDs for videos you created or are authorized to distribute.
 // Example format: EPISODE_VIDEOS[1] = "dQw4w9WgXcQ";
