@@ -25,7 +25,37 @@ function applyTheme(theme){document.documentElement.dataset.theme=theme;localSto
 $("theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 applyTheme(localStorage.getItem(THEME_KEY)||"dark");
 function renderEpisodes(){const grid=$("episode-grid");grid.innerHTML="";for(let n=1;n<=24;n++){const button=document.createElement("button");const hasVideo=Boolean(EPISODE_VIDEOS[n]);button.type="button";button.className="episode-card glass";button.dataset.search=("episode "+n+" sunshine through the rain").toLowerCase();button.innerHTML='<span class="episode-number">'+String(n).padStart(2,"0")+'</span><span><strong>Episode '+n+'</strong><small>'+(hasVideo?"Play on FRAME":"Video not added yet")+'</small></span><span class="episode-arrow">'+(hasVideo?"▶":"＋")+'</span>';button.addEventListener("click",()=>playEpisode(n));grid.appendChild(button)}}
-function playEpisode(number){const source=EPISODE_VIDEOS[number]||"";const isVimeo=Boolean(source&&typeof source==="object"&&source.provider==="vimeo");const videoId=String(isVimeo?source.id:source).trim();const valid=isVimeo?/^\\d+$/.test(videoId)&&/^[a-f0-9]+$/i.test(source.hash||""):/^[a-zA-Z0-9_-]{11}$/.test(videoId);if(!valid){$("player-title").textContent="Episode "+number;$("youtube-frame-wrap").classList.remove("vertical-short");$("youtube-frame-wrap").innerHTML="<div class=\\"player-placeholder\\"><strong>EPISODE NOT CONFIGURED</strong><span>Add an authorized video source for this episode in app.js, then refresh FRAME.</span></div>";$("youtube-watch-link").href="#";openModal("player-modal");return}const wrap=$("youtube-frame-wrap");wrap.classList.toggle("vertical-short",!isVimeo&&videoId==="wlIigLIQ6I0");const frame=document.createElement("iframe");frame.src=isVimeo?"https://player.vimeo.com/video/"+encodeURIComponent(videoId)+"?h="+encodeURIComponent(source.hash)+"&autoplay=1&playsinline=1":"https://www.youtube.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&playsinline=1&rel=0";frame.title="FRAME episode "+number+" video player";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";frame.loading="eager";wrap.replaceChildren(frame);$("player-title").textContent="Episode "+number;$("youtube-watch-link").href=isVimeo?"https://vimeo.com/"+encodeURIComponent(videoId):"https://www.youtube.com/watch?v="+encodeURIComponent(videoId);openModal("player-modal")}
+function playEpisode(number){
+  const source=EPISODE_VIDEOS[number]||"";
+  const isVimeo=Boolean(source&&typeof source==="object"&&source.provider==="vimeo");
+  const videoId=String(isVimeo?source.id:source).trim();
+  const valid=isVimeo?/^\d+$/.test(videoId)&&/^[a-f0-9]+$/i.test(source.hash||""):/^[a-zA-Z0-9_-]{11}$/.test(videoId);
+  if(!valid){
+    $("player-title").textContent="Episode "+number;
+    $("youtube-frame-wrap").classList.remove("vertical-short");
+    $("youtube-frame-wrap").innerHTML="<div class=\"player-placeholder\"><strong>EPISODE NOT CONFIGURED</strong><span>Add an authorized video source for this episode in app.js, then refresh FRAME.</span></div>";
+    $("youtube-watch-link").href="#";
+    openModal("player-modal");
+    return;
+  }
+  const wrap=$("youtube-frame-wrap");
+  wrap.classList.toggle("vertical-short",!isVimeo&&videoId==="wlIigLIQ6I0");
+  const frame=document.createElement("iframe");
+  frame.src=isVimeo
+    ?"https://player.vimeo.com/video/"+encodeURIComponent(videoId)+"?h="+encodeURIComponent(source.hash)+"&autoplay=1&playsinline=1"
+    :"https://www.youtube.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&playsinline=1&rel=0";
+  frame.title="FRAME episode "+number+" video player";
+  frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  frame.allowFullscreen=true;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.loading="eager";
+  wrap.replaceChildren(frame);
+  $("player-title").textContent="Episode "+number;
+  $("youtube-watch-link").href=isVimeo
+    ?"https://vimeo.com/"+encodeURIComponent(videoId)+"/"+encodeURIComponent(source.hash)
+    :"https://www.youtube.com/watch?v="+encodeURIComponent(videoId);
+  openModal("player-modal");
+}
 function filterEpisodes(query){const q=query.trim().toLowerCase();let visible=0;document.querySelectorAll(".episode-card").forEach(card=>{const show=!q||card.dataset.search.includes(q);card.hidden=!show;if(show)visible++});$("episode-empty").hidden=visible>0}
 function search(){const q=$("search-input").value.trim().toLowerCase();filterEpisodes(q);if(q&&!SHOW.name.toLowerCase().includes(q)&&!q.includes("episode"))toast("No matching drama or episode title")}
 $("profile-button").addEventListener("click",()=>{if(user()){if(confirm("Log out of this demo session?")){localStorage.removeItem(USER_KEY);renderUser();toast("You are now logged out")}}else openModal("auth-modal")});
