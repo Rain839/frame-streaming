@@ -2,8 +2,8 @@ const $ = (id) => document.getElementById(id);
 const USER_KEY = "frame_demo_user";
 const LIST_KEY = "frame_demo_list";
 const THEME_KEY = "frame_theme";
-const SHOW = {id:"sunshine-through-the-rain",name:"Sunshine Through the Rain",image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=500&q=80"};
-const OFFICIAL_URL = "https://www.netflix.com/title/83112494";
+const SHOW = {id:"sunshine-through-the-rain",name:"Sunshine Through the Rain",image:"https://resize-image.vocus.cc/resize?norotation=true&quality=80&sign=deWkjP1xoHgLqAI3D2Qpuwjkf5k-eU0brLLloR9x2ZM&url=https%3A%2F%2Fimages.vocus.cc%2F9bac9e97-d7c6-4e4d-83c4-ab26bcd378b0.jpg&width=500"};
+const OFFICIAL_URL = "https://www.netflix.com/ph/title/83112494";
 let toastTimer;
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
 function user(){try{return JSON.parse(localStorage.getItem(USER_KEY))}catch{return null}}
@@ -16,7 +16,7 @@ function closeModal(id){$(id).hidden=true}
 function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(THEME_KEY,theme);const light=theme==="light";$("theme-icon").textContent=light?"☾":"☼";$("theme-toggle").setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");$("theme-toggle").title=light?"Switch to dark mode":"Switch to light mode";document.querySelector('meta[name="theme-color"]').content=light?"#edf2ef":"#0b1117"}
 $("theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 applyTheme(localStorage.getItem(THEME_KEY)||"dark");
-function renderEpisodes(){const grid=$("episode-grid");grid.innerHTML="";for(let n=1;n<=24;n++){const a=document.createElement("a");a.className="episode-card glass";a.href=OFFICIAL_URL;a.target="_blank";a.rel="noopener noreferrer";a.dataset.search=("episode "+n+" sunshine through the rain").toLowerCase();a.innerHTML='<span class="episode-number">'+String(n).padStart(2,"0")+'</span><span><strong>Episode '+n+'</strong><small>Open official listing</small></span><span class="episode-arrow">↗</span>';grid.appendChild(a)}}
+function renderEpisodes(){const grid=$("episode-grid");grid.innerHTML="";for(let n=1;n<=24;n++){const a=document.createElement("a");a.className="episode-card glass";a.href=OFFICIAL_URL;a.target="_blank";a.rel="noopener noreferrer";a.dataset.search=("episode "+n+" sunshine through the rain").toLowerCase();a.innerHTML='<span class="episode-number">'+String(n).padStart(2,"0")+'</span><span><strong>Episode '+n+'</strong><small>Open Netflix listing</small></span><span class="episode-arrow">↗</span>';grid.appendChild(a)}}
 function filterEpisodes(query){const q=query.trim().toLowerCase();let visible=0;document.querySelectorAll(".episode-card").forEach(card=>{const show=!q||card.dataset.search.includes(q);card.hidden=!show;if(show)visible++});$("episode-empty").hidden=visible>0}
 function search(){const q=$("search-input").value.trim().toLowerCase();filterEpisodes(q);if(q&&!SHOW.name.toLowerCase().includes(q)&&!q.includes("episode"))toast("No matching drama or episode title")}
 $("profile-button").addEventListener("click",()=>{if(user()){if(confirm("Log out of this demo session?")){localStorage.removeItem(USER_KEY);renderUser();toast("You are now logged out")}}else openModal("auth-modal")});
