@@ -47,7 +47,17 @@
       .select("display_name,bio,avatar_path,banner_path").eq("id", id).maybeSingle();
     if (error) { $("public-profile-status").textContent = "Could not load this profile: " + error.message; return; }
     if (!data) { $("public-profile-status").textContent = "This FRAME profile could not be found."; return; }
-    $("public-name").textContent = data.display_name || "FRAME User";
+    const publicName = $("public-name");
+    publicName.textContent = data.display_name || "FRAME User";
+    publicName.querySelectorAll(".frame-admin-badge").forEach(node => node.remove());
+    const { data: isAdmin, error: roleError } = await supabase.rpc("frame_user_is_admin", { target_user_id: id });
+    if (!roleError && isAdmin === true) {
+      const badge = document.createElement("span");
+      badge.className = "frame-admin-badge";
+      badge.textContent = "ADMIN";
+      badge.setAttribute("aria-label", "FRAME administrator");
+      publicName.insertAdjacentElement("afterend", badge);
+    }
     $("public-bio").textContent = data.bio || "";
     const avatar = publicUrl("avatars", data.avatar_path);
     if (avatar) $("public-avatar").src = avatar; else { $("public-avatar").removeAttribute("src"); $("public-avatar").alt = "No profile picture"; }
