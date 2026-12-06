@@ -4,7 +4,7 @@
   if (!supabase) { $("auth-message").textContent = "Could not connect to FRAME services. Refresh and try again."; return; }
   let currentUser = null, profile = null, avatarFile = null, bannerFile = null;
   const authMessage = $("auth-message"), message = $("message");
-  const setMessage = (el, text) => { el.textContent = text; };
+  const setMessage = (el, text) => { if (el) el.textContent = text; };
   const validImage = (file, limit) => {
     const allowed = ["image/gif","image/png","image/jpeg","image/webp"];
     if (!allowed.includes(file.type)) throw new Error("Choose a GIF, PNG, JPG, or WebP image.");
@@ -26,7 +26,28 @@
     const { data: roleData } = await supabase.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
     $("admin-entry").hidden = roleData?.role !== "admin";
   }
+  async function showPublicProfile(id) {
+    $("auth-panel").hidden = true; $("profile-panel").hidden = true;
+    const panel = $("public-profile-panel"); panel.hidden = false;
+    $("public-profile-status").textContent = "Loading profile…";
+    const { data, error } = await supabase.from("profiles")
+      .select("display_name,bio,avatar_path,banner_path").eq("id", id).maybeSingle();
+    if (error) { $("public-profile-status").textContent = "Could not load this profile: " + error.message; return; }
+    if (!data) { $("public-profile-status").textContent = "This FRAME profile could not be found."; return; }
+    $("public-name").textContent = data.display_name || "FRAME User";
+    $("public-bio").textContent = data.bio || "";
+    const avatar = publicUrl("avatars", data.avatar_path);
+    if (avatar) $("public-avatar").src = avatar; else { $("public-avatar").removeAttribute("src"); $("public-avatar").alt = "No profile picture"; }
+    $("public-cover").style.backgroundImage = data.banner_path ? 'url("' + publicUrl("banners", data.banner_path) + '")' : "";
+    $("public-profile-status").textContent = "";
+    document.title = (data.display_name || "FRAME User") + " — FRAME";
+    $("profile-main-title").textContent = data.display_name || "FRAME User";
+  }
   async function refresh() {
+    if (new URLSearchParams(location.search).has("id")) {
+      await showPublicProfile(new URLSearchParams(location.search).get("id"));
+      return;
+    }
     const { data: { session } } = await supabase.auth.getSession();
     if (session?.user) {
       try { await loadProfile(session.user); }
@@ -86,6 +107,9 @@
       avatarFile = null; bannerFile = null; await loadProfile(currentUser); setMessage(message, "Profile saved to your FRAME account.");
     } catch (err) { setMessage(message, "Could not save: " + err.message); }
   });
-  supabase.auth.onAuthStateChange((_event, session) => { if (!session) { currentUser = null; $("auth-panel").hidden = false; $("profile-panel").hidden = true; } });
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (new URLSearchParams(location.search).has("id")) return;
+    if (!session) { currentUser = null; $("auth-panel").hidden = false; $("profile-panel").hidden = true; }
+  });
   refresh();
 })();
