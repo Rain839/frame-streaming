@@ -77,3 +77,15 @@ html[data-theme="light"] .player-shell{background:#101714;color:#edf2ef}
 .youtube-frame-wrap.is-fullscreen .player-interaction-layer{position:absolute;inset:0}
 
 .profile-button{text-decoration:none}.avatar{background-size:cover;background-position:center;overflow:hidden}
+
+
+/* Shared gold administrator badge for profiles, headers, comments and replies */
+.frame-admin-badge{
+ display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:4px 8px 4px 7px;
+ border:1px solid rgba(226,184,83,.78);border-radius:999px;
+ background:linear-gradient(135deg,rgba(72,51,13,.96),rgba(34,27,13,.96));
+ color:#f4d27c;box-shadow:0 0 0 1px rgba(255,218,130,.08),0 2px 12px rgba(201,153,46,.18),inset 0 1px 0 rgba(255,255,255,.10);
+ font:800 8px/1 "Manrope",sans-serif;letter-spacing:.13em;white-space:nowrap;vertical-align:middle;
+}
+.frame-admin-badge::before{content:"✦";font-size:10px;line-height:1;color:#ffe7a4}
+@media(max-width:520px){.frame-admin-badge{margin-left:5px;padding:4px 6px;font-size:7px}}
