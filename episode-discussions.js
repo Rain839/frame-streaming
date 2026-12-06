@@ -106,7 +106,14 @@
   }
   function replyNode(reply,profiles){
     const p=profiles[reply.user_id]||{},node=el("article","discussion-reply");
-    node.append(author(reply.user_id,p,reply.created_at),el("p","discussion-content",reply.content));return node;
+    const bannerLink=el("a","discussion-reply-banner-link");
+    bannerLink.href="profile.html?id="+encodeURIComponent(reply.user_id);
+    bannerLink.setAttribute("aria-label","View "+escapeName(p.display_name)+"'s profile");
+    const banner=el("div","discussion-reply-banner"),bannerSrc=url("banners",p.banner_path);
+    if(bannerSrc)banner.style.backgroundImage='url("'+bannerSrc+'")';
+    bannerLink.append(banner);
+    node.append(bannerLink,author(reply.user_id,p,reply.created_at),el("p","discussion-content",reply.content));
+    return node;
   }
   function renderComment(c,profiles,replies,reactions){
     const p=profiles[c.user_id]||{},card=el("article","discussion-card"),profileHref="profile.html?id="+encodeURIComponent(c.user_id);
