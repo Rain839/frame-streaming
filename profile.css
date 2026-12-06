@@ -14,3 +14,9 @@
 .password-settings h3{font:700 18px Manrope,sans-serif;margin:0 0 8px}
 #change-password-panel{display:grid;gap:10px;margin-top:16px}
 @media(max-width:600px){#recovery-panel{padding:16px}.password-settings{margin:18px 15px}}
+
+
+.coming-soon-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.coming-soon-row h3{margin:0}
+.coming-soon-label{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid var(--glass-border);border-radius:999px;color:var(--muted-ink);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#forgot-password-btn:disabled,#start-password-change:disabled{opacity:.55;cursor:not-allowed;text-decoration:none}
