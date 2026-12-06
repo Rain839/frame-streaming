@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profile — FRAME</title>
-<link rel="stylesheet" href="styles.css?v=20261205-4"><link rel="stylesheet" href="profile.css?v=20261206-1">
+<link rel="stylesheet" href="styles.css?v=20261205-4"><link rel="stylesheet" href="profile.css?v=20261206-2">
 </head>
 <body>
 <header class="topbar glass"><a class="brand" href="index.html"><span class="brand-mark">F</span> FRAME</a><a class="profile-return" href="index.html">Back to FRAME</a></header>
@@ -18,7 +18,7 @@
 <label for="auth-password">Password</label><input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
 <label for="auth-name">Display name (for new accounts)</label><input id="auth-name" maxlength="32" autocomplete="nickname" placeholder="Your display name">
 <div class="auth-actions"><button class="primary-btn" type="submit" id="signin-btn">Sign in</button><button class="secondary-btn glass" type="button" id="signup-btn">Create account</button></div>
-<button class="text-btn" type="button" id="forgot-password-btn">Forgot password?</button>
+<div class="coming-soon-row"><button class="text-btn" type="button" id="forgot-password-btn" disabled aria-disabled="true">Forgot password?</button><span class="coming-soon-label">Soon</span></div>
 <p id="auth-message" role="status"></p>
 </form>
 <div id="recovery-panel" hidden>
@@ -43,8 +43,8 @@
 <p id="message" role="status"></p>
 </form>
 <section class="password-settings">
-<h3>Change password</h3><p>For security, we will email a 6-digit code to your registered email before allowing a password change.</p>
-<button class="secondary-btn glass" type="button" id="start-password-change">Send verification code</button>
+<div class="coming-soon-row"><h3>Change password</h3><span class="coming-soon-label">Soon</span></div><p>Password changing will be available in a future FRAME update.</p>
+<button class="secondary-btn glass" type="button" id="start-password-change" disabled aria-disabled="true">Coming soon</button>
 <div id="change-password-panel" hidden>
 <label for="change-password-code">6-digit verification code</label><input id="change-password-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
 <label for="change-new-password">New password</label><input id="change-new-password" type="password" minlength="8" autocomplete="new-password">
