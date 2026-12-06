@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const n=Number(document.body.dataset.episode),src={1:{p:"vimeo",id:"1252925809"},2:{p:"bunny",library:"833327",id:"24b12cd9-8695-44e3-81f7-245da2b7fa6d"},24:{p:"youtube",id:"wlIigLIQ6I0"}}[n],$=id=>document.getElementById(id);
+const n=Number(document.body.dataset.episode),src={1:{p:"vimeo",id:"1252925809"},2:{p:"bunny",library:"833327",id:"bdb5a42f-1ebe-4725-b46f-94e9ccfc63f9"},23:{p:"bunny",library:"833327",id:"24b12cd9-8695-44e3-81f7-245da2b7fa6d"},24:{p:"youtube",id:"wlIigLIQ6I0"}}[n],$=id=>document.getElementById(id);
 const host=$("player-host"),status=$("player-state"),speed=$("speed-select"),quality=$("quality-select"),seek=$("seek-bar"),now=$("current-time"),end=$("duration-time"),play=$("play-toggle");let p=null,provider="",duration=0,seeking=false,tick;
 const fmt=t=>{t=Math.max(0,Math.floor(Number(t)||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 const msg=s=>{status.textContent=s;status.hidden=false};
