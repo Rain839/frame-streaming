@@ -12,14 +12,21 @@
   const profileLink=(id,name)=>{
     const a=el("a","discussion-name",escapeName(name));a.href="profile.html?id="+encodeURIComponent(id);return a;
   };
-  const author=(userId,profile,createdAt)=>{
+  const adminBadge=()=>{
+    const badge=el("span","frame-admin-badge","ADMIN");
+    badge.setAttribute("aria-label","FRAME administrator");
+    return badge;
+  };
+  const author=(userId,profile,createdAt,adminIds)=>{
     const p=profile||{},wrap=el("div","discussion-author"),link=el("a","discussion-avatar-link");
     link.href="profile.html?id="+encodeURIComponent(userId);
     const avatar=el("img","discussion-avatar"),src=url("avatars",p.avatar_path);
     if(src)avatar.src=src;
     avatar.alt=escapeName(p.display_name)+"'s profile picture";
     link.append(avatar);
-    wrap.append(link,profileLink(userId,p.display_name),el("time","discussion-date",new Date(createdAt).toLocaleString()));
+    wrap.append(link,profileLink(userId,p.display_name));
+    if(adminIds?.has(userId))wrap.append(adminBadge());
+    wrap.append(el("time","discussion-date",new Date(createdAt).toLocaleString()));
     return wrap;
   };
   const mediaNode=(path,type)=>{
@@ -104,7 +111,7 @@
     });
     return f;
   }
-  function replyNode(reply,profiles){
+  function replyNode(reply,profiles,adminIds){
     const p=profiles[reply.user_id]||{},node=el("article","discussion-reply");
     const bannerLink=el("a","discussion-reply-banner-link");
     bannerLink.href="profile.html?id="+encodeURIComponent(reply.user_id);
@@ -112,14 +119,14 @@
     const banner=el("div","discussion-reply-banner"),bannerSrc=url("banners",p.banner_path);
     if(bannerSrc)banner.style.backgroundImage='url("'+bannerSrc+'")';
     bannerLink.append(banner);
-    node.append(bannerLink,author(reply.user_id,p,reply.created_at),el("p","discussion-content",reply.content));
+    node.append(bannerLink,author(reply.user_id,p,reply.created_at,adminIds),el("p","discussion-content",reply.content));
     return node;
   }
-  function renderComment(c,profiles,replies,reactions){
+  function renderComment(c,profiles,replies,reactions,adminIds){
     const p=profiles[c.user_id]||{},card=el("article","discussion-card"),profileHref="profile.html?id="+encodeURIComponent(c.user_id);
     const bannerLink=el("a","discussion-banner-link");bannerLink.href=profileHref;bannerLink.setAttribute("aria-label","View "+escapeName(p.display_name)+"'s profile");
     const banner=el("div","discussion-banner"),bannerSrc=url("banners",p.banner_path);if(bannerSrc)banner.style.backgroundImage='url("'+bannerSrc+'")';bannerLink.append(banner);
-    card.append(bannerLink,author(c.user_id,p,c.created_at),el("p","discussion-content",c.content));
+    card.append(bannerLink,author(c.user_id,p,c.created_at,adminIds),el("p","discussion-content",c.content));
     const media=mediaNode(c.media_path,c.media_type);if(media){const holder=el("div","discussion-media-wrap");holder.append(media);card.append(holder)}
     card.append(reactionSummary(reactions),reactionControls(c.id,reactions));
     const thread=el("section","discussion-thread"),heading=el("div","discussion-thread-heading","Replies");
@@ -127,7 +134,7 @@
     const replyList=el("div","discussion-reply-list");
     const sorted=[...(replies||[])].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
     let expanded=false;
-    const paintReplies=()=>{replyList.replaceChildren();(expanded?sorted:sorted.slice(0,1)).forEach(r=>replyList.append(replyNode(r,profiles)))};
+    const paintReplies=()=>{replyList.replaceChildren();(expanded?sorted:sorted.slice(0,1)).forEach(r=>replyList.append(replyNode(r,profiles,adminIds)))};
     paintReplies();
     if(sorted.length>1){
       const toggle=el("button","discussion-show-replies","Show more replies ("+sorted.length+")");toggle.type="button";
@@ -148,10 +155,20 @@
     if(reactionResult.error){say("Could not load reactions: "+reactionResult.error.message);return}
     const comments=commentResult.data||[],replies=replyResult.data||[],reactions=reactionResult.data||[];
     const ids=[...new Set([...comments.map(c=>c.user_id),...replies.map(r=>r.user_id)])],profiles={};
-    if(ids.length){const {data,error}=await sb.from("profiles").select("id,display_name,avatar_path,banner_path").in("id",ids);if(error){say("Could not load profiles: "+error.message);return}(data||[]).forEach(p=>profiles[p.id]=p)}
+    if(ids.length){
+      const {data,error}=await sb.from("profiles").select("id,display_name,avatar_path,banner_path").in("id",ids);
+      if(error){say("Could not load profiles: "+error.message);return}
+      (data||[]).forEach(p=>profiles[p.id]=p);
+    }
+    const adminChecks=await Promise.all(ids.map(async id=>{
+      const {data,error}=await sb.rpc("frame_user_is_admin",{target_user_id:id});
+      if(error){console.warn("Could not check FRAME admin badge for a discussion author:",error);return [id,false]}
+      return [id,data===true];
+    }));
+    const adminIds=new Set(adminChecks.filter(([,isAdmin])=>isAdmin).map(([id])=>id));
     list.replaceChildren();
     if(!comments.length)list.append(el("p","discussion-empty","No discussions yet. Be the first to start one for Episode "+episodeId+"."));
-    comments.forEach(c=>list.append(renderComment(c,profiles,replies.filter(r=>r.comment_id===c.id),reactions.filter(r=>r.comment_id===c.id))));
+    comments.forEach(c=>list.append(renderComment(c,profiles,replies.filter(r=>r.comment_id===c.id),reactions.filter(r=>r.comment_id===c.id),adminIds)));
     say(comments.length+" discussion post(s) for Episode "+episodeId);
   }
   async function authState(){
