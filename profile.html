@@ -18,8 +18,20 @@
 <label for="auth-password">Password</label><input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
 <label for="auth-name">Display name (for new accounts)</label><input id="auth-name" maxlength="32" autocomplete="nickname" placeholder="Your display name">
 <div class="auth-actions"><button class="primary-btn" type="submit" id="signin-btn">Sign in</button><button class="secondary-btn glass" type="button" id="signup-btn">Create account</button></div>
+<button class="text-btn" type="button" id="forgot-password-btn">Forgot password?</button>
 <p id="auth-message" role="status"></p>
 </form>
+<div id="recovery-panel" hidden>
+<h3>Reset your password</h3><p>We will send a 6-digit verification code to your email.</p>
+<label for="recovery-email">Email</label><input id="recovery-email" type="email" autocomplete="email">
+<button class="secondary-btn glass" type="button" id="send-recovery-code">Send verification code</button>
+<label for="recovery-code">6-digit verification code</label><input id="recovery-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+<label for="recovery-new-password">New password</label><input id="recovery-new-password" type="password" minlength="8" autocomplete="new-password">
+<label for="recovery-confirm-password">Confirm new password</label><input id="recovery-confirm-password" type="password" minlength="8" autocomplete="new-password">
+<button class="primary-btn" type="button" id="confirm-recovery">Verify code & save password</button>
+<button class="text-btn" type="button" id="cancel-recovery">Back to sign in</button>
+<p id="recovery-message" role="status"></p>
+</div>
 </div>
 <div id="profile-panel" hidden>
 <div class="profile-cover" id="cover"><button id="banner-btn" type="button">Change banner (GIF supported)</button></div>
@@ -30,6 +42,16 @@
 <div class="auth-actions"><button class="primary-btn" type="submit">Save profile</button><button class="secondary-btn glass" type="button" id="signout-btn">Sign out</button></div>
 <p id="message" role="status"></p>
 </form>
+<section class="password-settings">
+<h3>Change password</h3><p>For security, we will email a 6-digit code to your registered email before allowing a password change.</p>
+<button class="secondary-btn glass" type="button" id="start-password-change">Send verification code</button>
+<div id="change-password-panel" hidden>
+<label for="change-password-code">6-digit verification code</label><input id="change-password-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+<label for="change-new-password">New password</label><input id="change-new-password" type="password" minlength="8" autocomplete="new-password">
+<label for="change-confirm-password">Confirm new password</label><input id="change-confirm-password" type="password" minlength="8" autocomplete="new-password">
+<button class="primary-btn" type="button" id="confirm-password-change">Verify code & change password</button>
+</div><p id="password-message" role="status"></p>
+</section>
 <div class="admin-entry" id="admin-entry" hidden><a class="secondary-btn glass" href="admin.html">Open admin dashboard →</a></div>
 </div>
 </section>
