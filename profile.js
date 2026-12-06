@@ -71,6 +71,56 @@
     if (!data.session) setMessage(authMessage, "Check your email for the verification link, then sign in.");
     else await refresh();
   }
+
+  // Password recovery uses Supabase's recovery email template with {{ .Token }}.
+  const recoveryPanel = $("recovery-panel");
+  const recoveryMessage = $("recovery-message");
+  const passwordMessage = $("password-message");
+  function showRecovery(show) {
+    recoveryPanel.hidden = !show;
+    $("auth-form").hidden = show;
+    if (show) {
+      $("recovery-email").value = $("auth-email").value.trim();
+      setMessage(recoveryMessage, "");
+    }
+  }
+  async function sendRecoveryCode(email, statusEl) {
+    if (!email) { setMessage(statusEl, "Enter the email address for this FRAME account."); return false; }
+    setMessage(statusEl, "Sending verification code…");
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    if (error) { setMessage(statusEl, "Could not send code: " + error.message); return false; }
+    setMessage(statusEl, "If an account exists for that email, a 6-digit code has been sent. Check your inbox and spam folder.");
+    return true;
+  }
+  async function verifyAndUpdate(email, code, newPassword, confirmPassword, statusEl) {
+    if (!/^\\d{6}$/.test(code)) { setMessage(statusEl, "Enter the 6-digit code from your email."); return; }
+    if (newPassword.length < 8) { setMessage(statusEl, "Your new password must be at least 8 characters."); return; }
+    if (newPassword !== confirmPassword) { setMessage(statusEl, "The passwords do not match."); return; }
+    setMessage(statusEl, "Verifying code…");
+    const { error: verifyError } = await supabase.auth.verifyOtp({ email, token: code, type: "recovery" });
+    if (verifyError) { setMessage(statusEl, "Verification failed: " + verifyError.message); return; }
+    setMessage(statusEl, "Updating password…");
+    const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+    if (updateError) { setMessage(statusEl, "Could not update password: " + updateError.message); return; }
+    setMessage(statusEl, "Password updated successfully. You can now sign in with your new password.");
+  }
+  $("forgot-password-btn").addEventListener("click", () => showRecovery(true));
+  $("cancel-recovery").addEventListener("click", () => showRecovery(false));
+  $("send-recovery-code").addEventListener("click", () => sendRecoveryCode($("recovery-email").value.trim(), recoveryMessage).catch(e => setMessage(recoveryMessage, e.message)));
+  $("confirm-recovery").addEventListener("click", () => verifyAndUpdate(
+    $("recovery-email").value.trim(), $("recovery-code").value.trim(),
+    $("recovery-new-password").value, $("recovery-confirm-password").value, recoveryMessage
+  ).catch(e => setMessage(recoveryMessage, e.message)));
+  $("start-password-change").addEventListener("click", async () => {
+    if (!currentUser?.email) { setMessage(passwordMessage, "Sign in again before changing your password."); return; }
+    const sent = await sendRecoveryCode(currentUser.email, passwordMessage);
+    if (sent) $("change-password-panel").hidden = false;
+  });
+  $("confirm-password-change").addEventListener("click", () => verifyAndUpdate(
+    currentUser?.email || "", $("change-password-code").value.trim(),
+    $("change-new-password").value, $("change-confirm-password").value, passwordMessage
+  ).catch(e => setMessage(passwordMessage, e.message)));
+
   $("auth-form").addEventListener("submit", e => { e.preventDefault(); signIn().catch(err => setMessage(authMessage, err.message)); });
   $("signup-btn").addEventListener("click", () => signUp().catch(err => setMessage(authMessage, err.message)));
   $("signout-btn").addEventListener("click", async () => { await supabase.auth.signOut(); await refresh(); });
