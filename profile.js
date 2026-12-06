@@ -3,6 +3,19 @@
   const supabase = window.frameSupabase;
   if (!supabase) { $("auth-message").textContent = "Could not connect to FRAME services. Refresh and try again."; return; }
   let currentUser = null, profile = null, avatarFile = null, bannerFile = null;
+  let signupMode = false;
+  const TERMS_VERSION = "2026-12-06-v1";
+  const PRIVACY_VERSION = "2026-12-06-v1";
+  function setSignupMode(enabled) {
+    signupMode = enabled;
+    $("auth-name-row").hidden = !enabled;
+    $("auth-name").required = enabled;
+    $("signup-consent").hidden = !enabled;
+    $("terms-consent").required = enabled;
+    $("signin-btn").textContent = enabled ? "Create account" : "Sign in";
+    $("signup-btn").textContent = enabled ? "Back to sign in" : "Create account";
+    setMessage(authMessage, enabled ? "Complete the details and accept the policies to create your account." : "");
+  }
   const authMessage = $("auth-message"), message = $("message");
   const setMessage = (el, text) => { if (el) el.textContent = text; };
   const validImage = (file, limit) => {
@@ -66,7 +79,8 @@
     setMessage(authMessage, "Creating account…");
     const email = $("auth-email").value.trim(), password = $("auth-password").value, display_name = $("auth-name").value.trim();
     if (!display_name) { setMessage(authMessage, "Enter a display name before creating an account."); return; }
-    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name }, emailRedirectTo: "https://rain839.github.io/frame-streaming/profile.html" } });
+    if (!$("terms-consent").checked) { setMessage(authMessage, "Please accept the Terms of Service and confirm that you have read the Privacy Policy."); return; }
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name, frame_terms_version: TERMS_VERSION, frame_privacy_version: PRIVACY_VERSION }, emailRedirectTo: "https://rain839.github.io/frame-streaming/profile.html" } });
     if (error) { setMessage(authMessage, error.message); return; }
     if (!data.session) setMessage(authMessage, "Check your email for the verification link, then sign in.");
     else await refresh();
@@ -121,8 +135,12 @@
     $("change-new-password").value, $("change-confirm-password").value, passwordMessage
   ).catch(e => setMessage(passwordMessage, e.message)));
 
-  $("auth-form").addEventListener("submit", e => { e.preventDefault(); signIn().catch(err => setMessage(authMessage, err.message)); });
-  $("signup-btn").addEventListener("click", () => signUp().catch(err => setMessage(authMessage, err.message)));
+  $("auth-form").addEventListener("submit", e => {
+    e.preventDefault();
+    (signupMode ? signUp() : signIn()).catch(err => setMessage(authMessage, err.message));
+  });
+  $("signup-btn").addEventListener("click", () => setSignupMode(!signupMode));
+  setSignupMode(false);
   $("signout-btn").addEventListener("click", async () => { await supabase.auth.signOut(); await refresh(); });
   $("avatar-btn").addEventListener("click", () => $("avatar-file").click());
   $("banner-btn").addEventListener("click", () => $("banner-file").click());
