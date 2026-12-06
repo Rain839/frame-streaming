@@ -131,3 +131,8 @@
  .watch-page #watch-controls .watch-control-settings label{gap:3px!important;font-size:10px!important}
  .watch-page #watch-controls .watch-control-btn,.watch-page #watch-controls select{padding:7px 6px!important;font-size:10px!important}
 }
+
+/* Show each replier's profile banner above their reply */
+.discussion-reply-banner-link{display:block;text-decoration:none;margin:-9px -0px 8px;overflow:hidden;border-radius:8px 8px 0 0}
+.discussion-reply-banner{height:48px;background:linear-gradient(110deg,#233b35,#647e70);background-size:cover;background-position:center}
+@media(max-width:600px){.discussion-reply-banner{height:42px}}
