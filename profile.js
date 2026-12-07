@@ -95,6 +95,18 @@
     }
     shows.forEach(show => host.append(makeShowTile(show, top3Action)));
   }
+  function renderProfileDetails(userId, data, editable) {
+    viewingProfileId = userId;
+    profilePreferences = {
+      top_shows:cleanSlugList(data.top_shows),
+      liked_shows:cleanSlugList(data.liked_shows),
+      disliked_shows:cleanSlugList(data.disliked_shows)
+    };
+    $("profile-details-panel").hidden = false;
+    renderShowGroup("profile-top-shows",profilePreferences.top_shows,"No Top 3 selected yet.",editable);
+    renderShowGroup("profile-liked-shows",profilePreferences.liked_shows,"No liked shows added yet.",editable);
+    renderShowGroup("profile-disliked-shows",profilePreferences.disliked_shows,"No disliked shows added yet.");
+  }
   function preferenceStatus(text) {
     if (message) setMessage(message, text || "");
   }
