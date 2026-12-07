@@ -130,7 +130,7 @@
     const paintReplies=()=>{replyList.replaceChildren();(expanded?sorted:sorted.slice(0,1)).forEach(r=>replyList.append(replyNode(r,profiles,adminIds)))};
     paintReplies();
     if(sorted.length>1){const toggle=el("button","discussion-show-replies","Show more replies ("+sorted.length+")");toggle.type="button";toggle.addEventListener("click",()=>{expanded=!expanded;paintReplies();toggle.textContent=expanded?"Hide replies":"Show more replies ("+sorted.length+")"});thread.append(replyList,toggle)}else thread.append(replyList);
-    thread.append(replyForm(comment.id));card.append(thread);return card;
+    if(!comment.is_deleted)thread.append(replyForm(comment.id));card.append(thread);return card;
   }
   async function load(){
     say("Loading "+episodeLabel()+" discussion…");
