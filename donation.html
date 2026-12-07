@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="styles.css?v=20261207-2">
 <link rel="stylesheet" href="liquid-glass.css?v=20261207-4">
 <link rel="stylesheet" href="show.css?v=20261207-4">
-<link rel="stylesheet" href="donation.css?v=20261207-1">
+<link rel="stylesheet" href="donation.css?v=20261207-2">
 </head>
 <body class="donation-page">
 <header class="topbar glass">
@@ -38,18 +38,33 @@
       <div><p class="section-overline">OPTIONAL SUPPORT</p><h2>Choose an amount</h2></div>
       <span class="section-count">USD</span>
     </div>
-    <div class="donation-options">
-      <article class="donation-option glass"><span class="donation-currency">USD</span><strong>$0.50</strong><small>A little support</small></article>
-      <article class="donation-option glass"><span class="donation-currency">USD</span><strong>$1.00</strong><small>Small contribution</small></article>
-      <article class="donation-option glass"><span class="donation-currency">USD</span><strong>$3.00</strong><small>Helpful boost</small></article>
-      <article class="donation-option glass"><span class="donation-currency">USD</span><strong>$5.00</strong><small>Extra support</small></article>
+    <div class="donation-options" role="group" aria-label="Choose a donation amount">
+      <button class="donation-option glass is-selected" type="button" data-amount="0.50" aria-pressed="true"><span class="donation-currency">USD</span><strong>$0.50</strong><small>A little support</small></button>
+      <button class="donation-option glass" type="button" data-amount="1.00" aria-pressed="false"><span class="donation-currency">USD</span><strong>$1.00</strong><small>Small contribution</small></button>
+      <button class="donation-option glass" type="button" data-amount="3.00" aria-pressed="false"><span class="donation-currency">USD</span><strong>$3.00</strong><small>Helpful boost</small></button>
+      <button class="donation-option glass" type="button" data-amount="5.00" aria-pressed="false"><span class="donation-currency">USD</span><strong>$5.00</strong><small>Extra support</small></button>
     </div>
-    <p class="donation-status">Payment options are not connected yet. This page does not collect payments.</p>
+    <p class="donation-selected" aria-live="polite">Selected amount: <strong>$0.50 USD</strong></p>
+    <p class="donation-status"><strong>PayPal setup pending.</strong> Payment is not enabled yet. The account holder must first confirm that the adult-managed PayPal account is eligible to receive contributions for FRAME. No payment will be collected on this page.</p>
     <p class="donation-footnote">Supporting FRAME is completely optional and does not unlock extra content or features. Thank you for being here.</p>
   </section>
 </main>
 
 <footer class="watch-footer donation-footer"><a class="brand" href="index.html">FRAME</a><span>Stories worth staying for.</span><span class="footer-right">Fan-made catalogue prototype</span></footer>
+<script>
+(() => {
+  const options = document.querySelectorAll('.donation-option[data-amount]');
+  const selected = document.querySelector('.donation-selected strong');
+  options.forEach(option => option.addEventListener('click', () => {
+    options.forEach(item => {
+      const active = item === option;
+      item.classList.toggle('is-selected', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    selected.textContent = '$' + Number(option.dataset.amount).toFixed(2) + ' USD';
+  }));
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=20261205-1"></script>
 <script src="supabase-client.js?v=20261205-1"></script>
