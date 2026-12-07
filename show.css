@@ -126,3 +126,47 @@ html[data-theme="light"] .show-content-note{color:#805b24}
 .rating-source-note{margin:-9px 0 18px;color:var(--muted-ink);font-size:10px;line-height:1.5}
 @keyframes heroSoftEnter{from{opacity:0}to{opacity:.58}}
 @media(prefers-reduced-motion:reduce){.hero-carousel .hero-content,.hero-carousel .hero-poster-frame{transition:none}.hero-carousel .hero-art>img{animation:none}}
+
+
+/* Navigation links for the individual show pages. */
+.show-page-nav{display:flex;align-items:center;gap:22px;margin-left:auto}
+.show-page-nav .nav-link{white-space:nowrap}
+.show-page .episode-top-actions{margin-left:0;display:flex;align-items:center;gap:13px}
+@media(max-width:700px){
+ .show-page-nav{gap:12px;margin-left:auto}
+ .show-page-nav .nav-link{font-size:10px}
+ .show-page .episode-top-actions{gap:7px}
+}
+@media(max-width:390px){
+ .show-page-nav{gap:8px}
+ .show-page-nav .nav-link{font-size:9px}
+}
+
+/* Ratings are shown directly under the episode list on every show detail page. */
+.show-rating-section{margin-top:36px;padding:25px;border-radius:22px;scroll-margin-top:100px}
+.show-rating-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.show-rating-heading h2{margin:4px 0 0;font:800 25px/1.12 Manrope,sans-serif;color:var(--ink)}
+.show-rating-intro{margin:0 0 16px;color:var(--muted-ink);font-size:12px;line-height:1.65}
+.show-rating-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;margin:0 0 17px;border:1px solid var(--glass-border);border-radius:14px;background:var(--soft-surface)}
+.show-rating-summary>div{display:grid;gap:4px}
+.show-rating-summary span{font-size:9px;color:var(--muted-ink);letter-spacing:.1em;text-transform:uppercase}
+.show-rating-summary strong{font:850 27px Manrope,sans-serif;color:var(--ink)}
+.show-rating-summary small{font-size:10px;color:var(--muted-ink)}
+.show-rating-form{display:grid;gap:12px;padding:18px;border:1px solid var(--glass-border);border-radius:15px;background:var(--soft-surface)}
+.show-rating-form label{display:grid;gap:7px;font-size:10px;font-weight:750;color:var(--ink)}
+.show-rating-form select,.show-rating-form textarea{width:100%;min-width:0;padding:10px;border:1px solid var(--glass-border);border-radius:9px;background:var(--field-bg);color:var(--ink);font:inherit;font-size:11px}
+.show-rating-form textarea{resize:vertical;line-height:1.5}
+.show-rating-score-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.show-rating-form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.show-rating-form-actions span{font-size:10px;color:var(--muted-ink)}
+.show-rating-form-actions button:disabled{opacity:.5;cursor:not-allowed}
+.rating-signin-link{font-size:11px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.show-rating-reviews{margin-top:24px}
+.show-rating-reviews h3{margin:0 0 12px;font:750 17px Manrope,sans-serif;color:var(--ink)}
+#show-review-list{display:grid;gap:12px}
+@media(max-width:700px){
+ .show-rating-section{margin-top:27px;padding:16px;border-radius:17px}
+ .show-rating-heading h2{font-size:20px}
+ .show-rating-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .show-rating-summary{align-items:flex-start;flex-direction:column}
+}
