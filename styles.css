@@ -93,3 +93,12 @@ html[data-theme="light"] .player-shell{background:#101714;color:#edf2ef}
 /* Keep legacy component tokens in sync with the global theme */
 html[data-theme="light"]{--bg:var(--page);--text:var(--ink);--muted:var(--muted-ink);--panel:var(--glass-bg);--line:var(--glass-border)}
 html[data-theme="dark"]{--bg:var(--page);--text:var(--ink);--muted:var(--muted-ink);--panel:var(--glass-bg);--line:var(--glass-border)}
+
+/* Episode thumbnails in the home-screen grid */
+.episode-card{min-width:0}
+.episode-thumb{position:relative;width:48px;height:48px;flex:0 0 48px;display:block;overflow:hidden;border-radius:12px;background:var(--soft-surface);border:1px solid var(--glass-border);box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.episode-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.episode-thumb-number{position:absolute;left:4px;bottom:4px;padding:2px 5px;border:1px solid rgba(255,255,255,.38);border-radius:5px;background:rgba(9,16,15,.66);color:#fff;font:700 9px Manrope,sans-serif;letter-spacing:.04em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.episode-label{flex:1;min-width:0}
+html[data-theme="light"] .episode-thumb{border-color:rgba(255,255,255,.86);box-shadow:0 5px 14px rgba(45,68,84,.13)}
+@media(max-width:700px){.episode-thumb{width:42px;height:42px;flex-basis:42px;border-radius:10px}.episode-card{gap:8px}.episode-card strong{font-size:10px}.episode-card small{font-size:8px}}
