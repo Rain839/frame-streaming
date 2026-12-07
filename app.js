@@ -17,8 +17,21 @@ function toast(message){const el=$("toast");el.textContent=message;el.classList.
 function user(){try{return JSON.parse(localStorage.getItem(USER_KEY))}catch{return null}}
 function list(){try{return JSON.parse(localStorage.getItem(LIST_KEY))||[]}catch{return []}}
 function renderUser(){const u=user();$("profile-label").textContent=u?u.name:"Guest";$("avatar").textContent=u?u.name.charAt(0).toUpperCase():"G";$("profile-button").title=u?"Account menu — tap to log out":"Sign in"}
-function renderList(){const saved=list().includes(SHOW.id);$("watchlist-button")?.classList.toggle("saved",saved);if($("watchlist-button")){$("watchlist-button").textContent=saved?"✓":"＋";$("watchlist-button").setAttribute("aria-label",saved?"Remove from My List":"Add to My List")}const panel=$("my-list-panel");panel.innerHTML=saved?'<div class="saved-item"><span class="list-icon">✓</span><div><strong>'+SHOW.name+'</strong><p>Saved to your list · <button id="remove-saved" style="background:none;border:0;color:var(--muted-ink);padding:0;text-decoration:underline;font-size:10px">Remove</button></p></div></div>':'<span class="list-icon">＋</span><div><strong>Your watchlist starts here</strong><p>Save this drama and it will appear in your personal list.</p></div>';const remove=$("remove-saved");if(remove)remove.addEventListener("click",toggleList)}
-function toggleList(){let items=list();if(items.includes(SHOW.id)){items=items.filter(x=>x!==SHOW.id);toast("Removed from My List")}else{items.push(SHOW.id);toast("Added to My List")}localStorage.setItem(LIST_KEY,JSON.stringify(items));renderList()}
+function currentShow(){return window.FRAME_FEATURED_SHOW||SHOW}
+function catalogShows(){return window.FRAME_SHOWS||[SHOW]}
+function renderList(){
+ const saved=list(),panel=$("my-list-panel"),shows=catalogShows().filter(s=>saved.includes(s.id));
+ $("watchlist-button")?.classList.toggle("saved",saved.includes(currentShow().id));
+ if($("watchlist-button")){$("watchlist-button").textContent=saved.includes(currentShow().id)?"✓":"＋";$("watchlist-button").setAttribute("aria-label",saved.includes(currentShow().id)?"Remove from My List":"Add to My List")}
+ panel.replaceChildren();
+ if(!shows.length){panel.innerHTML='<span class="list-icon">＋</span><div><strong>Your watchlist starts here</strong><p>Save a show and it will appear in your personal list.</p></div>';return}
+ shows.forEach(show=>{
+   const item=document.createElement("div");item.className="saved-item";
+   const image=document.createElement("img");image.className="saved-thumb";image.src=show.poster||show.image||"";image.alt="";image.loading="lazy";
+   const copy=document.createElement("div"),title=document.createElement("strong"),p=document.createElement("p"),remove=document.createElement("button");
+   title.textContent=show.name;p.append("Saved to My List · ");remove.type="button";remove.textContent="Remove";remove.className="text-btn";remove.addEventListener("click",()=>toggleList(show));p.append(remove);copy.append(title,p);item.append(image,copy);panel.append(item)
+ })
+}function toggleList(show=currentShow()){let items=list();if(items.includes(show.id)){items=items.filter(x=>x!==show.id);toast("Removed from My List")}else{items.push(show.id);toast("Added to My List")}localStorage.setItem(LIST_KEY,JSON.stringify(items));renderList()}
 function openModal(id){$(id).hidden=false}
 function closeModal(id){
   $(id).hidden=true;
@@ -35,7 +48,7 @@ function closeModal(id){
 function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(THEME_KEY,theme);const light=theme==="light";$("theme-icon").textContent=light?"☾":"☼";$("theme-toggle").setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");$("theme-toggle").title=light?"Switch to dark mode":"Switch to light mode";document.querySelector('meta[name="theme-color"]').content=light?"#edf2ef":"#0b1117"}
 $("theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 applyTheme(localStorage.getItem(THEME_KEY)||"dark");
-function renderEpisodes(){const grid=$("episode-grid");if(grid.children.length)return;for(let n=1;n<=24;n++){const button=document.createElement("button");const hasVideo=Boolean(EPISODE_VIDEOS[n]);button.type="button";button.className="episode-card glass";button.dataset.search=("episode "+n+" sunshine through the rain").toLowerCase();button.innerHTML='<span class="episode-thumb"><img src="https://pbs.twimg.com/media/G7tM8CaasAAHDyU.jpg" alt="" loading="lazy" decoding="async"><span class="episode-thumb-number">'+String(n).padStart(2,"0")+'</span></span><span class="episode-label"><strong>Episode '+n+'</strong><small>Watch episode</small></span><span class="episode-arrow">▶</span>';button.addEventListener("click",()=>playEpisode(n));grid.appendChild(button)}}
+function renderEpisodes(){/* Multi-show cards are rendered by catalog-home.js. */}
 let activePlayer=null, activeProvider="", holdTimer=null, holdBoost=false, lastTapAt=0, apiPromises={};
 function playerStatus(message){
   const status=$("player-status");
@@ -172,13 +185,13 @@ document.addEventListener("fullscreenchange",()=>{
   if(!full)stopHoldBoost();
 });
 $("speed-select").addEventListener("change",event=>setSpeed(event.target.value));
-function filterEpisodes(query){const q=query.trim().toLowerCase();let visible=0;document.querySelectorAll(".episode-card").forEach(card=>{const show=!q||card.dataset.search.includes(q);card.hidden=!show;if(show)visible++});$("episode-empty").hidden=visible>0}
-function search(){const q=$("search-input").value.trim().toLowerCase();filterEpisodes(q);if(q&&!SHOW.name.toLowerCase().includes(q)&&!q.includes("episode"))toast("No matching drama or episode title")}
+function filterEpisodes(query){const q=query.trim().toLowerCase();let visible=0;document.querySelectorAll(".show-tile").forEach(card=>{const show=!q||(card.dataset.search||"").includes(q);card.hidden=!show;if(show)visible++});const empty=$("show-empty");if(empty)empty.hidden=visible>0}
+function search(){const q=$("search-input").value.trim().toLowerCase();filterEpisodes(q);if(q&&!catalogShows().some(s=>(s.name+" "+s.category+" "+(s.genres||[]).join(" ")).toLowerCase().includes(q)))toast("No matching show found")}
 $("login-form").addEventListener("submit",e=>{e.preventDefault();const name=$("display-name").value.trim();if(!name)return;localStorage.setItem(USER_KEY,JSON.stringify({name}));renderUser();closeModal("auth-modal");$("login-form").reset();toast("Welcome to FRAME, "+name)});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
 document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",e=>{if(e.target===backdrop)backdrop.hidden=true}));
-$("hero-details").addEventListener("click",()=>openModal("details-modal"));
-$("watch-now-button").addEventListener("click",()=>location.href="episode-01.html");
+$("hero-details").addEventListener("click",()=>location.href=currentShow().page||"show-sunshine.html");
+$("watch-now-button").addEventListener("click",()=>location.href=currentShow().page||"show-sunshine.html");
 $("details-play-button").addEventListener("click",()=>location.href="episode-01.html");
 $("watchlist-button").addEventListener("click",toggleList);
 $("search-toggle").addEventListener("click",()=>{$("search-wrap").classList.toggle("open");if($("search-wrap").classList.contains("open"))$("search-input").focus()});
