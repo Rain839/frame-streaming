@@ -64,6 +64,6 @@ document.querySelectorAll("[data-category]").forEach(button=>{
   const empty=$("show-empty");if(empty)empty.hidden=shown>0;
  });
 });
-buildTiles();setSlide(0);restartTimer();
+buildTiles();setSlide(0);restartTimer();if(typeof renderList==="function")renderList();
 window.addEventListener("storage",e=>{if(e.key==="frame_demo_list")setSlide(activeIndex)});
 })();
