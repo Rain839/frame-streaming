@@ -303,7 +303,7 @@
     $("review-submit").disabled = !currentUser;
     $("review-submit").textContent = ownReview ? "Update your rating" : "Submit rating";
     $("review-form-status").textContent = currentUser
-      ? (ownReview ? "Your previous rating is loaded. You can edit it." : "Sign in to your FRAME account to save a rating.")
+      ? (ownReview ? "Your previous rating is loaded. You can edit it." : "Choose a score for each category, then submit your rating.")
       : "Sign in to your FRAME account before submitting a rating.";
     list.replaceChildren();
     if (!rows.length) {
