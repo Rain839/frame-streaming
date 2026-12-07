@@ -134,8 +134,7 @@
   }
   async function load(){
     say("Loading "+episodeLabel()+" discussion…");
-    let commentsQuery=sb.from("comments").select("id,user_id,content,media_path,media_type,created_at,is_deleted").eq("episode_id",episodeId).order("created_at",{ascending:false});
-    if(showSlug!=="sunshine-through-the-rain")commentsQuery=commentsQuery.eq("show_slug",showSlug);
+    const commentsQuery=sb.from("comments").select("id,user_id,content,media_path,media_type,created_at,is_deleted").eq("show_slug",showSlug).eq("episode_id",episodeId).order("created_at",{ascending:false});
     const commentResult=await commentsQuery;
     if(commentResult.error){say("Could not load discussion: "+commentResult.error.message+(showSlug!=="sunshine-through-the-rain"?" · Run the multi-show discussion migration first.":""));return}
     const comments=commentResult.data||[],idsComments=comments.map(c=>c.id);
