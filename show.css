@@ -241,3 +241,11 @@ html[data-theme="light"] .show-content-note{color:#805b24}
 .show-review-delete:hover:not(:disabled){background:rgba(160,55,55,.25);border-color:rgba(235,115,115,.85);color:#ffd0d0}
 html[data-theme="light"] .show-review-delete{color:#9b3030;background:rgba(190,65,65,.08);border-color:rgba(170,65,65,.4)}
 @media(max-width:700px){.show-review-actions{padding:11px 12px 0}.show-review-delete{min-height:38px;font-size:11px}}
+
+/* Editorial recommendation marker for the featured catalogue pick. */
+.show-tile-poster{position:relative}
+.recommendation-badge{position:absolute;top:13px;left:13px;z-index:2;display:inline-flex;align-items:center;gap:7px;max-width:calc(100% - 26px);padding:8px 10px;border:1px solid rgba(235,222,190,.72);border-radius:3px;background:rgba(20,31,27,.91);color:#f0e5c9;box-shadow:0 5px 18px rgba(0,0,0,.24);font:800 8px/1 Manrope,sans-serif;letter-spacing:.13em;white-space:nowrap}
+.recommendation-badge-mark{display:grid;place-items:center;width:15px;height:15px;border:1px solid rgba(235,222,190,.6);border-radius:50%;font-size:9px;line-height:1;color:#e6cf9b}
+html[data-theme="light"] .recommendation-badge{background:rgba(246,241,226,.96);color:#35463b;border-color:rgba(108,126,96,.65);box-shadow:0 5px 18px rgba(40,48,35,.16)}
+html[data-theme="light"] .recommendation-badge-mark{color:#8b7041;border-color:rgba(139,112,65,.55)}
+@media(max-width:700px){.recommendation-badge{top:9px;left:9px;gap:5px;padding:7px 8px;font-size:7px;letter-spacing:.09em}.recommendation-badge-mark{width:13px;height:13px;font-size:8px}}
