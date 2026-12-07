@@ -112,3 +112,17 @@ html[data-theme="light"] .show-detail-stat small{color:#62766e}
 .show-credit-row strong{color:var(--ink)}
 html[data-theme="light"] .show-detail-hero .show-credit-row{color:#5d7068}
 .show-page .show-episodes-section{margin-bottom:40px}
+
+/* MyDramaList score labels and the featured carousel transition */
+.show-tile-rating{display:inline-flex;align-items:center;gap:4px;margin-top:9px;color:#e9c77c;font-size:10px;font-weight:800;letter-spacing:.04em}
+.hero-carousel .hero-content,.hero-carousel .hero-poster-frame{transition:opacity .32s ease,transform .32s ease}
+.hero-carousel.is-changing .hero-content{opacity:.12;transform:translateY(5px)}
+.hero-carousel.is-changing .hero-poster-frame{opacity:.18}
+.hero-carousel .hero-art>img{animation:heroSoftEnter .48s ease both}
+.hero-carousel .hero-rating{color:#f0d18a;font-weight:800}
+.hero-carousel{touch-action:pan-y}
+.show-content-note{margin:12px 0 0;color:#f4d59a;font-size:11px;line-height:1.5;font-weight:700}
+html[data-theme="light"] .show-content-note{color:#805b24}
+.rating-source-note{margin:-9px 0 18px;color:var(--muted-ink);font-size:10px;line-height:1.5}
+@keyframes heroSoftEnter{from{opacity:0}to{opacity:.58}}
+@media(prefers-reduced-motion:reduce){.hero-carousel .hero-content,.hero-carousel .hero-poster-frame{transition:none}.hero-carousel .hero-art>img{animation:none}}
