@@ -30,6 +30,7 @@ shows.forEach((show,index)=>{const b=document.createElement("button");b.type="bu
 }
 function setSlide(index,manual=false){
 activeIndex=((index%shows.length)+shows.length)%shows.length;
+drawDots();
 const show=shows[activeIndex];window.FRAME_FEATURED_SHOW=show;
 hero.classList.add("is-changing");if(fadeTimer)window.clearTimeout(fadeTimer);fadeTimer=window.setTimeout(()=>hero.classList.remove("is-changing"),420);
 art.replaceChildren();const image=document.createElement("img");image.src=show.backdrop;image.alt="";image.decoding="async";image.fetchPriority="high";art.append(image);
