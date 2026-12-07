@@ -20,7 +20,6 @@
   content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;border:1px solid rgba(255,255,255,.15);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.18),inset 1px 0 1px rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.30)
 }
-.glass>* ,.liquid-glass-panel>* ,.liquid-glass-card>* ,.liquid-glass-pill>*{position:relative;z-index:1}
 .liquid-glass-panel{border-radius:30px}
 .liquid-glass-card{border-radius:20px}
 .liquid-glass-pill{border-radius:9999px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
