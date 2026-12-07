@@ -45,7 +45,8 @@
       <button class="donation-option glass" type="button" data-amount="5.00" aria-pressed="false"><span class="donation-currency">USD</span><strong>$5.00</strong><small>Extra support</small></button>
     </div>
     <p class="donation-selected" aria-live="polite">Selected amount: <strong>$0.50 USD</strong></p>
-    <p class="donation-status"><strong>PayPal setup pending.</strong> Payment is not enabled yet. The account holder must first confirm that the adult-managed PayPal account is eligible to receive contributions for FRAME. No payment will be collected on this page.</p>
+    <a class="donation-paypal-button" id="donation-paypal-link" href="https://www.paypal.me/Rain04112000/0.50USD" target="_blank" rel="noopener noreferrer">Continue to PayPal <span aria-hidden="true">↗</span></a>
+    <p class="donation-status"><strong>You’ll continue on PayPal.</strong> Check the recipient details and amount on PayPal before confirming. Supporting FRAME is optional, and payments are handled by PayPal—not collected directly by this website.</p>
     <p class="donation-footnote">Supporting FRAME is completely optional and does not unlock extra content or features. Thank you for being here.</p>
   </section>
 </main>
@@ -55,13 +56,27 @@
 (() => {
   const options = document.querySelectorAll('.donation-option[data-amount]');
   const selected = document.querySelector('.donation-selected strong');
+  const paypalLink = document.getElementById('donation-paypal-link');
+  const paypalBase = 'https://www.paypal.me/Rain04112000/';
   options.forEach(option => option.addEventListener('click', () => {
     options.forEach(item => {
       const active = item === option;
       item.classList.toggle('is-selected', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    selected.textContent = '$' + Number(option.dataset.amount).toFixed(2) + ' USD';
+    const amount = Number(option.dataset.amount).toFixed(2);
+    selected.textContent = '
+  }));
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=20261205-1"></script>
+<script src="supabase-client.js?v=20261205-1"></script>
+<script src="profile-ui.js?v=20261206-7"></script>
+<script src="liquid-glass.js?v=20261207-1" defer></script>
+</body>
+</html> + amount + ' USD';
+    paypalLink.href = paypalBase + amount + 'USD';
   }));
 })();
 </script>
