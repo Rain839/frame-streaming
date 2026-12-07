@@ -5,11 +5,17 @@
 .donation-reason{max-width:620px;margin:13px 0 0;font-size:13px;line-height:1.8;color:var(--muted-ink)}
 .donation-options-section{margin-top:40px}
 .donation-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.donation-option{min-height:150px;padding:18px;border-radius:17px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.donation-option{appearance:none;width:100%;min-height:150px;padding:18px;border:1px solid var(--glass-border);border-radius:17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;text-align:left;color:inherit;cursor:pointer;transition:border-color .18s,transform .18s,background .18s}
+.donation-option:hover{transform:translateY(-2px)}
+.donation-option.is-selected{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.donation-option:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .donation-currency{font-size:9px;font-weight:800;letter-spacing:.18em;color:var(--muted-ink)}
 .donation-option strong{font:850 clamp(24px,4vw,34px) Manrope,sans-serif;color:var(--ink)}
 .donation-option small{font-size:10px;color:var(--muted-ink)}
-.donation-status{margin:17px 0 0;padding:13px 15px;border:1px solid var(--glass-border);border-radius:12px;background:var(--soft-surface);font-size:11px;line-height:1.6;color:var(--muted-ink)}
+.donation-selected{margin:16px 2px 0;font-size:12px;color:var(--muted-ink)}
+.donation-selected strong{color:var(--ink)}
+.donation-status{margin:17px 0 0;padding:13px 15px;border:1px solid var(--glass-border);border-radius:12px;background:var(--soft-surface);font-size:11px;line-height:1.7;color:var(--muted-ink)}
+.donation-status strong{color:var(--ink)}
 .donation-footnote{max-width:680px;margin:12px 2px 0;font-size:10px;line-height:1.7;color:var(--muted-ink)}
 .donation-nav{display:flex;align-items:center;gap:22px;margin-left:auto}
 .donation-nav .nav-link{white-space:nowrap}
