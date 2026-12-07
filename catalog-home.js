@@ -1,0 +1,69 @@
+(()=>{"use strict";
+const shows=[
+ {id:"sunshine-through-the-rain",name:"Sunshine Through the Rain",category:"c-drama",categoryLabel:"C-Drama",year:"2026",episodes:24,release:"2026",genres:["Youth","Romance","Drama"],page:"show-sunshine.html",poster:"https://static.tvmaze.com/uploads/images/medium_portrait/649/1624368.jpg",tileImage:"https://pbs.twimg.com/media/G7tM8CaasAAHDyU.jpg",backdrop:"https://static.tvmaze.com/uploads/images/medium_portrait/649/1624368.jpg",eyebrow:"FRAME FEATURED SERIES",subtitle:"SOMEWHERE BETWEEN SUNSHINE AND RAIN",description:"Two biology students begin as rivals in the race for a scholarship. As family struggles and personal storms unfold, they slowly become each other's safe place."},
+ {id:"100-days-of-deception",name:"100 Days of Deception",category:"k-drama",categoryLabel:"K-Drama",year:"2026",episodes:16,release:"October 10 – November 29, 2026",genres:["Historical","Spy","Romance"],page:"show-100-days-of-deception.html",poster:"https://image.tmdb.org/t/p/w500/b1g5Swp1QsRwrx0AoHUkZvdam1m.jpg",tileImage:"https://image.starnewskorea.com/21/2026/09/2026092310210269801_1.jpg",backdrop:"https://image.starnewskorea.com/21/2026/09/2026092310210269801_1.jpg",eyebrow:"K-DRAMA FEATURE",subtitle:"A HUNDRED DAYS. TWO HIDDEN IDENTITIES.",description:"In 1930s Gyeongseong, a skilled pickpocket goes undercover inside the colonial government and becomes entangled in a dangerous game of secrets."},
+ {id:"tigers-sniff-the-rose",name:"Tigers Sniff the Rose",category:"c-drama",categoryLabel:"C-Drama",year:"2026",episodes:40,release:"October 23 – November 11, 2026",genres:["Historical","Political","Romance"],page:"show-tigers-sniff-the-rose.html",poster:"https://image.tmdb.org/t/p/w500/5OuUPWLwr5JKLZBhzF7antNWdvY.jpg",tileImage:"https://static.tvmaze.com/uploads/images/medium_portrait/646/1616348.jpg",backdrop:"https://afamilycdn.com/150157425591193600/2025/8/31/img2811-17566306162301211377329-1756645796899-17566457970091106731740-1756657177503-1756657177832165553001.jpg",eyebrow:"C-DRAMA FEATURE",subtitle:"SIDE BY SIDE, THROUGH LIFE AND DEATH.",description:"Princess Mu Wanyao joins forces with Yan Shang, a gifted strategist of humble origins, as they challenge the fate laid out for them and work toward a peaceful realm."}
+];
+window.FRAME_SHOWS=shows;
+let activeIndex=0,timer=null,paused=false;
+const $=id=>document.getElementById(id);
+const hero=$("home-hero"),art=$("hero-art"),poster=$("hero-poster"),title=$("hero-title"),meta=$("hero-meta"),description=$("hero-description"),subtitle=$("hero-subtitle"),kicker=$("hero-kicker"),dots=$("hero-dots");
+if(!hero||!art||!poster||!title||!meta||!dots)return;
+function showTile(show){
+ const a=document.createElement("a");a.className="show-tile glass";a.href=show.page;
+ a.dataset.category=show.category;a.dataset.search=(show.name+" "+show.categoryLabel+" "+show.genres.join(" ")).toLowerCase();
+ const artBox=document.createElement("div");artBox.className="show-tile-poster";
+ const img=document.createElement("img");img.src=show.poster;img.alt=show.name+" poster";img.loading="lazy";img.decoding="async";artBox.append(img);
+ const caption=document.createElement("div");caption.className="show-tile-caption";
+ const name=document.createElement("strong");name.textContent=show.name;
+ const small=document.createElement("small");small.textContent=show.year+" · "+show.categoryLabel+" · "+show.episodes+" episodes";
+ caption.append(name,small);a.append(artBox,caption);return a;
+}
+function buildTiles(){
+ const grid=$("shows-grid");if(!grid)return;grid.replaceChildren();shows.forEach(s=>grid.append(showTile(s)));
+ const count=$("show-count");if(count)count.textContent=String(shows.length).padStart(2,"0")+" SHOWS";
+}
+function drawDots(){
+ dots.replaceChildren();
+ shows.forEach((show,index)=>{
+  const b=document.createElement("button");b.type="button";b.className="hero-dot"+(index===activeIndex?" is-active":"");b.setAttribute("aria-label","Feature "+show.name);b.setAttribute("aria-pressed",String(index===activeIndex));
+  b.addEventListener("click",()=>setSlide(index,true));dots.append(b);
+ });
+}
+function setSlide(index,manual=false){
+ activeIndex=(index+shows.length)%shows.length;
+ const show=shows[activeIndex];window.FRAME_FEATURED_SHOW=show;
+ art.replaceChildren();const image=document.createElement("img");image.src=show.backdrop;image.alt="";image.decoding="async";image.fetchPriority="high";art.append(image);
+ poster.src=show.poster;poster.alt=show.name+" poster";
+ kicker.textContent=show.eyebrow;subtitle.textContent=show.subtitle;title.textContent=show.name;
+ description.textContent=show.description;
+ meta.replaceChildren();
+ const items=[show.categoryLabel,show.year,show.episodes+" Episodes",...show.genres];
+ items.forEach((value,index)=>{const span=document.createElement("span");span.textContent=value;if(index>2)span.className="tag";meta.append(span)});
+ const idx=$("hero-index");if(idx)idx.innerHTML="<span>"+String(activeIndex+1).padStart(2,"0")+"</span><span class=\"index-line\"></span><span>"+String(shows.length).padStart(2,"0")+"</span>";
+ drawDots();$("watchlist-button")?.classList.toggle("saved",JSON.parse(localStorage.getItem("frame_demo_list")||"[]").includes(show.id));
+ if($("watchlist-button")){$("watchlist-button").textContent=JSON.parse(localStorage.getItem("frame_demo_list")||"[]").includes(show.id)?"✓":"＋";$("watchlist-button").setAttribute("aria-label",JSON.parse(localStorage.getItem("frame_demo_list")||"[]").includes(show.id)?"Remove from My List":"Add to My List")}
+ if(manual)restartTimer();
+}
+function restartTimer(){
+ if(timer)clearInterval(timer);timer=null;
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ timer=setInterval(()=>{if(!paused)setSlide(activeIndex+1)},9000);
+}
+$("hero-prev")?.addEventListener("click",()=>setSlide(activeIndex-1,true));
+$("hero-next")?.addEventListener("click",()=>setSlide(activeIndex+1,true));
+hero.addEventListener("mouseenter",()=>paused=true);hero.addEventListener("mouseleave",()=>paused=false);
+hero.addEventListener("focusin",()=>paused=true);hero.addEventListener("focusout",()=>paused=false);
+hero.addEventListener("touchstart",()=>{paused=true},{passive:true});hero.addEventListener("touchend",()=>{paused=false},{passive:true});
+document.querySelectorAll("[data-category]").forEach(button=>{
+ if(!button.classList.contains("category-chip"))return;
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".category-chip").forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active))});
+  const category=button.dataset.category;let shown=0;
+  document.querySelectorAll(".show-tile").forEach(tile=>{tile.hidden=category!=="all"&&tile.dataset.category!==category;if(!tile.hidden)shown++});
+  const empty=$("show-empty");if(empty)empty.hidden=shown>0;
+ });
+});
+buildTiles();setSlide(0);restartTimer();
+window.addEventListener("storage",e=>{if(e.key==="frame_demo_list")setSlide(activeIndex)});
+})();
