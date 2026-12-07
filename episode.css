@@ -163,3 +163,13 @@ html[data-theme="light"] .discussion-thread-heading{color:#40564b}
 html[data-theme="light"] .discussion-reply{border-bottom-color:rgba(86,119,100,.16)}
 html[data-theme="light"] .discussion-show-replies{color:#547b62}
 html[data-theme="light"] .discussion-date{color:#718078}
+
+/* Reply media and own-post deletion controls */
+.discussion-delete-btn{margin-left:6px;padding:5px 9px;border:1px solid rgba(255,150,150,.28);border-radius:8px;background:rgba(165,60,60,.12);color:#e9aaaa;font-size:10px;cursor:pointer}
+.discussion-delete-btn:hover{background:rgba(165,60,60,.22)}
+.discussion-content.is-deleted{opacity:.68;font-style:italic}
+.discussion-reply .discussion-media-wrap{padding:5px 2px 7px}
+.discussion-reply .discussion-media-image{max-width:min(100%,360px);max-height:300px}
+.discussion-reply-form .discussion-upload-label{font-size:10px;padding:7px 9px}
+.discussion-reply-form .discussion-file-hint{font-size:9px}
+@media(max-width:600px){.discussion-delete-btn{padding:5px 7px;font-size:9px}.discussion-reply .discussion-media-image{max-height:220px}}
