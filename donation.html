@@ -58,15 +58,26 @@
   const selected = document.querySelector('.donation-selected strong');
   const paypalLink = document.getElementById('donation-paypal-link');
   const paypalBase = 'https://www.paypal.me/Rain04112000/';
-  options.forEach(option => option.addEventListener('click', () => {
-    options.forEach(item => {
-      const active = item === option;
-      item.classList.toggle('is-selected', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
+
+  function updatePaymentLink(option) {
     const amount = Number(option.dataset.amount).toFixed(2);
-    selected.textContent = '
-  }));
+    selected.textContent = '$' + amount + ' USD';
+    paypalLink.href = paypalBase + amount + 'USD';
+  }
+
+  options.forEach(option => {
+    option.addEventListener('click', () => {
+      options.forEach(item => {
+        const active = item === option;
+        item.classList.toggle('is-selected', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      updatePaymentLink(option);
+    });
+  });
+
+  const initialOption = document.querySelector('.donation-option.is-selected[data-amount]') || options[0];
+  if (initialOption) updatePaymentLink(initialOption);
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
