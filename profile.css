@@ -165,3 +165,13 @@ html[data-theme="light"] .show-review-banner:after{background:linear-gradient(90
 .profile-card>.public-profile-card{padding:0 0 18px}
 .profile-card>.profile-details-card{padding:0 0 28px}
 .profile-card>.profile-details-card .profile-show-section:first-child{padding-top:25px}
+
+
+/* Show tiles now include profile-side Top 3 controls. */
+.profile-show-tile{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--glass-border);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--soft-surface);transition:transform .2s,border-color .2s}
+.profile-show-tile:hover{transform:translateY(-3px);border-color:rgba(143,181,158,.55)}
+.profile-show-tile-link{display:flex;flex-direction:column;min-width:0;color:var(--ink);text-decoration:none}
+.profile-show-tile-link>img{display:block;width:100%;aspect-ratio:2/2.55;object-fit:cover;background:var(--soft-surface)}
+.profile-top3-action{margin:0 9px 9px;padding:9px 7px;border:1px solid var(--glass-border);border-radius:9px;background:var(--soft-surface);color:var(--ink);font:750 10px Manrope,sans-serif;cursor:pointer}
+.profile-top3-action:hover{border-color:rgba(143,181,158,.65);background:rgba(143,181,158,.12)}
+html[data-theme="light"] .profile-top3-action{background:rgba(255,255,255,.65)}
