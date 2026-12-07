@@ -33,3 +33,7 @@
  .donation-page .profile-label,.donation-page .chevron{display:none}
 }
 @media(max-width:380px){.donation-nav{gap:8px}.donation-nav .nav-link{font-size:9px}}
+
+.donation-paypal-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:50px;margin:18px 0 0;padding:13px 20px;border:1px solid var(--ink);border-radius:13px;background:var(--ink);color:var(--page-bg,#0b1117);font:800 13px Manrope,sans-serif;text-decoration:none;transition:transform .18s,opacity .18s}
+.donation-paypal-button:hover{transform:translateY(-2px);opacity:.9}
+.donation-paypal-button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
