@@ -32,7 +32,11 @@ using (user_id = (select auth.uid()))
 with check (user_id = (select auth.uid()));
 
 -- Browser clients soft-delete only their own content, preserving other people's replies.
-grant update on public.comments, public.replies to authenticated;
+revoke update on public.comments, public.replies from authenticated;
+grant update (content, media_path, media_type, is_deleted)
+  on public.comments to authenticated;
+grant update (content, media_path, media_type, is_deleted)
+  on public.replies to authenticated;
 revoke delete on public.comments, public.replies from authenticated;
 
 -- Reply attachments use the existing public discussion-media bucket.
