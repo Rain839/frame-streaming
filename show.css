@@ -177,3 +177,46 @@ html[data-theme="light"] .show-content-note{color:#805b24}
 @media(max-width:700px){
  .donation-mobile-link{display:inline-flex;align-items:center;white-space:nowrap;padding:7px 8px;border:1px solid var(--glass-border);border-radius:999px;background:var(--soft-surface);color:var(--ink);font-size:9px;text-decoration:none}
 }
+
+
+/* Viewer ratings styled as compact comment cards with a profile banner and readable score badges. */
+.show-review-card{display:block;overflow:hidden;position:relative;border:1px solid var(--glass-border);border-radius:16px;padding:0 0 15px;background:var(--soft-surface)}
+.show-review-banner{height:96px;min-height:96px;width:100%;background:linear-gradient(115deg,rgba(36,56,49,.95),rgba(111,139,124,.72));background-size:cover;background-position:center;position:relative}
+.show-review-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,12,10,.3),rgba(5,12,10,.04))}
+.show-review-heading{display:flex;align-items:center;gap:11px;min-width:0;padding:0 16px;margin-top:-24px;position:relative;z-index:1}
+.show-review-avatar{display:block!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;flex:0 0 48px!important;aspect-ratio:1/1;object-fit:cover;border:3px solid var(--page);border-radius:50%;background:#93a99a}
+.show-review-avatar-fallback{display:grid!important;place-items:center;color:#20352b;font:800 17px Manrope,sans-serif}
+.show-review-identity{display:grid;gap:4px;min-width:0}
+.show-review-profile-link{width:fit-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font:800 13px Manrope,sans-serif;text-decoration:none}
+.show-review-profile-link:hover{text-decoration:underline;text-underline-offset:3px}
+.show-review-identity small{font-size:10px;color:var(--muted-ink)}
+.show-review-average{margin-left:auto;flex:0 0 auto;padding:8px 11px;border-radius:999px;background:rgba(139,171,147,.18);border:1px solid var(--glass-border);color:var(--ink);font:850 13px Manrope,sans-serif;white-space:nowrap}
+.show-review-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;padding:15px 16px 0}
+.show-review-score-badge{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;padding:9px 11px;border:1px solid var(--glass-border);border-radius:10px;background:var(--page);color:var(--muted-ink);font-size:11px;line-height:1.3}
+.show-review-score-badge b{font-size:10px;color:var(--ink);font-weight:750}
+.show-review-score-badge strong{color:var(--ink);font-size:12px;font-weight:850;white-space:nowrap}
+.show-review-text{margin:13px 16px 0;padding-top:12px;border-top:1px solid var(--glass-border);color:var(--ink);font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Per-show Like and Dislike controls. */
+.show-preference-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 18px;padding:12px 14px;border:1px solid var(--glass-border);border-radius:13px;background:var(--soft-surface)}
+.show-preference-label{margin-right:4px;color:var(--muted-ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.show-preference-button{min-width:88px;padding:9px 13px;border:1px solid var(--glass-border);border-radius:999px;background:var(--field-bg);color:var(--ink);font:750 11px Manrope,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.show-preference-button:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(143,181,158,.65)}
+.show-preference-button.is-selected{background:rgba(143,181,158,.2);border-color:rgba(143,181,158,.7);color:var(--ink)}
+.show-preference-button:disabled{opacity:.5;cursor:not-allowed}
+.show-preference-status{flex:1 1 100%;min-height:14px;color:var(--muted-ink);font-size:10px}
+.show-preference-signin{font-size:10px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+ .show-review-banner{height:82px;min-height:82px}
+ .show-review-heading{padding:0 12px;gap:9px}
+ .show-review-avatar{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;flex-basis:44px!important}
+ .show-review-profile-link{font-size:12px}
+ .show-review-average{padding:7px 9px;font-size:11px}
+ .show-review-scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:13px 12px 0}
+ .show-review-score-badge{padding:8px 9px;font-size:10px}
+ .show-review-score-badge b{font-size:9px}
+ .show-review-score-badge strong{font-size:11px}
+ .show-review-text{margin-left:12px;margin-right:12px;font-size:11px}
+ .show-preference-actions{gap:7px;padding:11px}
+ .show-preference-button{min-width:78px;padding:8px 11px;font-size:10px}
+}
