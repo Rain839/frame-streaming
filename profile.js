@@ -47,9 +47,11 @@
   let selectedRatingShow = null;
 
   const cleanSlugList = value => [...new Set((Array.isArray(value) ? value : []).filter(slug => SHOW_BY_ID.has(slug)))];
-  function makeShowTile(show) {
+  function makeShowTile(show, top3Action = false) {
+    const card = document.createElement("article");
+    card.className = "profile-show-tile glass";
     const link = document.createElement("a");
-    link.className = "profile-show-tile glass";
+    link.className = "profile-show-tile-link";
     link.href = show.page;
     const image = document.createElement("img");
     image.src = show.poster;
@@ -66,9 +68,20 @@
     score.textContent = "★ " + show.rating.toFixed(1) + " MDL";
     copy.append(name, meta, score);
     link.append(image, copy);
-    return link;
+    card.append(link);
+    if (top3Action && currentUser && viewingProfileId === currentUser.id) {
+      const isTop3 = profilePreferences.top_shows.includes(show.id);
+      const action = document.createElement("button");
+      action.type = "button";
+      action.className = "profile-top3-action";
+      action.textContent = isTop3 ? "Remove from Top 3" : "Add to Top 3";
+      action.setAttribute("aria-pressed", String(isTop3));
+      action.addEventListener("click", () => togglePreference("top_shows", show.id));
+      card.append(action);
+    }
+    return card;
   }
-  function renderShowGroup(targetId, values, emptyText) {
+  function renderShowGroup(targetId, values, emptyText, top3Action = false) {
     const host = $(targetId);
     if (!host) return;
     host.replaceChildren();
@@ -80,64 +93,10 @@
       host.append(empty);
       return;
     }
-    shows.forEach(show => host.append(makeShowTile(show)));
+    shows.forEach(show => host.append(makeShowTile(show, top3Action)));
   }
   function preferenceStatus(text) {
-    const node = $("profile-preference-status");
-    if (node) node.textContent = text || "";
-  }
-  function makePreferenceButton(label, active, action) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "profile-pref-choice" + (active ? " is-active" : "");
-    button.textContent = label;
-    button.setAttribute("aria-pressed", String(active));
-    button.addEventListener("click", action);
-    return button;
-  }
-  function renderPreferenceEditor() {
-    const host = $("profile-preference-grid");
-    if (!host) return;
-    host.replaceChildren();
-    SHOWS.forEach(show => {
-      const card = document.createElement("article");
-      card.className = "profile-pref-card glass";
-      const image = document.createElement("img");
-      image.src = show.poster;
-      image.alt = "";
-      image.loading = "lazy";
-      const info = document.createElement("div");
-      info.className = "profile-pref-info";
-      const title = document.createElement("strong");
-      title.textContent = show.name;
-      const meta = document.createElement("small");
-      meta.textContent = show.category + " · " + show.episodes + " episodes";
-      info.append(title, meta);
-      const actions = document.createElement("div");
-      actions.className = "profile-pref-actions";
-      actions.append(
-        makePreferenceButton("Top 3", profilePreferences.top_shows.includes(show.id), () => togglePreference("top_shows", show.id)),
-        makePreferenceButton("Like", profilePreferences.liked_shows.includes(show.id), () => togglePreference("liked_shows", show.id)),
-        makePreferenceButton("Dislike", profilePreferences.disliked_shows.includes(show.id), () => togglePreference("disliked_shows", show.id))
-      );
-      card.append(image, info, actions);
-      host.append(card);
-    });
-  }
-  function renderProfileDetails(userId, data, editable) {
-    viewingProfileId = userId;
-    profilePreferences = {
-      top_shows: cleanSlugList(data.top_shows),
-      liked_shows: cleanSlugList(data.liked_shows),
-      disliked_shows: cleanSlugList(data.disliked_shows)
-    };
-    $("profile-details-panel").hidden = false;
-    $("profile-preference-editor").hidden = !editable;
-    renderShowGroup("profile-top-shows", profilePreferences.top_shows, "No Top 3 selected yet.");
-    renderShowGroup("profile-liked-shows", profilePreferences.liked_shows, "No liked shows added yet.");
-    renderShowGroup("profile-disliked-shows", profilePreferences.disliked_shows, "No disliked shows added yet.");
-    if (editable) renderPreferenceEditor();
-    renderRateShowTiles();
+    if (message) setMessage(message, text || "");
   }
   function saveProfilePreferences() {
     if (!currentUser || viewingProfileId !== currentUser.id) return;
@@ -179,10 +138,9 @@
       }
     }
     profilePreferences = next;
-    renderShowGroup("profile-top-shows", next.top_shows, "No Top 3 selected yet.");
-    renderShowGroup("profile-liked-shows", next.liked_shows, "No liked shows added yet.");
-    renderShowGroup("profile-disliked-shows", next.disliked_shows, "No disliked shows added yet.");
-    renderPreferenceEditor();
+    renderShowGroup("profile-top-shows", next.top_shows, "No Top 3 selected yet.", true);
+    renderShowGroup("profile-liked-shows", next.liked_shows, "No liked shows added yet.", true);
+    renderShowGroup("profile-disliked-shows", next.disliked_shows, "No disliked shows added yet.", false);
     saveProfilePreferences();
   }
   function renderRateShowTiles() {
