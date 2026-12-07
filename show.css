@@ -170,3 +170,10 @@ html[data-theme="light"] .show-content-note{color:#805b24}
  .show-rating-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .show-rating-summary{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Donation link remains easy to reach on compact home-page headers. */
+.donation-mobile-link{display:none}
+@media(max-width:700px){
+ .donation-mobile-link{display:inline-flex;align-items:center;white-space:nowrap;padding:7px 8px;border:1px solid var(--glass-border);border-radius:999px;background:var(--soft-surface);color:var(--ink);font-size:9px;text-decoration:none}
+}
