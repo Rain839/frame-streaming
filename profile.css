@@ -146,3 +146,6 @@ html[data-theme="light"] .show-review-banner:after{background:linear-gradient(90
  .community-rating-summary small{text-align:left}
  .profile-main h1{font-size:28px}
 }
+
+.profile-top-actions .profile-return{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--glass-border);border-radius:999px;color:var(--muted-ink);font-size:11px;text-decoration:none;background:var(--soft-surface)}
+.profile-top-actions .profile-return:hover{color:var(--ink);border-color:rgba(143,181,158,.5)}
