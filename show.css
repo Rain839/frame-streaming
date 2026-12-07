@@ -116,8 +116,8 @@ html[data-theme="light"] .show-detail-hero .show-credit-row{color:#5d7068}
 /* MyDramaList score labels and the featured carousel transition */
 .show-tile-rating{display:inline-flex;align-items:center;gap:4px;margin-top:9px;color:#e9c77c;font-size:10px;font-weight:800;letter-spacing:.04em}
 .hero-carousel .hero-content,.hero-carousel .hero-poster-frame{transition:opacity .32s ease,transform .32s ease}
-.hero-carousel.is-changing .hero-content{opacity:.12;transform:translateY(5px)}
-.hero-carousel.is-changing .hero-poster-frame{opacity:.18}
+.hero-carousel.is-changing .hero-content{opacity:0;transform:translateX(-24px)}
+.hero-carousel.is-changing .hero-poster-frame{opacity:0;transform:translate(24px,-50%)}
 .hero-carousel .hero-art>img{animation:heroSoftEnter .48s ease both}
 .hero-carousel .hero-rating{color:#f0d18a;font-weight:800}
 .hero-carousel{touch-action:pan-y}
