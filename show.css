@@ -220,3 +220,9 @@ html[data-theme="light"] .show-content-note{color:#805b24}
  .show-preference-actions{gap:7px;padding:11px}
  .show-preference-button{min-width:78px;padding:8px 11px;font-size:10px}
 }
+
+
+/* Make the reviewer banner, avatar, name and overall score one profile link. */
+.show-review-profile-area{display:block;color:inherit;text-decoration:none;cursor:pointer;outline-offset:-3px}
+.show-review-profile-area:hover .show-review-profile-link{text-decoration:underline;text-underline-offset:3px}
+.show-review-profile-area:focus-visible{outline:2px solid var(--ink);border-radius:12px}
