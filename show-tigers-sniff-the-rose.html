@@ -9,6 +9,7 @@
 <body class="show-page" data-show-page="tigers-sniff-the-rose">
 <header class="topbar glass">
 <a class="brand" href="index.html"><span class="brand-mark">F</span> FRAME</a>
+<nav class="show-page-nav" aria-label="Main navigation"><a class="nav-link" href="index.html#home">Home</a><a class="nav-link" href="index.html#shows">Shows</a><a class="nav-link" href="donation.html">Donation</a></nav>
 <div class="episode-top-actions"><a class="profile-button" href="profile.html"><span class="avatar" data-profile-avatar>G</span><span data-profile-name>Guest</span></a><button class="theme-toggle glass" id="theme-toggle" type="button" aria-label="Switch theme"><span id="theme-icon">☼</span></button></div>
 </header>
 <main class="show-detail-main" id="show-page-content">
@@ -32,7 +33,40 @@
 <p class="show-detail-note" id="show-detail-note"></p>
 <div class="show-credit-row"><span><strong>Cast:</strong> <span id="show-cast"></span></span><span><strong>Director:</strong> <span id="show-director"></span></span></div>
 </section>
+
+<section class="show-rating-section glass" id="show-ratings">
+  <div class="show-rating-heading">
+    <div><p class="section-overline">FRAME COMMUNITY</p><h2>Rate this show</h2></div>
+    <span class="section-count">VIEWER RATINGS</span>
+  </div>
+  <p class="show-rating-intro">Share your thoughts on the story, acting, music, production, and overall entertainment. Your rating will also appear on your FRAME profile.</p>
+  <div class="show-rating-summary">
+    <div><span>FRAME community average</span><strong id="community-rating-average">— / 10</strong></div>
+    <small id="community-rating-count">Loading viewer ratings…</small>
+  </div>
+  <form id="show-review-form" class="show-rating-form">
+    <div class="show-rating-score-grid">
+      <label>Story <select id="review-story" required></select></label>
+      <label>Acting <select id="review-acting" required></select></label>
+      <label>Music <select id="review-music" required></select></label>
+      <label>Production <select id="review-production" required></select></label>
+      <label>Entertainment <select id="review-entertainment" required></select></label>
+    </div>
+    <label for="review-text">Your comment (optional)
+      <textarea id="review-text" maxlength="600" rows="3" placeholder="What did you think of this show?"></textarea>
+    </label>
+    <div class="show-rating-form-actions">
+      <button class="primary-btn" id="review-submit" type="submit">Submit rating</button>
+      <span id="review-form-status" role="status">Sign in to rate this show.</span>
+      <a class="rating-signin-link" id="rating-signin-link" href="profile.html" hidden>Sign in to rate</a>
+    </div>
+  </form>
+  <div class="show-rating-reviews">
+    <h3>Viewer reviews</h3>
+    <div id="show-review-list"></div>
+  </div>
+</section>
 </main>
 <footer class="watch-footer show-footer"><a class="brand" href="index.html">FRAME</a><span>Stories worth staying for.</span><span class="footer-right">Fan-made catalogue prototype</span></footer>
-<script src="show-page.js?v=20261207-3"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=20261205-1"></script><script src="supabase-client.js?v=20261205-1"></script><script src="profile-ui.js?v=20261206-7"></script><script src="liquid-glass.js?v=20261207-1" defer></script>
+<script src="show-page.js?v=20261207-4"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=20261205-1"></script><script src="supabase-client.js?v=20261205-1"></script><script src="profile-ui.js?v=20261206-7"></script><script src="show-ratings.js?v=20261207-1"></script><script src="liquid-glass.js?v=20261207-1" defer></script>
 </body></html>
