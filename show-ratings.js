@@ -11,6 +11,7 @@
     {key:"entertainment_rating", input:"review-entertainment", label:"Entertainment"}
   ];
   let currentUser = null;
+  let ownReviewId = null;
   let preferences = {top_shows:[],liked_shows:[],disliked_shows:[]};
   let reviewLoading = false;
   let preferenceSaving = false;
@@ -156,13 +157,14 @@
       scores.append(badge);
     });
     card.append(profileArea,scores);
-    if (currentUser && row.user_id === currentUser.id) {
+    if (currentUser && ownReviewId !== null && String(row.id) === String(ownReviewId)) {
       const actions = document.createElement("div");
       actions.className = "show-review-actions";
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "show-review-delete";
       remove.textContent = "Delete my review";
+      remove.setAttribute("aria-label", "Delete your review for this show");
       remove.addEventListener("click", () => deleteReview(row.id, remove));
       actions.append(remove);
       card.append(actions);
@@ -195,7 +197,8 @@
       $("community-rating-average").textContent = rows.length ? overall.toFixed(1) + " / 10" : "— / 10";
       $("community-rating-count").textContent = rows.length + (rows.length === 1 ? " viewer rating" : " viewer ratings");
 
-      const ownReview = rows.find(row => row.user_id === currentUser?.id);
+      const ownReview = rows.find(row => String(row.user_id) === String(currentUser?.id));
+      ownReviewId = ownReview?.id ?? null;
       criteria.forEach(item => {
         const select = $(item.input);
         select.value = ownReview ? String(ownReview[item.key]) : "";
