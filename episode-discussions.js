@@ -92,7 +92,7 @@
     ta.maxLength=2000;ta.placeholder=currentUser?"Write a reply…":"Sign in to reply";ta.disabled=!currentUser;
     const upload=makeUploadControl(f),preview=el("div","discussion-upload-preview");upload.picker.disabled=!currentUser;upload.picker.addEventListener("change",()=>previewFile(upload.picker,preview));
     const b=el("button","discussion-reply-submit","Reply");b.type="submit";b.disabled=!currentUser;
-    f.prepend(ta);f.insertBefore(preview,b);
+    f.prepend(ta);f.append(b);f.insertBefore(preview,b);
     f.addEventListener("submit",async e=>{
       e.preventDefault();if(!currentUser){say("Sign in to reply.");return}
       const content=ta.value.trim(),file=upload.picker.files?.[0];if(!content&&!file){say("Write a reply or attach an image/GIF first.");return}
