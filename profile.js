@@ -174,7 +174,9 @@
         next.liked_shows = next.liked_shows.filter(item => item !== slug);
         next.top_shows = next.top_shows.filter(item => item !== slug);
       }
-      if (kind === "liked_shows") next.disliked_shows = next.disliked_shows.filter(item => item !== slug);
+      if (kind === "liked_shows" || kind === "top_shows") {
+        next.disliked_shows = next.disliked_shows.filter(item => item !== slug);
+      }
     }
     profilePreferences = next;
     renderShowGroup("profile-top-shows", next.top_shows, "No Top 3 selected yet.");
