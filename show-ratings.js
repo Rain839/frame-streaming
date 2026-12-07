@@ -107,6 +107,11 @@
     const card = document.createElement("article");
     card.className = "show-review-card glass";
 
+    const profileArea = document.createElement("a");
+    profileArea.className = "show-review-profile-area";
+    profileArea.href = "profile.html?id=" + encodeURIComponent(row.user_id);
+    profileArea.setAttribute("aria-label", "View " + (person?.display_name || "FRAME User") + "'s profile");
+
     const banner = document.createElement("div");
     banner.className = "show-review-banner";
     const bannerUrl = publicUrl("banners",person?.banner_path);
@@ -125,9 +130,8 @@
     }
     const identity = document.createElement("div");
     identity.className = "show-review-identity";
-    const name = document.createElement("a");
+    const name = document.createElement("span");
     name.className = "show-review-profile-link";
-    name.href = "profile.html?id=" + encodeURIComponent(row.user_id);
     name.textContent = person?.display_name || "FRAME User";
     const date = document.createElement("small");
     date.textContent = "Rated " + new Date(row.updated_at || row.created_at).toLocaleDateString();
@@ -137,6 +141,7 @@
     score.className = "show-review-average";
     score.textContent = average(row).toFixed(1) + " / 10";
     heading.append(avatar,identity,score);
+    profileArea.append(banner,heading);
 
     const scores = document.createElement("div");
     scores.className = "show-review-scores";
@@ -150,7 +155,7 @@
       badge.append(label,value);
       scores.append(badge);
     });
-    card.append(banner,heading,scores);
+    card.append(profileArea,scores);
     if (row.review_text) {
       const note = document.createElement("p");
       note.className = "show-review-text";
