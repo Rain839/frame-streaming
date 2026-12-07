@@ -107,3 +107,8 @@ html[data-theme="light"] .show-detail-stat small{color:#62766e}
  .show-page .episode-card strong{font-size:10px}
  .show-page .episode-card small{font-size:8px}
 }
+
+.show-credit-row{display:grid;gap:8px;margin-top:18px;color:var(--muted-ink);font-size:11px;line-height:1.6}
+.show-credit-row strong{color:var(--ink)}
+html[data-theme="light"] .show-detail-hero .show-credit-row{color:#5d7068}
+.show-page .show-episodes-section{margin-bottom:40px}
