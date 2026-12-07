@@ -102,3 +102,13 @@ html[data-theme="dark"]{--bg:var(--page);--text:var(--ink);--muted:var(--muted-i
 .episode-label{flex:1;min-width:0}
 html[data-theme="light"] .episode-thumb{border-color:rgba(255,255,255,.86);box-shadow:0 5px 14px rgba(45,68,84,.13)}
 @media(max-width:700px){.episode-thumb{width:42px;height:42px;flex-basis:42px;border-radius:10px}.episode-card{gap:8px}.episode-card strong{font-size:10px}.episode-card small{font-size:8px}}
+
+/* Light-mode page canvas: subtle color behind translucent glass */
+html[data-theme="light"] body{
+ background-color:#e9f0f3;
+ background-image:radial-gradient(850px 520px at 8% -8%,rgba(255,255,255,.78),transparent 66%),radial-gradient(780px 540px at 100% 42%,rgba(195,220,219,.34),transparent 68%);
+ background-attachment:fixed
+}
+/* The cinematic hero always has a true black fallback/backplate */
+.hero{background:#000!important}
+.hero-art{background-color:#000!important;background-image:none!important}
