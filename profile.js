@@ -122,25 +122,31 @@
     };
     const list = next[kind];
     const index = list.indexOf(slug);
-    if (index >= 0) list.splice(index, 1);
-    else {
-      if (kind === "top_shows" && list.length >= 3) {
-        preferenceStatus("You can choose a maximum of three Top 3 shows.");
-        return;
+    if (index >= 0) {
+      list.splice(index, 1);
+      if (kind === "liked_shows") next.top_shows = next.top_shows.filter(item => item !== slug);
+    } else {
+      if (kind === "top_shows") {
+        if (!next.liked_shows.includes(slug)) {
+          preferenceStatus("Add this show to your Likes before placing it in your Top 3.");
+          return;
+        }
+        if (list.length >= 3) {
+          preferenceStatus("You can choose a maximum of three Top 3 shows.");
+          return;
+        }
       }
       list.push(slug);
       if (kind === "disliked_shows") {
         next.liked_shows = next.liked_shows.filter(item => item !== slug);
         next.top_shows = next.top_shows.filter(item => item !== slug);
       }
-      if (kind === "liked_shows" || kind === "top_shows") {
-        next.disliked_shows = next.disliked_shows.filter(item => item !== slug);
-      }
+      if (kind === "liked_shows") next.disliked_shows = next.disliked_shows.filter(item => item !== slug);
     }
     profilePreferences = next;
     renderShowGroup("profile-top-shows", next.top_shows, "No Top 3 selected yet.", true);
     renderShowGroup("profile-liked-shows", next.liked_shows, "No liked shows added yet.", true);
-    renderShowGroup("profile-disliked-shows", next.disliked_shows, "No disliked shows added yet.", false);
+    renderShowGroup("profile-disliked-shows", next.disliked_shows, "No disliked shows added yet.");
     saveProfilePreferences();
   }
   function renderRateShowTiles() {
