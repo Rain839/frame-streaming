@@ -25,7 +25,7 @@
     const label=el("label","discussion-upload-label","Add image / GIF"),picker=el("input","discussion-file");
     picker.type="file";picker.accept="image/gif,image/png,image/jpeg,image/webp";label.append(picker);
     const hint=el("span","discussion-file-hint","GIF, PNG, JPG or WebP · max 10 MB");
-    targetForm.append(label,hint);return {picker,hint};
+    targetForm.append(label,hint);return {picker,hint,label};
   }
   function previewFile(picker,preview){
     preview.replaceChildren();const file=picker.files?.[0];if(!file)return;
@@ -34,8 +34,8 @@
     remove.addEventListener("click",()=>{picker.value="";preview.replaceChildren();URL.revokeObjectURL(img.src)});
     preview.append(img,remove);
   }
-  const topUpload=makeUploadControl(form),topPicker=topUpload.picker,topPreview=el("div","discussion-upload-preview");
-  form.insertBefore(topPreview,form.querySelector("button"));topPicker.addEventListener("change",()=>previewFile(topPicker,topPreview));
+  const topUpload=makeUploadControl(form),topPicker=topUpload.picker,topPreview=el("div","discussion-upload-preview"),submitButton=form.querySelector("button[type=submit]");
+  form.insertBefore(topUpload.label,submitButton);form.insertBefore(topUpload.hint,submitButton);form.insertBefore(topPreview,submitButton);topPicker.addEventListener("change",()=>previewFile(topPicker,topPreview));
 
   async function softDelete(table,row,kind){
     if(!currentUser||row.user_id!==currentUser.id)return;
