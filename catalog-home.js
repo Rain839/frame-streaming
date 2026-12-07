@@ -16,7 +16,7 @@ function showTile(show){
 const a=document.createElement("a");a.className="show-tile glass";a.href=show.page;
 a.dataset.category=show.category;a.dataset.search=(show.name+" "+show.categoryLabel+" "+show.genres.join(" ")).toLowerCase();
 const artBox=document.createElement("div");artBox.className="show-tile-poster";
-const img=document.createElement("img");img.src=show.poster;img.alt=show.name+" poster";img.loading="lazy";img.decoding="async";artBox.append(img);
+const img=document.createElement("img");img.src=show.poster;img.alt=show.name+" poster";img.loading="lazy";img.decoding="async";artBox.append(img);if(show.id==="sunshine-through-the-rain"){const badge=document.createElement("span");badge.className="recommendation-badge";badge.innerHTML='<span class="recommendation-badge-mark" aria-hidden="true">✦</span><span>MOST RECOMMENDED</span>';artBox.append(badge)}
 const caption=document.createElement("div");caption.className="show-tile-caption";
 const name=document.createElement("strong");name.textContent=show.name;
 const small=document.createElement("small");small.textContent=show.year+" · "+show.categoryLabel+" · "+show.episodes+" episodes";
