@@ -226,3 +226,10 @@ html[data-theme="light"] .show-content-note{color:#805b24}
 .show-review-profile-area{display:block;color:inherit;text-decoration:none;cursor:pointer;outline-offset:-3px}
 .show-review-profile-area:hover .show-review-profile-link{text-decoration:underline;text-underline-offset:3px}
 .show-review-profile-area:focus-visible{outline:2px solid var(--ink);border-radius:12px}
+
+
+.show-review-actions{display:flex;justify-content:flex-end;padding:10px 16px 0}
+.show-review-delete{border:1px solid var(--glass-border);border-radius:999px;padding:7px 11px;background:transparent;color:var(--muted-ink);font:650 10px Manrope,sans-serif;cursor:pointer}
+.show-review-delete:hover{border-color:rgba(190,90,90,.65);color:var(--ink)}
+.show-review-delete:disabled{opacity:.55;cursor:wait}
+@media(max-width:700px){.show-review-actions{padding:9px 12px 0}}
