@@ -16,7 +16,7 @@ let toastTimer;
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
 function user(){try{return JSON.parse(localStorage.getItem(USER_KEY))}catch{return null}}
 function list(){try{return JSON.parse(localStorage.getItem(LIST_KEY))||[]}catch{return []}}
-function renderUser(){const u=user();$("profile-label").textContent=u?u.name:"Guest";$("avatar").textContent=u?u.name.charAt(0).toUpperCase():"G";$("profile-button").title=u?"Account menu — tap to log out":"Sign in"}
+function renderUser(){const u=user(),name=document.querySelector("[data-profile-name]"),avatar=document.querySelector("[data-profile-avatar]"),button=document.querySelector(".profile-button");if(name)name.textContent=u?u.name:"Guest";if(avatar)avatar.textContent=u?u.name.charAt(0).toUpperCase():"G";if(button)button.title=u?"Account menu":"Sign in"}
 function currentShow(){return window.FRAME_FEATURED_SHOW||SHOW}
 function catalogShows(){return window.FRAME_SHOWS||[SHOW]}
 function renderList(){
