@@ -156,6 +156,17 @@
       scores.append(badge);
     });
     card.append(profileArea,scores);
+    if (currentUser && row.user_id === currentUser.id) {
+      const actions = document.createElement("div");
+      actions.className = "show-review-actions";
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "show-review-delete";
+      remove.textContent = "Delete my review";
+      remove.addEventListener("click", () => deleteReview(row.id, remove));
+      actions.append(remove);
+      card.append(actions);
+    }
     if (row.review_text) {
       const note = document.createElement("p");
       note.className = "show-review-text";
@@ -220,6 +231,23 @@
       $("community-rating-count").textContent = "Please try again later.";
     } finally {
       reviewLoading = false;
+    }
+  }
+
+  async function deleteReview(reviewId, button) {
+    if (!currentUser || !reviewId || !window.confirm("Delete your rating for this show? This cannot be undone.")) return;
+    button.disabled = true;
+    button.textContent = "Deleting…";
+    try {
+      const {error} = await supabase.from("show_reviews")
+        .delete().eq("id",reviewId).eq("user_id",currentUser.id);
+      if (error) throw error;
+      $("review-form-status").textContent = "Your review has been deleted.";
+      await loadReviews();
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "Delete my review";
+      $("review-form-status").textContent = "Could not delete your review: " + error.message;
     }
   }
 
