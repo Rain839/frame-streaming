@@ -149,3 +149,19 @@ html[data-theme="light"] .show-review-banner:after{background:linear-gradient(90
 
 .profile-top-actions .profile-return{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--glass-border);border-radius:999px;color:var(--muted-ink);font-size:11px;text-decoration:none;background:var(--soft-surface)}
 .profile-top-actions .profile-return:hover{color:var(--ink);border-color:rgba(143,181,158,.5)}
+
+
+/* The profile header, show picks and viewer ratings share one continuous card. */
+.profile-card>.public-profile-card,
+.profile-card>.profile-details-card{
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.profile-card>.public-profile-card{padding:0 0 18px}
+.profile-card>.profile-details-card{padding:0 0 28px}
+.profile-card>.profile-details-card .profile-show-section:first-child{padding-top:25px}
