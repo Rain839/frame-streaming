@@ -89,3 +89,7 @@ html[data-theme="light"] .player-shell{background:#101714;color:#edf2ef}
 }
 .frame-admin-badge::before{content:"✦";font-size:10px;line-height:1;color:#ffe7a4}
 @media(max-width:520px){.frame-admin-badge{margin-left:5px;padding:4px 6px;font-size:7px}}
+
+/* Keep legacy component tokens in sync with the global theme */
+html[data-theme="light"]{--bg:var(--page);--text:var(--ink);--muted:var(--muted-ink);--panel:var(--glass-bg);--line:var(--glass-border)}
+html[data-theme="dark"]{--bg:var(--page);--text:var(--ink);--muted:var(--muted-ink);--panel:var(--glass-bg);--line:var(--glass-border)}
