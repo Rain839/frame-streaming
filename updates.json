@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "9b29a31fab34084df0c133255cec540304c7a71c",
-  "generated_at": "2026-12-08T11:29:46.521Z",
+  "last_processed_sha": "40aeeeb3c5c9ebfa42caf4aea3d00e9afe2df7af",
+  "generated_at": "2026-12-08T11:36:58.815Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -237,6 +237,36 @@
         }
       ],
       "committed_at": "2026-12-08T19:24:23+08:00"
+    },
+    {
+      "source_sha": "40aeeeb3c5c9ebfa42caf4aea3d00e9afe2df7af",
+      "title": "FRAME development bulletin",
+      "summary": "• website's look and feel: Fix compact mobile navbar and admin badge layout.\n• announcements.html: Refresh announcement page mobile header styles.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/ef01bda3b84d4f0507f2edf996366e60db0db88f",
+      "files": [
+        "announcements.html",
+        "styles.css"
+      ],
+      "commits": [
+        {
+          "sha": "ef01bda3b84d4f0507f2edf996366e60db0db88f",
+          "subject": "Fix compact mobile navbar and admin badge layout",
+          "url": "https://github.com/Rain839/frame-streaming/commit/ef01bda3b84d4f0507f2edf996366e60db0db88f",
+          "files": [
+            "styles.css"
+          ]
+        },
+        {
+          "sha": "40aeeeb3c5c9ebfa42caf4aea3d00e9afe2df7af",
+          "subject": "Refresh announcement page mobile header styles",
+          "url": "https://github.com/Rain839/frame-streaming/commit/40aeeeb3c5c9ebfa42caf4aea3d00e9afe2df7af",
+          "files": [
+            "announcements.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T19:31:31+08:00"
     }
   ]
 }
