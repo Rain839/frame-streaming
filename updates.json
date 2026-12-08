@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "df69d7bf9141cd2597611faa197c7b4b169704d7",
-  "generated_at": "2026-12-08T11:51:32.150Z",
+  "last_processed_sha": "969d517bd2f56254c9036c7b3dfab01465022e74",
+  "generated_at": "2026-12-08T12:46:51.650Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -327,6 +327,45 @@
         }
       ],
       "committed_at": "2026-12-08T19:51:03+08:00"
+    },
+    {
+      "source_sha": "969d517bd2f56254c9036c7b3dfab01465022e74",
+      "title": "FRAME development bulletin",
+      "summary": "• homepage: Refresh announcement feed script cache.\n• announcements.html: Refresh announcement feed script cache.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/4b744a6b8630e0416b477c3f5774f05230f63a34",
+      "files": [
+        "announcement-feed.js",
+        "announcements.html",
+        "index.html"
+      ],
+      "commits": [
+        {
+          "sha": "4b744a6b8630e0416b477c3f5774f05230f63a34",
+          "subject": "Keep public announcements visible when guest popup check fails",
+          "url": "https://github.com/Rain839/frame-streaming/commit/4b744a6b8630e0416b477c3f5774f05230f63a34",
+          "files": [
+            "announcement-feed.js"
+          ]
+        },
+        {
+          "sha": "573cdfc6303e7ea7a987a2f305e087a23ac394e8",
+          "subject": "Refresh announcement feed script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/573cdfc6303e7ea7a987a2f305e087a23ac394e8",
+          "files": [
+            "index.html"
+          ]
+        },
+        {
+          "sha": "969d517bd2f56254c9036c7b3dfab01465022e74",
+          "subject": "Refresh announcement feed script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/969d517bd2f56254c9036c7b3dfab01465022e74",
+          "files": [
+            "announcements.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T20:46:16+08:00"
     }
   ]
 }
