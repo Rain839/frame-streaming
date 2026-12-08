@@ -276,3 +276,10 @@ html[data-theme="light"] .show-recommendation-card{background:rgba(255,255,255,.
  .show-recommendation-copy small{font-size:8px}
  .show-recommendation-rating{font-size:9px}
 }
+
+
+/* Personalized home recommendations from saved Likes. */
+.personalized-recommendations{padding-top:22px;padding-bottom:22px}
+.personalized-intro{margin:7px 0 0;color:var(--muted-ink);font-size:11px;line-height:1.5}
+.personalized-recommendations .show-recommendations-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.personalized-recommendations{padding-top:14px;padding-bottom:14px}.personalized-recommendations .show-recommendations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
