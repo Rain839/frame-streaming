@@ -1,6 +1,82 @@
 {
   "version": 1,
-  "last_processed_sha": "1de29ccc9748599950965ee332344c0706abc182",
-  "generated_at": null,
-  "updates": []
+  "last_processed_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
+  "generated_at": "2026-12-08T10:29:26.143Z",
+  "updates": [
+    {
+      "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
+      "title": "Add admin-approved announcement update schema",
+      "summary": "This website update groups 7 related code changes:\n• add admin-approved announcement update schema — Updated the Supabase database setup.\n• add private site update approval controls to admin dashboard — Updated the admin dashboard.\n• add automatic update review queue and publish approvals — Updated the admin dashboard.\n• style the admin update review and approval interface — Updated the admin dashboard.\n• add the homepage announcements and updates section — Updated the homepage.\n• show published announcements and notify visitors — Updated the homepage.\n• style the compact announcements panel and user popups — Updated the website's visual design.",
+      "category": "major",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/46ff395b2e719a692729d83ec52116cba9835bad",
+      "files": [
+        "admin.css",
+        "admin.html",
+        "admin.js",
+        "announcement-feed.js",
+        "announcement-updates-migration.sql",
+        "index.html",
+        "show.css"
+      ],
+      "commits": [
+        {
+          "sha": "46ff395b2e719a692729d83ec52116cba9835bad",
+          "subject": "add admin-approved announcement update schema",
+          "url": "https://github.com/Rain839/frame-streaming/commit/46ff395b2e719a692729d83ec52116cba9835bad",
+          "files": [
+            "announcement-updates-migration.sql"
+          ]
+        },
+        {
+          "sha": "7f4c5bc9c7a7afbed1073e8866dbc2bf09a29155",
+          "subject": "add private site update approval controls to admin dashboard",
+          "url": "https://github.com/Rain839/frame-streaming/commit/7f4c5bc9c7a7afbed1073e8866dbc2bf09a29155",
+          "files": [
+            "admin.html"
+          ]
+        },
+        {
+          "sha": "f34c78b9c59491938a66d4b4f934ba2dd1d78ab2",
+          "subject": "add automatic update review queue and publish approvals",
+          "url": "https://github.com/Rain839/frame-streaming/commit/f34c78b9c59491938a66d4b4f934ba2dd1d78ab2",
+          "files": [
+            "admin.js"
+          ]
+        },
+        {
+          "sha": "8cfcec02e6c02b662ca3ec1028058dbda79718e4",
+          "subject": "style the admin update review and approval interface",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8cfcec02e6c02b662ca3ec1028058dbda79718e4",
+          "files": [
+            "admin.css"
+          ]
+        },
+        {
+          "sha": "a8c8962db86a78a47c53f60545b916340f9c3372",
+          "subject": "add the homepage announcements and updates section",
+          "url": "https://github.com/Rain839/frame-streaming/commit/a8c8962db86a78a47c53f60545b916340f9c3372",
+          "files": [
+            "index.html"
+          ]
+        },
+        {
+          "sha": "b457c6c63f8582f15eec8271b3a011f8078e63fe",
+          "subject": "show published announcements and notify visitors",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b457c6c63f8582f15eec8271b3a011f8078e63fe",
+          "files": [
+            "announcement-feed.js"
+          ]
+        },
+        {
+          "sha": "7ca3ee79cacae82fd06d38ad3322feb5b9c35fb2",
+          "subject": "style the compact announcements panel and user popups",
+          "url": "https://github.com/Rain839/frame-streaming/commit/7ca3ee79cacae82fd06d38ad3322feb5b9c35fb2",
+          "files": [
+            "show.css"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T18:28:10+08:00"
+    }
+  ]
 }
