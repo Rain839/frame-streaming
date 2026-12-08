@@ -21,9 +21,10 @@
   toggle.setAttribute("aria-expanded","false");
   toggle.addEventListener("click",()=>{
    const expanded=toggle.getAttribute("aria-expanded")==="true";
-   items.forEach((item,index)=>{item.hidden=!expanded&&index>=3;});
-   toggle.setAttribute("aria-expanded",String(!expanded));
-   toggle.textContent=expanded?"Show more":"Hide";
+   const nextExpanded=!expanded;
+   items.forEach((item,index)=>{item.hidden=!nextExpanded&&index>=3;});
+   toggle.setAttribute("aria-expanded",String(nextExpanded));
+   toggle.textContent=nextExpanded?"Hide":"Show more";
   });
   list.insertAdjacentElement("afterend",toggle);
  }
@@ -74,10 +75,11 @@
   updateRows=data||[];
   const pending=updateRows.filter(row=>row.status==="pending").length;
   $("pending-update-count").textContent=pending+" pending";
-  list.innerHTML=updateRows.length?updateRows.map(row=>{
-   const state=row.status==="pending"?"Awaiting approval":row.status==="published"?"Published":"Dismissed";
+  const visibleRows=updateRows.filter(row=>row.status!=="dismissed");
+  list.innerHTML=visibleRows.length?visibleRows.map(row=>{
+   const state=row.status==="pending"?"Awaiting approval":"Published";
    return '<article class="admin-item admin-update-item"><div class="admin-update-copy"><div class="admin-update-titleline"><strong>'+esc(row.title)+'</strong><span class="admin-category '+esc(row.category)+'">'+esc(categoryLabel(row.category))+'</span></div><p>'+esc(row.body)+'</p><small>'+esc(state)+' · Detected '+esc(dateLabel(row.committed_at))+'</small></div>'+(row.status==="pending"?'<button type="button" data-review-sha="'+esc(row.source_sha)+'">Review</button>':'<span class="admin-update-state">'+esc(state)+'</span>')+'</article>';
-  }).join(""):'<p class="admin-empty">No website updates have been detected yet.</p>';
+  }).join(""):'<p class="admin-empty">No website updates to show.</p>';
   applySectionLimit("site-update-list");
   list.querySelectorAll("[data-review-sha]").forEach(button=>button.addEventListener("click",()=>{const row=updateRows.find(item=>item.source_sha===button.dataset.reviewSha);if(row)openReview(row);}));
  }
