@@ -11,7 +11,7 @@
  function makeRow(item){
   const row=document.createElement("article");row.className="announcement-row";
   const meta=document.createElement("div");meta.className="announcement-row-meta";
-  const badge=document.createElement("span");badge.className="announcement-category "+(item.category==="major"?"major":"minor");badge.textContent=item.category==="major"?"Major update":item.category==="announcement"?"Announcement":"Minor update";
+  const badge=document.createElement("span");badge.className="announcement-category "+(item.category==="announcement"?"announcement":item.category==="major"?"major":"minor");badge.textContent=item.category==="major"?"Major update":item.category==="announcement"?"Announcement":"Minor update";
   const date=document.createElement("time");date.textContent=dateLabel(item.published_at||item.created_at);meta.append(badge,date);
   const copy=document.createElement("div");copy.className="announcement-row-copy";
   const title=document.createElement("strong");title.textContent=item.title;
@@ -23,7 +23,7 @@
   const visible=isArchive?announcements:announcements.slice(0,1);
   if(!visible.length){const empty=document.createElement("p");empty.className="announcement-empty";empty.textContent="Approved announcements will appear here.";list.append(empty);}
   else visible.forEach(item=>list.append(makeRow(item)));
-  if(!isArchive){expand.hidden=announcements.length<=1;}
+  if(!isArchive){expand.hidden=false;}
  }
  function ensurePopup(){
   let overlay=document.getElementById("announcement-popup");
