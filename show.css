@@ -249,3 +249,30 @@ html[data-theme="light"] .show-review-delete{color:#9b3030;background:rgba(190,6
 html[data-theme="light"] .recommendation-badge{background:rgba(246,241,226,.96);color:#35463b;border-color:rgba(108,126,96,.65);box-shadow:0 5px 18px rgba(40,48,35,.16)}
 html[data-theme="light"] .recommendation-badge-mark{color:#8b7041;border-color:rgba(139,112,65,.55)}
 @media(max-width:700px){.recommendation-badge{top:9px;left:9px;gap:5px;padding:7px 8px;font-size:7px;letter-spacing:.09em}.recommendation-badge-mark{width:13px;height:13px;font-size:8px}}
+
+
+/* More Like This: editorial recommendation cards on show detail pages. */
+.show-recommendations{margin:38px 0 8px}
+.show-recommendations-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.show-recommendations-heading h2{margin:5px 0 0;font:800 25px/1.15 Manrope,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.show-recommendations-intro{margin:7px 0 0;color:var(--muted-ink);font-size:11px;line-height:1.5}
+.show-recommendations-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.show-recommendation-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:16px;color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.show-recommendation-card:hover{transform:translateY(-3px);border-color:rgba(169,203,184,.52);box-shadow:0 14px 32px rgba(0,0,0,.16)}
+.show-recommendation-card>img{display:block;width:100%;aspect-ratio:2/2.65;object-fit:cover;background:#17201e}
+.show-recommendation-copy{display:grid;gap:6px;padding:12px}
+.show-recommendation-copy strong{font:750 13px/1.3 Manrope,sans-serif}
+.show-recommendation-copy small{font-size:9px;line-height:1.45;color:var(--muted-ink);text-transform:capitalize}
+.show-recommendation-rating{font-size:10px;font-weight:850;color:#d6b56e}
+.show-recommendation-copy .show-recommendation-reason{text-transform:none;padding-top:7px;border-top:1px solid var(--glass-border)}
+html[data-theme="light"] .show-recommendation-card{background:rgba(255,255,255,.22)}
+@media(max-width:700px){
+ .show-recommendations{margin-top:28px}
+ .show-recommendations-heading h2{font-size:21px}
+ .show-recommendations-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .show-recommendation-card{border-radius:13px}
+ .show-recommendation-copy{padding:9px;gap:5px}
+ .show-recommendation-copy strong{font-size:11px}
+ .show-recommendation-copy small{font-size:8px}
+ .show-recommendation-rating{font-size:9px}
+}
