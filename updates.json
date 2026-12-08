@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "b8fa66eb231883d9b081ff4043ec0480bb8904ea",
-  "generated_at": "2026-12-08T13:36:54.590Z",
+  "last_processed_sha": "860a30180425e2d02b1b77e81e6d2988e49ff4d9",
+  "generated_at": "2026-12-08T13:39:46.647Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -732,6 +732,252 @@
         }
       ],
       "committed_at": "2026-12-08T21:36:26+08:00"
+    },
+    {
+      "source_sha": "860a30180425e2d02b1b77e81e6d2988e49ff4d9",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Enable shared player fallback.\n• show and episode pages: Enable shared player fallback.",
+      "category": "major",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/1c4af240b4ee26c529ee57f682b67a44fe106c34",
+      "files": [
+        "catalog-episode.html",
+        "episode-01.html",
+        "episode-02.html",
+        "episode-03.html",
+        "episode-04.html",
+        "episode-05.html",
+        "episode-06.html",
+        "episode-07.html",
+        "episode-08.html",
+        "episode-09.html",
+        "episode-10.html",
+        "episode-11.html",
+        "episode-12.html",
+        "episode-13.html",
+        "episode-14.html",
+        "episode-15.html",
+        "episode-16.html",
+        "episode-17.html",
+        "episode-18.html",
+        "episode-19.html",
+        "episode-20.html",
+        "episode-21.html",
+        "episode-22.html",
+        "episode-23.html",
+        "episode-24.html",
+        "player-fallback.js"
+      ],
+      "commits": [
+        {
+          "sha": "1c4af240b4ee26c529ee57f682b67a44fe106c34",
+          "subject": "Add universal episode player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/1c4af240b4ee26c529ee57f682b67a44fe106c34",
+          "files": [
+            "player-fallback.js"
+          ]
+        },
+        {
+          "sha": "f65b5674eb615e3eb6d8b4b79fe082791385a56e",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/f65b5674eb615e3eb6d8b4b79fe082791385a56e",
+          "files": [
+            "catalog-episode.html"
+          ]
+        },
+        {
+          "sha": "da18b57de1717dff8f9482b86853395a759e9eac",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/da18b57de1717dff8f9482b86853395a759e9eac",
+          "files": [
+            "episode-01.html"
+          ]
+        },
+        {
+          "sha": "363e98f9c74003a8c1709cdc9fd3facbfc90c6d9",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/363e98f9c74003a8c1709cdc9fd3facbfc90c6d9",
+          "files": [
+            "episode-02.html"
+          ]
+        },
+        {
+          "sha": "9675b7fa5ba19d8b78c07ad7606a99a58098ccad",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/9675b7fa5ba19d8b78c07ad7606a99a58098ccad",
+          "files": [
+            "episode-03.html"
+          ]
+        },
+        {
+          "sha": "8bf0b4bcf90e0a6ab2323b2fca6e2d50dc1377da",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8bf0b4bcf90e0a6ab2323b2fca6e2d50dc1377da",
+          "files": [
+            "episode-04.html"
+          ]
+        },
+        {
+          "sha": "fe35e2004916c6a29080b11392efb93fc0408988",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/fe35e2004916c6a29080b11392efb93fc0408988",
+          "files": [
+            "episode-05.html"
+          ]
+        },
+        {
+          "sha": "fd2d8fdee70234a1af96fb54109b7d68ffac1a96",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/fd2d8fdee70234a1af96fb54109b7d68ffac1a96",
+          "files": [
+            "episode-06.html"
+          ]
+        },
+        {
+          "sha": "353c88a7fc5b24f4b5a3d7d4954d9a4b001f5d6d",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/353c88a7fc5b24f4b5a3d7d4954d9a4b001f5d6d",
+          "files": [
+            "episode-07.html"
+          ]
+        },
+        {
+          "sha": "a9fe9846309fdf11f5caf99f5609d5da6625e470",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/a9fe9846309fdf11f5caf99f5609d5da6625e470",
+          "files": [
+            "episode-08.html"
+          ]
+        },
+        {
+          "sha": "d69d0e0ab04e6f172e1a4d304287d86f8e9632cb",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/d69d0e0ab04e6f172e1a4d304287d86f8e9632cb",
+          "files": [
+            "episode-09.html"
+          ]
+        },
+        {
+          "sha": "36c98cd7034780d0bc899a911d0caf7a3d1c6796",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/36c98cd7034780d0bc899a911d0caf7a3d1c6796",
+          "files": [
+            "episode-10.html"
+          ]
+        },
+        {
+          "sha": "c99a580f87e3ed831d8c58da8d71e9d604310a14",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c99a580f87e3ed831d8c58da8d71e9d604310a14",
+          "files": [
+            "episode-11.html"
+          ]
+        },
+        {
+          "sha": "d006205768653250182e9e7ad86a15349a73498c",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/d006205768653250182e9e7ad86a15349a73498c",
+          "files": [
+            "episode-12.html"
+          ]
+        },
+        {
+          "sha": "cb12c537de539f6d68fee564bd199838646952c6",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/cb12c537de539f6d68fee564bd199838646952c6",
+          "files": [
+            "episode-13.html"
+          ]
+        },
+        {
+          "sha": "f10e58d4f56ff2ffc5c119da714c29251d5e775a",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/f10e58d4f56ff2ffc5c119da714c29251d5e775a",
+          "files": [
+            "episode-14.html"
+          ]
+        },
+        {
+          "sha": "87e0f68b2c05a16733ba07c82e80395498f6133d",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/87e0f68b2c05a16733ba07c82e80395498f6133d",
+          "files": [
+            "episode-15.html"
+          ]
+        },
+        {
+          "sha": "053f00b071a0f9d1702616a5519a0fbb6343059b",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/053f00b071a0f9d1702616a5519a0fbb6343059b",
+          "files": [
+            "episode-16.html"
+          ]
+        },
+        {
+          "sha": "5210201855e0bc3ec117a7b006960c54cf0731b2",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/5210201855e0bc3ec117a7b006960c54cf0731b2",
+          "files": [
+            "episode-17.html"
+          ]
+        },
+        {
+          "sha": "b18eaab00229597a2a6015fd6c54be35abcaea35",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b18eaab00229597a2a6015fd6c54be35abcaea35",
+          "files": [
+            "episode-18.html"
+          ]
+        },
+        {
+          "sha": "a76597179f7fcc5eb4456c438675f8b31297ae18",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/a76597179f7fcc5eb4456c438675f8b31297ae18",
+          "files": [
+            "episode-19.html"
+          ]
+        },
+        {
+          "sha": "1e5c6e4599d9439ebe23636474da2cf3ebd95733",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/1e5c6e4599d9439ebe23636474da2cf3ebd95733",
+          "files": [
+            "episode-20.html"
+          ]
+        },
+        {
+          "sha": "8f571d529542fae5e717bad76af590b8ad79fe4c",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8f571d529542fae5e717bad76af590b8ad79fe4c",
+          "files": [
+            "episode-21.html"
+          ]
+        },
+        {
+          "sha": "b3a4fb2cc3de45ea0e56bb5555e9438bf16cac03",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b3a4fb2cc3de45ea0e56bb5555e9438bf16cac03",
+          "files": [
+            "episode-22.html"
+          ]
+        },
+        {
+          "sha": "797a40cec235f15baddb249d03d4a28ff35a4c87",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/797a40cec235f15baddb249d03d4a28ff35a4c87",
+          "files": [
+            "episode-23.html"
+          ]
+        },
+        {
+          "sha": "860a30180425e2d02b1b77e81e6d2988e49ff4d9",
+          "subject": "Enable shared player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/860a30180425e2d02b1b77e81e6d2988e49ff4d9",
+          "files": [
+            "episode-24.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T21:39:09+08:00"
     }
   ]
 }
