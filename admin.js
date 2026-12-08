@@ -5,7 +5,7 @@
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const dateLabel=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});};
  let user=null, currentReview=null, updateRows=[];
- function categoryLabel(value){return value==="major"?"Major update":"Minor update";}
+ function categoryLabel(value){return value==="major"?"Major update":value==="announcement"?"Announcement":"Minor update";}
  async function check(){
   const {data:{session}}=await sb.auth.getSession();user=session?.user;
   if(!user){status.textContent="Sign in required";denied.hidden=false;return;}
