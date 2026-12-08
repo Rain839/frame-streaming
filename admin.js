@@ -6,6 +6,27 @@
  const dateLabel=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});};
  let user=null, currentReview=null, updateRows=[];
  function categoryLabel(value){return value==="major"?"Major update":value==="announcement"?"Announcement":"Minor update";}
+ function applySectionLimit(listId){
+  const list=$(listId);
+  if(!list)return;
+  const items=Array.from(list.children).filter(item=>item.matches(".admin-item"));
+  const old=list.parentElement.querySelector(".admin-list-toggle");
+  if(old)old.remove();
+  items.forEach((item,index)=>{item.hidden=index>=3;});
+  if(items.length<=3)return;
+  const toggle=document.createElement("button");
+  toggle.type="button";
+  toggle.className="admin-list-toggle secondary-btn glass";
+  toggle.textContent="Show more";
+  toggle.setAttribute("aria-expanded","false");
+  toggle.addEventListener("click",()=>{
+   const expanded=toggle.getAttribute("aria-expanded")==="true";
+   items.forEach((item,index)=>{item.hidden=!expanded&&index>=3;});
+   toggle.setAttribute("aria-expanded",String(!expanded));
+   toggle.textContent=expanded?"Show more":"Hide";
+  });
+  list.insertAdjacentElement("afterend",toggle);
+ }
  async function check(){
   const {data:{session}}=await sb.auth.getSession();user=session?.user;
   if(!user){status.textContent="Sign in required";denied.hidden=false;return;}
@@ -57,6 +78,7 @@
    const state=row.status==="pending"?"Awaiting approval":row.status==="published"?"Published":"Dismissed";
    return '<article class="admin-item admin-update-item"><div class="admin-update-copy"><div class="admin-update-titleline"><strong>'+esc(row.title)+'</strong><span class="admin-category '+esc(row.category)+'">'+esc(categoryLabel(row.category))+'</span></div><p>'+esc(row.body)+'</p><small>'+esc(state)+' · Detected '+esc(dateLabel(row.committed_at))+'</small></div>'+(row.status==="pending"?'<button type="button" data-review-sha="'+esc(row.source_sha)+'">Review</button>':'<span class="admin-update-state">'+esc(state)+'</span>')+'</article>';
   }).join(""):'<p class="admin-empty">No website updates have been detected yet.</p>';
+  applySectionLimit("site-update-list");
   list.querySelectorAll("[data-review-sha]").forEach(button=>button.addEventListener("click",()=>{const row=updateRows.find(item=>item.source_sha===button.dataset.reviewSha);if(row)openReview(row);}));
  }
  async function loadPublishedAnnouncements(){
@@ -66,19 +88,23 @@
   const rows=data||[];
   $("published-announcement-count").textContent=rows.length+" published";
   list.innerHTML=rows.length?rows.map(row=>'<article class="admin-item"><div class="admin-update-copy"><div class="admin-update-titleline"><strong>'+esc(row.title)+'</strong><span class="admin-category '+esc(row.category)+'">'+esc(categoryLabel(row.category))+'</span></div><p>'+esc(row.body)+'</p><small>Published '+esc(dateLabel(row.published_at||row.created_at))+'</small></div></article>').join(""):'<p class="admin-empty">Nothing has been published yet.</p>';
+  applySectionLimit("published-announcement-list");
  }
  async function loadMembers(){
   const {data,error}=await sb.from("profiles").select("id,display_name,bio,created_at").order("created_at",{ascending:false}).limit(100);
   $("members-list").innerHTML=error?'<p class="admin-empty">'+esc(error.message)+'</p>':(data||[]).map(p=>'<article class="admin-item"><div><strong>'+esc(p.display_name)+'</strong><p>'+esc(p.bio||"No bio")+'</p><small>'+esc(p.id)+'</small></div><small>Member</small></article>').join("")||'<p class="admin-empty">No members yet.</p>';
+  applySectionLimit("members-list");
  }
  async function loadReports(){
   const {data,error}=await sb.from("reports").select("id,comment_id,reason,status,created_at,reporter_id").order("created_at",{ascending:false}).limit(100);
   $("reports-list").innerHTML=error?'<p class="admin-empty">'+esc(error.message)+'</p>':(data||[]).map(r=>'<article class="admin-item"><div><strong>Report · '+esc(r.status)+'</strong><p>'+esc(r.reason)+'</p><small>Comment: '+esc(r.comment_id||"not specified")+'</small></div><div><button data-report="'+esc(r.id)+'" data-status="reviewed">Mark reviewed</button> <button data-report="'+esc(r.id)+'" data-status="dismissed">Dismiss</button></div></article>').join("")||'<p class="admin-empty">No reports to review.</p>';
+  applySectionLimit("reports-list");
   $("reports-list").querySelectorAll("[data-report]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await sb.from("reports").update({status:b.dataset.status}).eq("id",b.dataset.report);if(error)alert(error.message);else loadReports();}));
  }
  async function loadComments(){
   const {data,error}=await sb.from("comments").select("id,user_id,content,created_at").order("created_at",{ascending:false}).limit(100);
   $("comments-list").innerHTML=error?'<p class="admin-empty">'+esc(error.message)+'</p>':(data||[]).map(c=>'<article class="admin-item"><div><strong>Comment</strong><p>'+esc(c.content)+'</p><small>Author: '+esc(c.user_id)+' · '+esc(c.id)+'</small></div><button data-delete-comment="'+esc(c.id)+'">Delete comment</button></article>').join("")||'<p class="admin-empty">No comments yet.</p>';
+  applySectionLimit("comments-list");
   $("comments-list").querySelectorAll("[data-delete-comment]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Delete this comment and its replies?"))return;const {error}=await sb.from("comments").delete().eq("id",b.dataset.deleteComment);if(error)alert(error.message);else loadAll();}));
  }
  function openReview(row){
