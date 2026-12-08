@@ -134,3 +134,34 @@ html[data-theme="light"] body{
  .brand-mark{width:24px;height:24px}
  .profile-button .frame-admin-badge{padding:3px 4px;font-size:6px}
 }
+
+
+/* Robust compact-header layout, including mobile browsers using desktop-site mode. */
+.profile-top-actions{margin-left:auto;flex:0 1 auto;min-width:0;gap:clamp(5px,1.2vw,11px)}
+.profile-top-actions .profile-button{min-width:0;max-width:100%;flex:0 1 auto;gap:7px}
+.profile-top-actions .profile-button .avatar{flex:0 0 29px}
+.profile-top-actions .profile-button .frame-admin-badge{flex:0 0 auto;margin-left:0;padding:4px 6px;font-size:7px;letter-spacing:.04em}
+.profile-top-actions .profile-return{flex:0 0 auto}
+@media(max-width:1024px){
+ .topbar{width:calc(100% - 28px);gap:12px;padding-inline:14px}
+ .profile-top-actions{gap:7px}
+ .profile-top-actions .profile-label,.profile-top-actions .chevron{display:none}
+ .profile-top-actions .profile-button{gap:5px}
+ .profile-top-actions .profile-button .frame-admin-badge{padding:4px 5px;font-size:6px;letter-spacing:0}
+ .profile-top-actions .theme-toggle{width:32px;height:32px;flex-basis:32px}
+}
+@media(max-width:700px){
+ .topbar{width:calc(100% - 20px);padding-inline:10px;gap:7px}
+ .brand{font-size:12px;gap:5px;letter-spacing:.14em}
+ .brand-mark{width:25px;height:25px}
+ .profile-top-actions{gap:5px}
+ .profile-top-actions .profile-button .avatar{width:27px;height:27px;flex-basis:27px}
+ .profile-top-actions .profile-button .frame-admin-badge{padding:3px 4px;font-size:5.5px}
+ .profile-top-actions .profile-return{font-size:9px;padding:6px 7px}
+}
+@media(max-width:360px){
+ .topbar{width:calc(100% - 12px);padding-inline:7px;gap:5px}
+ .brand{font-size:11px;letter-spacing:.1em}
+ .brand-mark{width:23px;height:23px}
+ .profile-top-actions .profile-button .frame-admin-badge{font-size:5px;padding:3px}
+}
