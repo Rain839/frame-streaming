@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "3670c0eca033c070de24b89b9dd525e4a725ba8c",
-  "generated_at": "2026-12-08T12:51:27.805Z",
+  "last_processed_sha": "8eadd044a49a2226e9eeaab03f11e25ca874a88a",
+  "generated_at": "2026-12-08T13:01:38.013Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -387,6 +387,45 @@
         }
       ],
       "committed_at": "2026-12-08T20:51:01+08:00"
+    },
+    {
+      "source_sha": "8eadd044a49a2226e9eeaab03f11e25ca874a88a",
+      "title": "FRAME development bulletin",
+      "summary": "• admin area: Style admin dashboard show more controls.\n• admin area: Refresh admin dashboard assets.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/26a06829713aa6068dd93d8ec9c03940dc9de3de",
+      "files": [
+        "admin.css",
+        "admin.html",
+        "admin.js"
+      ],
+      "commits": [
+        {
+          "sha": "26a06829713aa6068dd93d8ec9c03940dc9de3de",
+          "subject": "Show only three items in each admin dashboard list",
+          "url": "https://github.com/Rain839/frame-streaming/commit/26a06829713aa6068dd93d8ec9c03940dc9de3de",
+          "files": [
+            "admin.js"
+          ]
+        },
+        {
+          "sha": "293a4f290b63afdb9a660e18582b5505edbc53f0",
+          "subject": "Style admin dashboard show more controls",
+          "url": "https://github.com/Rain839/frame-streaming/commit/293a4f290b63afdb9a660e18582b5505edbc53f0",
+          "files": [
+            "admin.css"
+          ]
+        },
+        {
+          "sha": "8eadd044a49a2226e9eeaab03f11e25ca874a88a",
+          "subject": "Refresh admin dashboard assets",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8eadd044a49a2226e9eeaab03f11e25ca874a88a",
+          "files": [
+            "admin.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T21:00:59+08:00"
     }
   ]
 }
