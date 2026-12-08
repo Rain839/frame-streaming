@@ -24,14 +24,18 @@ const rating=document.createElement("span");rating.className="show-tile-rating";
 caption.append(name,small,rating);a.append(artBox,caption);return a;
 }
 function buildTiles(){const grid=$("shows-grid");if(!grid)return;grid.replaceChildren();shows.forEach(s=>grid.append(showTile(s)));const count=$("show-count");if(count)count.textContent=String(shows.length).padStart(2,"0")+" SHOWS"}
+let recommendationRequest=0;
 async function renderPersonalizedRecommendations(){
+ const request=++recommendationRequest;
  const old=document.getElementById("personalized-recommendations");
  if(old)old.remove();
  const sb=window.frameSupabase;
  if(!sb)return;
  const {data:{session},error:sessionError}=await sb.auth.getSession();
+ if(request!==recommendationRequest)return;
  if(sessionError||!session?.user)return;
  const {data:profile,error}=await sb.from("profiles").select("liked_shows,disliked_shows").eq("id",session.user.id).maybeSingle();
+ if(request!==recommendationRequest)return;
  if(error){console.warn("FRAME recommendations could not load:",error);return}
  const liked=Array.isArray(profile?.liked_shows)?profile.liked_shows:[];
  const disliked=Array.isArray(profile?.disliked_shows)?profile.disliked_shows:[];
@@ -44,6 +48,7 @@ async function renderPersonalizedRecommendations(){
   const score=matched.reduce((sum,genre)=>sum+genreWeights[genre],0);
   return {show,matched,score};
  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||b.show.rating-a.show.rating).slice(0,4);
+ if(request!==recommendationRequest)return;
  if(!ranked.length)return;
  const section=document.createElement("section");
  section.id="personalized-recommendations";
@@ -68,6 +73,9 @@ async function renderPersonalizedRecommendations(){
  section.append(heading,grid);
  const home=document.getElementById("home");
  const showsSection=document.getElementById("shows");
+ if(request!==recommendationRequest)return;
+ const existing=document.getElementById("personalized-recommendations");
+ if(existing)existing.remove();
  if(home&&showsSection)home.insertBefore(section,showsSection);
 }
 
