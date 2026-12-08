@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "46f5d2aa5f14bb4c174d50e9620b138927882dda",
-  "generated_at": "2026-12-08T11:43:46.051Z",
+  "last_processed_sha": "df69d7bf9141cd2597611faa197c7b4b169704d7",
+  "generated_at": "2026-12-08T11:51:32.150Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -306,6 +306,27 @@
         }
       ],
       "committed_at": "2026-12-08T19:38:21+08:00"
+    },
+    {
+      "source_sha": "df69d7bf9141cd2597611faa197c7b4b169704d7",
+      "title": "FRAME development bulletin",
+      "summary": "• terms.html: Clarify third-party content ownership in terms.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/df69d7bf9141cd2597611faa197c7b4b169704d7",
+      "files": [
+        "terms.html"
+      ],
+      "commits": [
+        {
+          "sha": "df69d7bf9141cd2597611faa197c7b4b169704d7",
+          "subject": "Clarify third-party content ownership in terms",
+          "url": "https://github.com/Rain839/frame-streaming/commit/df69d7bf9141cd2597611faa197c7b4b169704d7",
+          "files": [
+            "terms.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T19:51:03+08:00"
     }
   ]
 }
