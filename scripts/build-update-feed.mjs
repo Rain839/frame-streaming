@@ -76,11 +76,16 @@ if (commits.length) {
     /(^|\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\s|$)/i.test(commit.subject)
   ) || allFiles.length >= 10;
 
-  const primary = commits.find(commit => /(^|\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\s|$)/i.test(commit.subject)) || commits[0];
-  const friendlyAreas = areas.slice(0, 3);
-  const areaText = friendlyAreas.length === 1 ? friendlyAreas[0] : friendlyAreas.length === 2 ? friendlyAreas.join(" and ") : friendlyAreas.slice(0, -1).join(", ") + ", and " + friendlyAreas[friendlyAreas.length - 1];
-  const title = friendlyAreas.length === 1 ? "Improvements to " + friendlyAreas[0] : "FRAME website improvements";
-  const summary = "We've made a few improvements to FRAME, including updates to " + areaText + (areas.length > 3 ? " and other parts of the site" : "") + ". Take a look around to see what's new.";
+  const primary = commits.find(commit => /(^|\\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\\s|$)/i.test(commit.subject)) || commits[0];
+  const areaLabel = area => area.replace(/^the /, "").replace(/^supporting database setup files$/, "database setup");
+  const bulletinLines = commits.slice(-5).map(commit => {
+    const commitAreas = [...new Set(commit.files.map(areaFor))].map(areaLabel);
+    const areaText = commitAreas.slice(0, 2).join(" and ");
+    const detail = cleanSubject(commit.subject).replace(/^./, character => character.toUpperCase());
+    return "• " + areaText + ": " + detail + ".";
+  });
+  const title = "FRAME development bulletin";
+  const summary = bulletinLines.join("\\n");
 
   const update = {
     source_sha: headSha,
