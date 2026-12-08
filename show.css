@@ -324,3 +324,6 @@ html[data-theme="light"] .announcement-category.major{color:#795c2c;background:r
  .announcement-popup-dialog{padding:19px;border-radius:18px}
  .announcement-popup-dialog h2{font-size:21px}
 }
+
+/* Neutral label for manually posted announcements. */
+.announcement-category.announcement{border-color:var(--glass-border);background:var(--soft-surface);color:var(--ink)}
