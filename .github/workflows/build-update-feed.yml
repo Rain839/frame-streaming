@@ -1,0 +1,43 @@
+name: Build automatic website update feed
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - updates.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frame-website-update-feed
+  cancel-in-progress: true
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Group related website changes
+        run: sleep 20
+
+      - name: Generate update drafts
+        run: node scripts/build-update-feed.mjs
+
+      - name: Commit the generated feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates.json
+          if git diff --cached --quiet; then
+            echo "No update-feed changes to commit."
+          else
+            git commit -m "chore: refresh automatic site update feed [skip ci]"
+            git push
+          fi
