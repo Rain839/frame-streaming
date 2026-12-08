@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "ff9df5e420f5f151a0022df558a52c33f8bfae61",
-  "generated_at": "2026-12-08T13:06:01.811Z",
+  "last_processed_sha": "d1e670eeb2545a1dde898a2559b1a750d5a8ae60",
+  "generated_at": "2026-12-08T13:31:43.670Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -456,6 +456,261 @@
         }
       ],
       "committed_at": "2026-12-08T21:05:15+08:00"
+    },
+    {
+      "source_sha": "d1e670eeb2545a1dde898a2559b1a750d5a8ae60",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Refresh episode player script cache.\n• show and episode pages: Refresh episode player script cache.",
+      "category": "major",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/c9ed0577f619b10aecea9bfe2871d9a5fc10fabb",
+      "files": [
+        "episode-01.html",
+        "episode-02.html",
+        "episode-03.html",
+        "episode-04.html",
+        "episode-05.html",
+        "episode-06.html",
+        "episode-07.html",
+        "episode-08.html",
+        "episode-09.html",
+        "episode-10.html",
+        "episode-11.html",
+        "episode-12.html",
+        "episode-13.html",
+        "episode-14.html",
+        "episode-15.html",
+        "episode-16.html",
+        "episode-17.html",
+        "episode-18.html",
+        "episode-19.html",
+        "episode-20.html",
+        "episode-21.html",
+        "episode-22.html",
+        "episode-23.html",
+        "episode-24.html",
+        "episode.js",
+        "testing-01.html",
+        "testing-02.html"
+      ],
+      "commits": [
+        {
+          "sha": "c9ed0577f619b10aecea9bfe2871d9a5fc10fabb",
+          "subject": "Improve Bunny player loading and fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c9ed0577f619b10aecea9bfe2871d9a5fc10fabb",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "39a4c166f2b3888d8844ec569893ec2dfa4d626f",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/39a4c166f2b3888d8844ec569893ec2dfa4d626f",
+          "files": [
+            "testing-01.html"
+          ]
+        },
+        {
+          "sha": "2635219640fa1f565dd8113bd57cd34e7d88472d",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2635219640fa1f565dd8113bd57cd34e7d88472d",
+          "files": [
+            "testing-02.html"
+          ]
+        },
+        {
+          "sha": "aa54a92d15af157efdca20e4322e3f66278515f4",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/aa54a92d15af157efdca20e4322e3f66278515f4",
+          "files": [
+            "episode-01.html"
+          ]
+        },
+        {
+          "sha": "b458840c24f18995202d0100adc7d18852633b86",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b458840c24f18995202d0100adc7d18852633b86",
+          "files": [
+            "episode-02.html"
+          ]
+        },
+        {
+          "sha": "507e3e6cd5735789b51f75f0a6ffb7c081649dad",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/507e3e6cd5735789b51f75f0a6ffb7c081649dad",
+          "files": [
+            "episode-03.html"
+          ]
+        },
+        {
+          "sha": "8e9223c049739231584588363500c8356ae72f00",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8e9223c049739231584588363500c8356ae72f00",
+          "files": [
+            "episode-04.html"
+          ]
+        },
+        {
+          "sha": "8cc86c50b82f18c6f7d5f36fc808be9617ce37fc",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8cc86c50b82f18c6f7d5f36fc808be9617ce37fc",
+          "files": [
+            "episode-05.html"
+          ]
+        },
+        {
+          "sha": "ff0e9759a48fb299484de6546fc4e7954a3ca829",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/ff0e9759a48fb299484de6546fc4e7954a3ca829",
+          "files": [
+            "episode-06.html"
+          ]
+        },
+        {
+          "sha": "72ae000f817a8265d0dded09647e3b794a02db2d",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/72ae000f817a8265d0dded09647e3b794a02db2d",
+          "files": [
+            "episode-07.html"
+          ]
+        },
+        {
+          "sha": "0237b6878deb2118287f002f72c0f18dd900a36a",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/0237b6878deb2118287f002f72c0f18dd900a36a",
+          "files": [
+            "episode-08.html"
+          ]
+        },
+        {
+          "sha": "796b671ab8ef3b9682c78f605903d22cd4def348",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/796b671ab8ef3b9682c78f605903d22cd4def348",
+          "files": [
+            "episode-09.html"
+          ]
+        },
+        {
+          "sha": "c24c8efc3cd8df314f664847b0766d5b6debacbb",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c24c8efc3cd8df314f664847b0766d5b6debacbb",
+          "files": [
+            "episode-10.html"
+          ]
+        },
+        {
+          "sha": "2381a0746f1f4a1bbd7247f897bc65bcd8922a44",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2381a0746f1f4a1bbd7247f897bc65bcd8922a44",
+          "files": [
+            "episode-11.html"
+          ]
+        },
+        {
+          "sha": "86d384e9223c3c46442b89f558e98a446ac83bfc",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/86d384e9223c3c46442b89f558e98a446ac83bfc",
+          "files": [
+            "episode-12.html"
+          ]
+        },
+        {
+          "sha": "c187157b09bf8f4c47055ed0f17892594f99cab7",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c187157b09bf8f4c47055ed0f17892594f99cab7",
+          "files": [
+            "episode-13.html"
+          ]
+        },
+        {
+          "sha": "93ec141a086503113d80be0c49810b9aa03d0f86",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/93ec141a086503113d80be0c49810b9aa03d0f86",
+          "files": [
+            "episode-14.html"
+          ]
+        },
+        {
+          "sha": "57b9eb1f0edd45e6125deaaacdc4c59b4cf51585",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/57b9eb1f0edd45e6125deaaacdc4c59b4cf51585",
+          "files": [
+            "episode-15.html"
+          ]
+        },
+        {
+          "sha": "63e5ecb362f05287a1e1fece40b818799a2f0849",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/63e5ecb362f05287a1e1fece40b818799a2f0849",
+          "files": [
+            "episode-16.html"
+          ]
+        },
+        {
+          "sha": "b9e087298955e14040dd9dd3303367c56df794e6",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b9e087298955e14040dd9dd3303367c56df794e6",
+          "files": [
+            "episode-17.html"
+          ]
+        },
+        {
+          "sha": "3e698960d228ee576f0e07f31a7f92db27919edf",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/3e698960d228ee576f0e07f31a7f92db27919edf",
+          "files": [
+            "episode-18.html"
+          ]
+        },
+        {
+          "sha": "fc17b545e3df86c620defb85ac2bcb104d5275d5",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/fc17b545e3df86c620defb85ac2bcb104d5275d5",
+          "files": [
+            "episode-19.html"
+          ]
+        },
+        {
+          "sha": "5beb5d7e8fd72d688647f586c248549b19d3742c",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/5beb5d7e8fd72d688647f586c248549b19d3742c",
+          "files": [
+            "episode-20.html"
+          ]
+        },
+        {
+          "sha": "884e9da8e8a9a0eed56398e0fdc3fe358c984350",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/884e9da8e8a9a0eed56398e0fdc3fe358c984350",
+          "files": [
+            "episode-21.html"
+          ]
+        },
+        {
+          "sha": "384b98ec25fbf8df62681bcde6bd4daecfd8014f",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/384b98ec25fbf8df62681bcde6bd4daecfd8014f",
+          "files": [
+            "episode-22.html"
+          ]
+        },
+        {
+          "sha": "f23d78bad5def2427b8c5856e58217c48b54fe4f",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/f23d78bad5def2427b8c5856e58217c48b54fe4f",
+          "files": [
+            "episode-23.html"
+          ]
+        },
+        {
+          "sha": "d1e670eeb2545a1dde898a2559b1a750d5a8ae60",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/d1e670eeb2545a1dde898a2559b1a750d5a8ae60",
+          "files": [
+            "episode-24.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T21:27:05+08:00"
     }
   ]
 }
