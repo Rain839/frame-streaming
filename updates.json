@@ -146,7 +146,7 @@
     {
       "source_sha": "1de29ccc9748599950965ee332344c0706abc182",
       "title": "FRAME development bulletin",
-      "summary": "• Show and episode pages: Added Bunny Stream sources for Episodes 1–5 of Tigers Sniff the Rose.\n• Show and episode pages: Updated the episode cards to display “Watch episode” for all five available videos.",
+      "summary": "• Show and episode pages: Added video sources for Episodes 1–5 of Tigers Sniff the Rose.\n• Show and episode pages: Updated the episode cards to display “Watch episode” for all five available videos.",
       "category": "minor",
       "commit_url": "https://github.com/Rain839/frame-streaming/commit/b37b373a040d8b43a8546da9bcd1116b3a41d47b",
       "files": [
