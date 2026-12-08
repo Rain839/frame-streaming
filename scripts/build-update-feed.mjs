@@ -78,7 +78,7 @@ if (commits.length) {
 
   const primary = commits.find(commit => /(^|\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\s|$)/i.test(commit.subject)) || commits[0];
   const areaLabel = area => area.replace(/^the /, "").replace(/^supporting database setup files$/, "database setup");
-  const bulletinLines = commits.slice(-3).map(commit => {
+  const bulletinLines = commits.slice(-2).map(commit => {
     const commitAreas = [...new Set(commit.files.map(areaFor))].map(areaLabel);
     const areaText = commitAreas.slice(0, 2).join(" and ");
     const detail = cleanSubject(commit.subject).replace(/^./, character => character.toUpperCase());
