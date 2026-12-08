@@ -24,4 +24,33 @@ const copy=document.createElement("span");copy.className="episode-label";const s
 const arrow=document.createElement("span");arrow.className="episode-arrow";arrow.textContent="▶";a.append(thumb,copy,arrow);grid.append(a)}
 $("show-episode-count").textContent=show.episodes+" EPISODES";
 $("show-detail-note").textContent=slug==="sunshine-through-the-rain"?"All 24 episode pages and their current discussion threads are preserved.":(slug==="100-days-of-deception"?"Episodes 1–8 are ready to watch. More episode videos will be added as sources become available.":"Episode listings are ready. Video playback will be available when authorized episode sources are added.");
+
+/* Personalized catalogue recommendations based on shared genres and drama type. */
+const recommendationCandidates=Object.entries(data).filter(([id])=>id!==slug).map(([id,item])=>{
+ const shared=show.genres.filter(g=>item.genres.includes(g));
+ const sameCategory=item.category===show.category;
+ return {id,item,shared,score:shared.length*3+(sameCategory?2:0)};
+}).sort((a,b)=>b.score-a.score||b.item.rating-a.item.rating).slice(0,4);
+if(recommendationCandidates.length){
+ const section=document.createElement("section");section.className="show-recommendations";
+ const heading=document.createElement("div");heading.className="show-recommendations-heading";
+ const copy=document.createElement("div");const eyebrow=document.createElement("p");eyebrow.className="section-overline";eyebrow.textContent="KEEP DISCOVERING";
+ const title=document.createElement("h2");title.textContent="More Like This";
+ const intro=document.createElement("p");intro.className="show-recommendations-intro";intro.textContent="If you enjoyed "+show.name+", you might like these too.";
+ copy.append(eyebrow,title,intro);heading.append(copy);
+ const grid=document.createElement("div");grid.className="show-recommendations-grid";
+ recommendationCandidates.forEach(({id,item,shared})=>{
+  const link=document.createElement("a");link.className="show-recommendation-card glass";link.href=({ "sunshine-through-the-rain":"show-sunshine.html","100-days-of-deception":"show-100-days-of-deception.html","tigers-sniff-the-rose":"show-tigers-sniff-the-rose.html","pursuit-of-jade":"show-pursuit-of-jade.html","shine-on-me":"show-shine-on-me.html","if-wishes-could-kill":"show-if-wishes-could-kill.html" })[id];
+  const image=document.createElement("img");image.src=item.poster;image.alt=item.name+" poster";image.loading="lazy";image.decoding="async";
+  const details=document.createElement("span");details.className="show-recommendation-copy";
+  const name=document.createElement("strong");name.textContent=item.name;
+  const meta=document.createElement("small");meta.textContent=item.category+" · "+item.year;
+  const rating=document.createElement("span");rating.className="show-recommendation-rating";rating.textContent="★ "+item.rating.toFixed(1)+" MDL";
+  const reason=document.createElement("small");reason.className="show-recommendation-reason";reason.textContent=shared.length?"Because you like "+shared.slice(0,2).join(" & "):"Another "+item.category+" to explore";
+  details.append(name,meta,rating,reason);link.append(image,details);grid.append(link);
+ });
+ section.append(heading,grid);
+ const ratingSection=$("show-ratings");
+ if(ratingSection)ratingSection.before(section);else $("show-page-content").append(section);
+}
 })();
