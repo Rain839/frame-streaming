@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
-  "generated_at": "2026-12-08T10:29:26.143Z",
+  "last_processed_sha": "e0bba5d5de829bd2eee37332ff1eb5c5ed6654f2",
+  "generated_at": "2026-12-08T10:56:24.129Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -77,6 +77,71 @@
         }
       ],
       "committed_at": "2026-12-08T18:28:10+08:00"
+    },
+    {
+      "source_sha": "e0bba5d5de829bd2eee37332ff1eb5c5ed6654f2",
+      "title": "FRAME website improvements",
+      "summary": "We've made a few improvements to FRAME, including updates to the admin area, supporting database setup files, and the homepage and other parts of the site. Take a look around to see what's new.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/2508529a7820d8dc0fe61483a1834e5e6880c74e",
+      "files": [
+        "admin.html",
+        "admin.js",
+        "announcement-category-migration.sql",
+        "announcement-feed.js",
+        "show.css"
+      ],
+      "commits": [
+        {
+          "sha": "2508529a7820d8dc0fe61483a1834e5e6880c74e",
+          "subject": "Support Announcement category in admin labels",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2508529a7820d8dc0fe61483a1834e5e6880c74e",
+          "files": [
+            "admin.js"
+          ]
+        },
+        {
+          "sha": "3656d36225fd04376c3de56d0fcc50c70afd0548",
+          "subject": "Add Announcement option to manual announcement form",
+          "url": "https://github.com/Rain839/frame-streaming/commit/3656d36225fd04376c3de56d0fcc50c70afd0548",
+          "files": [
+            "admin.html"
+          ]
+        },
+        {
+          "sha": "b2fe07de950a38aa3df2692bd7e70e221d856d00",
+          "subject": "Show Announcement category on homepage and popups",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b2fe07de950a38aa3df2692bd7e70e221d856d00",
+          "files": [
+            "announcement-feed.js"
+          ]
+        },
+        {
+          "sha": "2357ad1bdf0c00c8f4d616dfca5ab9eaf62c4bc0",
+          "subject": "Style the Announcement category label",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2357ad1bdf0c00c8f4d616dfca5ab9eaf62c4bc0",
+          "files": [
+            "show.css"
+          ]
+        },
+        {
+          "sha": "68425407ab402f023289fd88db60914a9d4b0490",
+          "subject": "Allow Announcement as a manual post category",
+          "url": "https://github.com/Rain839/frame-streaming/commit/68425407ab402f023289fd88db60914a9d4b0490",
+          "files": [
+            "announcement-category-migration.sql"
+          ]
+        },
+        {
+          "sha": "e0bba5d5de829bd2eee37332ff1eb5c5ed6654f2",
+          "subject": "Apply the correct style to Announcement labels",
+          "url": "https://github.com/Rain839/frame-streaming/commit/e0bba5d5de829bd2eee37332ff1eb5c5ed6654f2",
+          "files": [
+            "announcement-feed.js"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T18:55:54+08:00"
     }
   ]
 }
