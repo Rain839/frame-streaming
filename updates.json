@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "40aeeeb3c5c9ebfa42caf4aea3d00e9afe2df7af",
-  "generated_at": "2026-12-08T11:36:58.815Z",
+  "last_processed_sha": "46f5d2aa5f14bb4c174d50e9620b138927882dda",
+  "generated_at": "2026-12-08T11:43:46.051Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -267,6 +267,45 @@
         }
       ],
       "committed_at": "2026-12-08T19:31:31+08:00"
+    },
+    {
+      "source_sha": "46f5d2aa5f14bb4c174d50e9620b138927882dda",
+      "title": "FRAME development bulletin",
+      "summary": "• website's look and feel: Improve responsive profile layout for mobile and desktop-site mode.\n• profile.html: Refresh profile responsive stylesheet versions.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/53f8643df2985096b4e46a74457567fd1bb7fc82",
+      "files": [
+        "profile.css",
+        "profile.html",
+        "styles.css"
+      ],
+      "commits": [
+        {
+          "sha": "53f8643df2985096b4e46a74457567fd1bb7fc82",
+          "subject": "Prevent admin badge overflow across mobile viewport modes",
+          "url": "https://github.com/Rain839/frame-streaming/commit/53f8643df2985096b4e46a74457567fd1bb7fc82",
+          "files": [
+            "styles.css"
+          ]
+        },
+        {
+          "sha": "bede9b4e9ad07ddb53fadba1c6fe9598d977e7b6",
+          "subject": "Improve responsive profile layout for mobile and desktop-site mode",
+          "url": "https://github.com/Rain839/frame-streaming/commit/bede9b4e9ad07ddb53fadba1c6fe9598d977e7b6",
+          "files": [
+            "profile.css"
+          ]
+        },
+        {
+          "sha": "46f5d2aa5f14bb4c174d50e9620b138927882dda",
+          "subject": "Refresh profile responsive stylesheet versions",
+          "url": "https://github.com/Rain839/frame-streaming/commit/46f5d2aa5f14bb4c174d50e9620b138927882dda",
+          "files": [
+            "profile.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T19:38:21+08:00"
     }
   ]
 }
