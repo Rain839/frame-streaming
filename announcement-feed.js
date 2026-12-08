@@ -60,16 +60,24 @@
   overlay.hidden=false;
  }
  async function showPopupsForNonAdmins(rows){
-  let isAdmin=false;
-  const {data:{session}}=await sb.auth.getSession();
-  if(session?.user){
-   const {data:role}=await sb.from("user_roles").select("role").eq("user_id",session.user.id).maybeSingle();
-   isAdmin=role?.role==="admin";
+  // The public announcement board must never depend on the popup/session check.
+  // If guest auth state or role lookup is unavailable, simply skip the popup.
+  try{
+   let isAdmin=false;
+   const {data:{session},error:sessionError}=await sb.auth.getSession();
+   if(sessionError)throw sessionError;
+   if(session?.user){
+    const {data:role,error:roleError}=await sb.from("user_roles").select("role").eq("user_id",session.user.id).maybeSingle();
+    if(roleError)throw roleError;
+    isAdmin=role?.role==="admin";
+   }
+   if(isAdmin)return;
+   const seen=seenIds();
+   popupQueue=rows.filter(item=>!seen.includes(item.id)).slice().sort((a,b)=>new Date(a.published_at||a.created_at)-new Date(b.published_at||b.created_at));
+   showNextPopup();
+  }catch(error){
+   console.warn("FRAME announcement popup skipped; published announcements remain visible:",error);
   }
-  if(isAdmin)return;
-  const seen=seenIds();
-  popupQueue=rows.filter(item=>!seen.includes(item.id)).slice().sort((a,b)=>new Date(a.published_at||a.created_at)-new Date(b.published_at||b.created_at));
-  showNextPopup();
  }
  async function load(){
   try{
