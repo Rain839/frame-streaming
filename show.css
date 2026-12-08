@@ -283,3 +283,44 @@ html[data-theme="light"] .show-recommendation-card{background:rgba(255,255,255,.
 .personalized-intro{margin:7px 0 0;color:var(--muted-ink);font-size:11px;line-height:1.5}
 .personalized-recommendations .show-recommendations-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.personalized-recommendations{padding-top:14px;padding-bottom:14px}.personalized-recommendations .show-recommendations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Compact, full-width homepage announcements and per-published-update popups. */
+.announcement-section{width:min(1220px,calc(100% - 44px));margin:17px auto 22px;padding:13px 16px 12px;border:1px solid var(--glass-border);border-radius:16px;background:var(--soft-surface);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.announcement-section[hidden]{display:none!important}
+.announcement-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.announcement-section-head .section-overline{margin:0 0 3px}
+.announcement-section-head h2{margin:0;font:800 17px/1.2 Manrope,sans-serif;letter-spacing:-.025em;color:var(--ink)}
+.announcement-live-label{padding:5px 8px;border:1px solid var(--glass-border);border-radius:999px;color:var(--muted-ink);font-size:8px;font-weight:850;letter-spacing:.12em;white-space:nowrap}
+.announcement-list{display:grid;gap:7px;margin-top:10px}
+.announcement-row{display:grid;grid-template-columns:minmax(105px,145px) minmax(0,1fr);align-items:center;gap:12px;padding:9px 11px;border:1px solid var(--glass-border);border-radius:10px;background:var(--field-bg)}
+.announcement-row-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.announcement-row-meta time{font-size:9px;color:var(--muted-ink)}
+.announcement-category{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid var(--glass-border);border-radius:999px;background:var(--soft-surface);color:var(--muted-ink);font-size:8px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.announcement-category.major{border-color:rgba(205,169,100,.55);background:rgba(151,113,49,.14);color:#e3c58b}
+html[data-theme="light"] .announcement-category.major{color:#795c2c;background:rgba(173,133,67,.12)}
+.announcement-row-copy{min-width:0}
+.announcement-row-copy strong{display:block;color:var(--ink);font:750 11px/1.35 Manrope,sans-serif;overflow-wrap:anywhere}
+.announcement-row-copy p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:3px 0 0;color:var(--muted-ink);font-size:10px;line-height:1.45;white-space:pre-line}
+.announcement-empty{margin:0;padding:8px 2px;color:var(--muted-ink);font-size:10px}
+.announcement-expand{display:block;margin:8px 0 0 auto;padding:5px 2px;border:0;background:transparent;color:var(--ink);font-size:10px;font-weight:750;cursor:pointer}
+.announcement-expand[hidden]{display:none!important}
+.announcement-popup-backdrop{position:fixed;z-index:1300;inset:0;display:grid;place-items:center;padding:18px;background:rgba(4,8,8,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.announcement-popup-backdrop[hidden]{display:none!important}
+.announcement-popup-dialog{width:min(460px,100%);padding:25px;border:1px solid var(--glass-border);border-radius:21px;box-shadow:0 28px 100px rgba(0,0,0,.45)}
+.announcement-popup-kicker{margin:0 0 15px;color:var(--muted-ink);font-size:9px;font-weight:850;letter-spacing:.16em}
+.announcement-popup-dialog h2{margin:12px 0 9px;color:var(--ink);font:800 24px/1.2 Manrope,sans-serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+.announcement-popup-dialog>p:not(.announcement-popup-kicker){margin:0;color:var(--ink);font-size:13px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.announcement-popup-dialog small{display:block;margin:13px 0 18px;color:var(--muted-ink);font-size:10px}
+.announcement-popup-dialog .primary-btn{width:100%;min-height:42px}
+@media(max-width:700px){
+ .announcement-section{width:calc(100% - 24px);margin:11px auto 14px;padding:11px;border-radius:13px}
+ .announcement-section-head h2{font-size:15px}
+ .announcement-live-label{font-size:7px;padding:5px 6px}
+ .announcement-row{grid-template-columns:1fr;gap:6px;padding:9px}
+ .announcement-row-meta{gap:6px}
+ .announcement-row-copy strong{font-size:10px}
+ .announcement-row-copy p{font-size:9px}
+ .announcement-popup-dialog{padding:19px;border-radius:18px}
+ .announcement-popup-dialog h2{font-size:21px}
+}
