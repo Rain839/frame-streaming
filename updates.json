@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "8eadd044a49a2226e9eeaab03f11e25ca874a88a",
-  "generated_at": "2026-12-08T13:01:38.013Z",
+  "last_processed_sha": "ff9df5e420f5f151a0022df558a52c33f8bfae61",
+  "generated_at": "2026-12-08T13:06:01.811Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -426,6 +426,36 @@
         }
       ],
       "committed_at": "2026-12-08T21:00:59+08:00"
+    },
+    {
+      "source_sha": "ff9df5e420f5f151a0022df558a52c33f8bfae61",
+      "title": "FRAME development bulletin",
+      "summary": "• admin area: Fix admin list toggle and hide dismissed updates.\n• admin area: Refresh admin dashboard script cache.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/52ba391bf34bea51332050f0e7076c5cde09919b",
+      "files": [
+        "admin.html",
+        "admin.js"
+      ],
+      "commits": [
+        {
+          "sha": "52ba391bf34bea51332050f0e7076c5cde09919b",
+          "subject": "Fix admin list toggle and hide dismissed updates",
+          "url": "https://github.com/Rain839/frame-streaming/commit/52ba391bf34bea51332050f0e7076c5cde09919b",
+          "files": [
+            "admin.js"
+          ]
+        },
+        {
+          "sha": "ff9df5e420f5f151a0022df558a52c33f8bfae61",
+          "subject": "Refresh admin dashboard script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/ff9df5e420f5f151a0022df558a52c33f8bfae61",
+          "files": [
+            "admin.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T21:05:15+08:00"
     }
   ]
 }
