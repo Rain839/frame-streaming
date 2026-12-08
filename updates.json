@@ -142,6 +142,45 @@
         }
       ],
       "committed_at": "2026-12-08T18:55:54+08:00"
+    },
+    {
+      "source_sha": "1de29ccc9748599950965ee332344c0706abc182",
+      "title": "FRAME development bulletin",
+      "summary": "• Show and episode pages: Added Bunny Stream sources for Episodes 1–5 of Tigers Sniff the Rose.\n• Show and episode pages: Updated the episode cards to display “Watch episode” for all five available videos.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/b37b373a040d8b43a8546da9bcd1116b3a41d47b",
+      "files": [
+        "episode.js",
+        "show-page.js",
+        "show-tigers-sniff-the-rose.html"
+      ],
+      "commits": [
+        {
+          "sha": "b37b373a040d8b43a8546da9bcd1116b3a41d47b",
+          "subject": "Add Tigers Sniff the Rose Episodes 1–5 Bunny Stream sources",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b37b373a040d8b43a8546da9bcd1116b3a41d47b",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "89560e2273b12494146f03ff89cd04b5a279b9ae",
+          "subject": "Show Watch episode labels for available Tigers Sniff the Rose videos",
+          "url": "https://github.com/Rain839/frame-streaming/commit/89560e2273b12494146f03ff89cd04b5a279b9ae",
+          "files": [
+            "show-page.js"
+          ]
+        },
+        {
+          "sha": "1de29ccc9748599950965ee332344c0706abc182",
+          "subject": "Refresh Tigers Sniff the Rose episode page script",
+          "url": "https://github.com/Rain839/frame-streaming/commit/1de29ccc9748599950965ee332344c0706abc182",
+          "files": [
+            "show-tigers-sniff-the-rose.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T19:14:00+08:00"
     }
   ]
 }
