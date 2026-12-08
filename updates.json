@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "969d517bd2f56254c9036c7b3dfab01465022e74",
-  "generated_at": "2026-12-08T12:46:51.650Z",
+  "last_processed_sha": "3670c0eca033c070de24b89b9dd525e4a725ba8c",
+  "generated_at": "2026-12-08T12:51:27.805Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -366,6 +366,27 @@
         }
       ],
       "committed_at": "2026-12-08T20:46:16+08:00"
+    },
+    {
+      "source_sha": "3670c0eca033c070de24b89b9dd525e4a725ba8c",
+      "title": "FRAME development bulletin",
+      "summary": "• database setup: Add guest announcement read policy fix.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/3670c0eca033c070de24b89b9dd525e4a725ba8c",
+      "files": [
+        "announcement-guest-access-fix.sql"
+      ],
+      "commits": [
+        {
+          "sha": "3670c0eca033c070de24b89b9dd525e4a725ba8c",
+          "subject": "Add guest announcement read policy fix",
+          "url": "https://github.com/Rain839/frame-streaming/commit/3670c0eca033c070de24b89b9dd525e4a725ba8c",
+          "files": [
+            "announcement-guest-access-fix.sql"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T20:51:01+08:00"
     }
   ]
 }
