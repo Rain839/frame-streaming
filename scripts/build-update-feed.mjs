@@ -40,12 +40,12 @@ const cleanSubject = subject =>
 
 const areaFor = path => {
   const file = path.split("/").pop().toLowerCase();
-  if (file.includes("admin")) return "the admin dashboard";
+  if (file.includes("admin")) return "the admin area";
   if (file === "index.html" || file === "catalog-home.js" || file === "announcement-feed.js") return "the homepage";
   if (file === "episode.js" || file === "show-page.js" || file.startsWith("show-") || file.startsWith("episode-")) return "show and episode pages";
-  if (file.endsWith(".sql")) return "the Supabase database setup";
-  if (file.endsWith(".css")) return "the website's visual design";
-  if (file.endsWith(".js")) return "website interactions and features";
+  if (file.endsWith(".sql")) return "supporting database setup files";
+  if (file.endsWith(".css")) return "the website's look and feel";
+  if (file.endsWith(".js")) return "website features and interactions";
   return path;
 };
 
@@ -77,14 +77,10 @@ if (commits.length) {
   ) || allFiles.length >= 10;
 
   const primary = commits.find(commit => /(^|\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\s|$)/i.test(commit.subject)) || commits[0];
-  const title = cleanSubject(primary.subject).replace(/^./, character => character.toUpperCase()).slice(0, 120);
-  const summaryLines = commits.map(commit => {
-    const commitAreas = [...new Set(commit.files.map(areaFor))].join(", ");
-    return "• " + cleanSubject(commit.subject) + " — Updated " + commitAreas + ".";
-  });
-  const summary = commits.length === 1
-    ? "FRAME was updated: " + summaryLines[0].replace(/^•\s*/, "")
-    : "This website update groups " + commits.length + " related code changes:\n" + summaryLines.join("\n");
+  const friendlyAreas = areas.slice(0, 3);
+  const areaText = friendlyAreas.length === 1 ? friendlyAreas[0] : friendlyAreas.length === 2 ? friendlyAreas.join(" and ") : friendlyAreas.slice(0, -1).join(", ") + ", and " + friendlyAreas[friendlyAreas.length - 1];
+  const title = friendlyAreas.length === 1 ? "Improvements to " + friendlyAreas[0] : "FRAME website improvements";
+  const summary = "We've made a few improvements to FRAME, including updates to " + areaText + (areas.length > 3 ? " and other parts of the site" : "") + ". Take a look around to see what's new.";
 
   const update = {
     source_sha: headSha,
