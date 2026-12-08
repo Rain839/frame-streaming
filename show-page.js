@@ -25,6 +25,7 @@ const arrow=document.createElement("span");arrow.className="episode-arrow";arrow
 $("show-episode-count").textContent=show.episodes+" EPISODES";
 $("show-detail-note").textContent=slug==="sunshine-through-the-rain"?"All 24 episode pages and their current discussion threads are preserved.":(slug==="100-days-of-deception"?"Episodes 1–16 are ready to watch. More episode videos will be added as sources become available.":"Episode listings are ready. Video playback will be available when authorized episode sources are added.");
 
+/* Episode availability: 100 Days of Deception Episodes 1–16 have video sources. */
 /* Personalized catalogue recommendations based on shared genres and drama type. */
 const recommendationCandidates=Object.entries(data).filter(([id])=>id!==slug).map(([id,item])=>{
  const shared=show.genres.filter(g=>item.genres.includes(g));
