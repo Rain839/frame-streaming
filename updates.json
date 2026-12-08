@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "d1e670eeb2545a1dde898a2559b1a750d5a8ae60",
-  "generated_at": "2026-12-08T13:31:43.670Z",
+  "last_processed_sha": "b8fa66eb231883d9b081ff4043ec0480bb8904ea",
+  "generated_at": "2026-12-08T13:36:54.590Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -711,6 +711,27 @@
         }
       ],
       "committed_at": "2026-12-08T21:27:05+08:00"
+    },
+    {
+      "source_sha": "b8fa66eb231883d9b081ff4043ec0480bb8904ea",
+      "title": "FRAME development bulletin",
+      "summary": "• catalog-episode.html: Add independent Bunny player fallback for catalog episodes.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/b8fa66eb231883d9b081ff4043ec0480bb8904ea",
+      "files": [
+        "catalog-episode.html"
+      ],
+      "commits": [
+        {
+          "sha": "b8fa66eb231883d9b081ff4043ec0480bb8904ea",
+          "subject": "Add independent Bunny player fallback for catalog episodes",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b8fa66eb231883d9b081ff4043ec0480bb8904ea",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T21:36:26+08:00"
     }
   ]
 }
