@@ -76,7 +76,7 @@ if (commits.length) {
     /(^|\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\s|$)/i.test(commit.subject)
   ) || allFiles.length >= 10;
 
-  const primary = commits.find(commit => /(^|\\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\\s|$)/i.test(commit.subject)) || commits[0];
+  const primary = commits.find(commit => /(^|\s)(feat|feature|major|redesign|launch|introduce|implement)(:|\s|$)/i.test(commit.subject)) || commits[0];
   const areaLabel = area => area.replace(/^the /, "").replace(/^supporting database setup files$/, "database setup");
   const bulletinLines = commits.slice(-5).map(commit => {
     const commitAreas = [...new Set(commit.files.map(areaFor))].map(areaLabel);
@@ -85,7 +85,7 @@ if (commits.length) {
     return "• " + areaText + ": " + detail + ".";
   });
   const title = "FRAME development bulletin";
-  const summary = bulletinLines.join("\\n");
+  const summary = bulletinLines.join("\n");
 
   const update = {
     source_sha: headSha,
