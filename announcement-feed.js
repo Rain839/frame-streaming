@@ -6,7 +6,8 @@
  if(!section||!list||!sb)return;
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const dateLabel=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});};
- let announcements=[],expanded=false,popupQueue=[];
+ let announcements=[],popupQueue=[];
+ const isArchive=document.body.dataset.announcementsPage==="true";
  function makeRow(item){
   const row=document.createElement("article");row.className="announcement-row";
   const meta=document.createElement("div");meta.className="announcement-row-meta";
@@ -19,11 +20,10 @@
  }
  function renderList(){
   list.replaceChildren();
-  const visible=expanded?announcements:announcements.slice(0,2);
+  const visible=isArchive?announcements:announcements.slice(0,1);
   if(!visible.length){const empty=document.createElement("p");empty.className="announcement-empty";empty.textContent="Approved announcements will appear here.";list.append(empty);}
   else visible.forEach(item=>list.append(makeRow(item)));
-  expand.hidden=announcements.length<=2;
-  expand.textContent=expanded?"Show fewer announcements":"View all announcements ("+announcements.length+")";
+  if(!isArchive){expand.hidden=announcements.length<=1;}
  }
  function ensurePopup(){
   let overlay=document.getElementById("announcement-popup");
@@ -76,12 +76,13 @@
    const {data,error}=await sb.from("announcements").select("id,title,body,category,published_at,created_at").eq("status","published").order("published_at",{ascending:false}).limit(100);
    if(error)throw error;
    announcements=data||[];section.hidden=false;renderList();
+   if(isArchive){const count=document.getElementById("announcement-count");if(count)count.textContent=announcements.length+" PUBLISHED";}
    await showPopupsForNonAdmins(announcements);
   }catch(error){
    console.warn("FRAME announcements could not be loaded:",error);
    section.hidden=true;
   }
  }
- expand.addEventListener("click",()=>{expanded=!expanded;renderList();});
+ 
  load();
 })();
