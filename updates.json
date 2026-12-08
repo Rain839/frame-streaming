@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "5af9c911f7ed5fa1d6b8f805b2df1d7515c06269",
-  "generated_at": "2026-12-08T11:08:11.374Z",
+  "last_processed_sha": "9b29a31fab34084df0c133255cec540304c7a71c",
+  "generated_at": "2026-12-08T11:29:46.521Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -181,6 +181,62 @@
         }
       ],
       "committed_at": "2026-12-08T19:14:00+08:00"
+    },
+    {
+      "source_sha": "9b29a31fab34084df0c133255cec540304c7a71c",
+      "title": "FRAME development bulletin",
+      "summary": "• announcements.html: Add published announcements archive page.\n• homepage: Keep the homepage Show more link visible and style announcement labels.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/81e3160b13039ec7b4cdd7981b94315d28c9adeb",
+      "files": [
+        "announcement-feed.js",
+        "announcements.html",
+        "index.html",
+        "show.css"
+      ],
+      "commits": [
+        {
+          "sha": "81e3160b13039ec7b4cdd7981b94315d28c9adeb",
+          "subject": "Show only the latest announcement on the homepage",
+          "url": "https://github.com/Rain839/frame-streaming/commit/81e3160b13039ec7b4cdd7981b94315d28c9adeb",
+          "files": [
+            "index.html"
+          ]
+        },
+        {
+          "sha": "2d147e2a49ab580574ff3cbc827df81a6a5761aa",
+          "subject": "Limit homepage bulletin to one item and support archive page",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2d147e2a49ab580574ff3cbc827df81a6a5761aa",
+          "files": [
+            "announcement-feed.js"
+          ]
+        },
+        {
+          "sha": "a3a2ec0420ac7ec0c6ecb176aa0abc72e902fb97",
+          "subject": "Style the published announcements archive page",
+          "url": "https://github.com/Rain839/frame-streaming/commit/a3a2ec0420ac7ec0c6ecb176aa0abc72e902fb97",
+          "files": [
+            "show.css"
+          ]
+        },
+        {
+          "sha": "1c435621763cee631ed0883983496cddea4a155c",
+          "subject": "Add published announcements archive page",
+          "url": "https://github.com/Rain839/frame-streaming/commit/1c435621763cee631ed0883983496cddea4a155c",
+          "files": [
+            "announcements.html"
+          ]
+        },
+        {
+          "sha": "9b29a31fab34084df0c133255cec540304c7a71c",
+          "subject": "Keep the homepage Show more link visible and style announcement labels",
+          "url": "https://github.com/Rain839/frame-streaming/commit/9b29a31fab34084df0c133255cec540304c7a71c",
+          "files": [
+            "announcement-feed.js"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-08T19:24:23+08:00"
     }
   ]
 }
