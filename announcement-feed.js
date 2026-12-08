@@ -52,7 +52,7 @@
   const item=popupQueue.shift(),overlay=ensurePopup();
   overlay.dataset.announcementId=String(item.id);
   const category=document.getElementById("announcement-popup-category");
-  category.className="announcement-category "+(item.category==="major"?"major":"minor");
+  category.className="announcement-category "+(item.category==="announcement"?"announcement":item.category==="major"?"major":"minor");
   category.textContent=item.category==="major"?"Major update":item.category==="announcement"?"Announcement":"Minor update";
   document.getElementById("announcement-popup-title").textContent=item.title;
   document.getElementById("announcement-popup-body").textContent=item.body;
