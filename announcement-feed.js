@@ -10,7 +10,7 @@
  function makeRow(item){
   const row=document.createElement("article");row.className="announcement-row";
   const meta=document.createElement("div");meta.className="announcement-row-meta";
-  const badge=document.createElement("span");badge.className="announcement-category "+(item.category==="major"?"major":"minor");badge.textContent=item.category==="major"?"Major":"Minor";
+  const badge=document.createElement("span");badge.className="announcement-category "+(item.category==="major"?"major":"minor");badge.textContent=item.category==="major"?"Major update":item.category==="announcement"?"Announcement":"Minor update";
   const date=document.createElement("time");date.textContent=dateLabel(item.published_at||item.created_at);meta.append(badge,date);
   const copy=document.createElement("div");copy.className="announcement-row-copy";
   const title=document.createElement("strong");title.textContent=item.title;
@@ -53,7 +53,7 @@
   overlay.dataset.announcementId=String(item.id);
   const category=document.getElementById("announcement-popup-category");
   category.className="announcement-category "+(item.category==="major"?"major":"minor");
-  category.textContent=item.category==="major"?"Major update":"Minor update";
+  category.textContent=item.category==="major"?"Major update":item.category==="announcement"?"Announcement":"Minor update";
   document.getElementById("announcement-popup-title").textContent=item.title;
   document.getElementById("announcement-popup-body").textContent=item.body;
   document.getElementById("announcement-popup-date").textContent="Published "+dateLabel(item.published_at||item.created_at);
