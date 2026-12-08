@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1117">
+<title>Announcements & Updates — FRAME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261207-2"><link rel="stylesheet" href="liquid-glass.css?v=20261207-4"><link rel="stylesheet" href="show.css?v=20261208-5">
+<script src="frame-theme.js?v=20261207-1"></script>
+</head>
+<body data-announcements-page="true">
+<header class="topbar glass">
+<a class="brand" href="index.html"><span class="brand-mark">F</span><span>FRAME</span></a>
+<div class="profile-top-actions">
+<button class="theme-toggle glass" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><span id="theme-icon">☼</span></button>
+<a class="profile-button" href="profile.html"><span class="avatar" data-profile-avatar>G</span><span class="profile-label" data-profile-name>Guest</span><span class="chevron">⌄</span></a>
+</div>
+</header>
+<main class="announcements-page-main">
+<a class="announcement-back-link" href="index.html">← Back to home</a>
+<div class="announcements-page-heading">
+<div><p class="section-overline">FRAME BULLETIN</p><h1>Announcements & Updates</h1><p>All published news and changes from FRAME, gathered in one place.</p></div>
+<span class="announcements-page-count" id="announcement-count">PUBLISHED UPDATES</span>
+</div>
+<section class="announcement-section glass" id="announcement-section" aria-label="All published announcements" hidden>
+<div class="announcement-list" id="announcement-list"><p class="announcement-empty">Loading published announcements…</p></div>
+</section>
+</main>
+<footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">F</span><span>FRAME</span></a><span>Stories worth staying for.</span><span class="footer-right">Fan-made prototype · Not affiliated with the series</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=20261205-1"></script><script src="supabase-client.js?v=20261205-1"></script><script src="profile-ui.js?v=20261206-7"></script>
+<script src="announcement-feed.js?v=20261208-2"></script>
+</body></html>
