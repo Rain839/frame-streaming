@@ -24,6 +24,53 @@ const rating=document.createElement("span");rating.className="show-tile-rating";
 caption.append(name,small,rating);a.append(artBox,caption);return a;
 }
 function buildTiles(){const grid=$("shows-grid");if(!grid)return;grid.replaceChildren();shows.forEach(s=>grid.append(showTile(s)));const count=$("show-count");if(count)count.textContent=String(shows.length).padStart(2,"0")+" SHOWS"}
+async function renderPersonalizedRecommendations(){
+ const old=document.getElementById("personalized-recommendations");
+ if(old)old.remove();
+ const sb=window.frameSupabase;
+ if(!sb)return;
+ const {data:{session},error:sessionError}=await sb.auth.getSession();
+ if(sessionError||!session?.user)return;
+ const {data:profile,error}=await sb.from("profiles").select("liked_shows,disliked_shows").eq("id",session.user.id).maybeSingle();
+ if(error){console.warn("FRAME recommendations could not load:",error);return}
+ const liked=Array.isArray(profile?.liked_shows)?profile.liked_shows:[];
+ const disliked=Array.isArray(profile?.disliked_shows)?profile.disliked_shows:[];
+ if(!liked.length)return;
+ const likedShows=shows.filter(show=>liked.includes(show.id));
+ const genreWeights={};
+ likedShows.forEach(show=>(show.genres||[]).forEach(genre=>{genreWeights[genre]=(genreWeights[genre]||0)+1}));
+ const ranked=shows.filter(show=>!liked.includes(show.id)&&!disliked.includes(show.id)).map(show=>{
+  const matched=(show.genres||[]).filter(genre=>genreWeights[genre]);
+  const score=matched.reduce((sum,genre)=>sum+genreWeights[genre],0);
+  return {show,matched,score};
+ }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||b.show.rating-a.show.rating).slice(0,4);
+ if(!ranked.length)return;
+ const section=document.createElement("section");
+ section.id="personalized-recommendations";
+ section.className="content-section personalized-recommendations";
+ const heading=document.createElement("div");heading.className="section-heading";
+ const headingCopy=document.createElement("div");
+ const eyebrow=document.createElement("p");eyebrow.className="section-overline";eyebrow.textContent="PICKED FROM YOUR LIKES";
+ const title=document.createElement("h2");title.textContent="Recommended for you";
+ const intro=document.createElement("p");intro.className="personalized-intro";intro.textContent="Based on the genres in the shows you like.";
+ headingCopy.append(eyebrow,title,intro);heading.append(headingCopy);
+ const grid=document.createElement("div");grid.className="show-recommendations-grid";
+ ranked.forEach(({show,matched})=>{
+  const link=document.createElement("a");link.className="show-recommendation-card glass";link.href=show.page;
+  const image=document.createElement("img");image.src=show.poster;image.alt=show.name+" poster";image.loading="lazy";image.decoding="async";
+  const details=document.createElement("span");details.className="show-recommendation-copy";
+  const name=document.createElement("strong");name.textContent=show.name;
+  const meta=document.createElement("small");meta.textContent=show.categoryLabel+" · "+show.year;
+  const rating=document.createElement("span");rating.className="show-recommendation-rating";rating.textContent="★ "+show.rating.toFixed(1)+" MDL";
+  const reason=document.createElement("small");reason.className="show-recommendation-reason";reason.textContent="Because you like "+matched.slice(0,3).join(" & ");
+  details.append(name,meta,rating,reason);link.append(image,details);grid.append(link);
+ });
+ section.append(heading,grid);
+ const home=document.getElementById("home");
+ const showsSection=document.getElementById("shows");
+ if(home&&showsSection)home.insertBefore(section,showsSection);
+}
+
 function drawDots(){
 dots.replaceChildren();
 shows.forEach((show,index)=>{const b=document.createElement("button");b.type="button";b.className="hero-dot"+(index===activeIndex?" is-active":"");b.setAttribute("aria-label","Feature "+show.name);b.setAttribute("aria-pressed",String(index===activeIndex));b.addEventListener("click",()=>setSlide(index,true));dots.append(b)});
@@ -50,6 +97,8 @@ hero.addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;p
 hero.addEventListener("pointerup",e=>{if(pointerStart===null)return;const delta=e.clientX-pointerStart;pointerStart=null;if(Math.abs(delta)>55)setSlide(activeIndex+(delta<0?1:-1),true);paused=false});
 hero.addEventListener("pointercancel",()=>{pointerStart=null;paused=false});
 document.querySelectorAll("[data-category]").forEach(button=>{if(!button.classList.contains("category-chip"))return;button.addEventListener("click",()=>{document.querySelectorAll(".category-chip").forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active))});const category=button.dataset.category;let shown=0;document.querySelectorAll(".show-tile").forEach(tile=>{tile.hidden=category!=="all"&&tile.dataset.category!==category;if(!tile.hidden)shown++});const empty=$("show-empty");if(empty)empty.hidden=shown>0})});
-buildTiles();setSlide(0);restartTimer();if(typeof renderList==="function")renderList();
+buildTiles();setSlide(0);restartTimer();if(typeof renderList==="function")renderList();renderPersonalizedRecommendations();
+if(window.frameSupabase){window.frameSupabase.auth.onAuthStateChange(()=>{setTimeout(renderPersonalizedRecommendations,0)});}
+window.addEventListener("pageshow",()=>renderPersonalizedRecommendations());
 window.addEventListener("storage",e=>{if(e.key==="frame_demo_list")setSlide(activeIndex)});
 })();
