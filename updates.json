@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "31445e4e5de8cd76ce3a304ca66d858c7cbc37ea",
-  "generated_at": "2026-12-09T06:44:01.712Z",
+  "last_processed_sha": "ed8a30fc6bc700c8cc5c723f9a602f429cd23e56",
+  "generated_at": "2026-12-09T06:48:06.564Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1361,6 +1361,27 @@
         }
       ],
       "committed_at": "2026-12-09T14:43:18+08:00"
+    },
+    {
+      "source_sha": "ed8a30fc6bc700c8cc5c723f9a602f429cd23e56",
+      "title": "FRAME development bulletin",
+      "summary": "• catalog-episode.html: Load Supabase before catalog episode player.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/ed8a30fc6bc700c8cc5c723f9a602f429cd23e56",
+      "files": [
+        "catalog-episode.html"
+      ],
+      "commits": [
+        {
+          "sha": "ed8a30fc6bc700c8cc5c723f9a602f429cd23e56",
+          "subject": "Load Supabase before catalog episode player",
+          "url": "https://github.com/Rain839/frame-streaming/commit/ed8a30fc6bc700c8cc5c723f9a602f429cd23e56",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T14:47:39+08:00"
     }
   ]
 }
