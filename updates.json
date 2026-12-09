@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "13ff46fd18de8014b69813702e146be3d13c78e3",
-  "generated_at": "2026-12-09T07:21:04.948Z",
+  "last_processed_sha": "d554dc4f7ac80c22aa808e471a9e23f79d8538c5",
+  "generated_at": "2026-12-09T07:47:34.630Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1531,6 +1531,53 @@
         }
       ],
       "committed_at": "2026-12-09T15:20:35+08:00"
+    },
+    {
+      "source_sha": "d554dc4f7ac80c22aa808e471a9e23f79d8538c5",
+      "title": "FRAME development bulletin",
+      "summary": "• catalog-episode.html: Refresh episode player script cache.\n• show and episode pages: Fix Bunny episode prefetch URL handling.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/4af83659c7da1d677ac72a1616378271d1da0644",
+      "files": [
+        "catalog-episode.html",
+        "episode.js",
+        "show-tigers-sniff-the-rose.html"
+      ],
+      "commits": [
+        {
+          "sha": "4af83659c7da1d677ac72a1616378271d1da0644",
+          "subject": "Cache synced Bunny episode links for faster playback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/4af83659c7da1d677ac72a1616378271d1da0644",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "51356762fd8934410a88ec31bd24eb3941580239",
+          "subject": "Prefetch Tiger episode links for faster player startup",
+          "url": "https://github.com/Rain839/frame-streaming/commit/51356762fd8934410a88ec31bd24eb3941580239",
+          "files": [
+            "show-tigers-sniff-the-rose.html"
+          ]
+        },
+        {
+          "sha": "ccf6023b4e4deebde76c2d983743d6149ba8480e",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/ccf6023b4e4deebde76c2d983743d6149ba8480e",
+          "files": [
+            "catalog-episode.html"
+          ]
+        },
+        {
+          "sha": "d554dc4f7ac80c22aa808e471a9e23f79d8538c5",
+          "subject": "Fix Bunny episode prefetch URL handling",
+          "url": "https://github.com/Rain839/frame-streaming/commit/d554dc4f7ac80c22aa808e471a9e23f79d8538c5",
+          "files": [
+            "show-tigers-sniff-the-rose.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T15:47:06+08:00"
     }
   ]
 }
