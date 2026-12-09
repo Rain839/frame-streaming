@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "2901e4c827ad90dbac55fd8db3a4984ede181f53",
-  "generated_at": "2026-12-09T08:01:57.430Z",
+  "last_processed_sha": "3ae51450e8ab349d9e7aa24e035bf2673734db28",
+  "generated_at": "2026-12-09T08:07:36.464Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1638,6 +1638,36 @@
         }
       ],
       "committed_at": "2026-12-09T16:01:15+08:00"
+    },
+    {
+      "source_sha": "3ae51450e8ab349d9e7aa24e035bf2673734db28",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Fix episode player script syntax so catalog sources load.\n• catalog-episode.html: Refresh player script cache after syntax fix.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/8f0f785a5fb1b7789ed442e61a719abb8583cf80",
+      "files": [
+        "catalog-episode.html",
+        "episode.js"
+      ],
+      "commits": [
+        {
+          "sha": "8f0f785a5fb1b7789ed442e61a719abb8583cf80",
+          "subject": "Fix episode player script syntax so catalog sources load",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8f0f785a5fb1b7789ed442e61a719abb8583cf80",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "3ae51450e8ab349d9e7aa24e035bf2673734db28",
+          "subject": "Refresh player script cache after syntax fix",
+          "url": "https://github.com/Rain839/frame-streaming/commit/3ae51450e8ab349d9e7aa24e035bf2673734db28",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T16:06:47+08:00"
     }
   ]
 }
