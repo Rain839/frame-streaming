@@ -20,12 +20,18 @@ if(!activeSrc&&!isTesting){
     if(!cfg?.url||!cfg?.publishableKey)throw new Error("FRAME database configuration is missing.");
     const controller=new AbortController();
     lookupTimer=setTimeout(()=>controller.abort(),15000);
-    const endpoint=cfg.url.replace(/\/$/,"")+"/rest/v1/bunny_synced_videos?select=video_id,library_id&show_slug=eq."+encodeURIComponent(showSlug)+"&episode_number=eq."+encodeURIComponent(String(n))+"&limit=1";
-    const response=await fetch(endpoint,{method:"GET",headers:{apikey:cfg.publishableKey,Authorization:"Bearer "+cfg.publishableKey,Accept:"application/json"},signal:controller.signal,cache:"no-store"});
+    const cacheKey="frame-bunny-"+showSlug+"-"+n;
+    let data=null;
+    try{const cached=JSON.parse(localStorage.getItem(cacheKey)||"null");if(cached?.video_id&&cached?.library_id)data=cached}catch{}
+    if(!data){
+      const endpoint=cfg.url.replace(/\/$/,"")+"/rest/v1/bunny_synced_videos?select=video_id,library_id&show_slug=eq."+encodeURIComponent(showSlug)+"&episode_number=eq."+encodeURIComponent(String(n))+"&limit=1";
+      const response=await fetch(endpoint,{method:"GET",headers:{apikey:cfg.publishableKey,Authorization:"Bearer "+cfg.publishableKey,Accept:"application/json"},signal:controller.signal,cache:"no-store"});
+      if(!response.ok)throw new Error("Database request failed (HTTP "+response.status+").");
+      const rows=await response.json();
+      data=Array.isArray(rows)?rows[0]:null;
+      if(data?.video_id&&data?.library_id){try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}}
+    }
     clearTimeout(lookupTimer);
-    if(!response.ok)throw new Error("Database request failed (HTTP "+response.status+").");
-    const rows=await response.json();
-    const data=Array.isArray(rows)?rows[0]:null;
     if(data?.video_id&&data?.library_id)activeSrc={p:"bunny",library:data.library_id,id:data.video_id};
   }catch(error){
     clearTimeout(lookupTimer);
