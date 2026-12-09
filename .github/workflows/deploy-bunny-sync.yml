@@ -1,4 +1,5 @@
 name: Deploy Bunny sync Edge Function
+# Deployment configuration refreshed
 
 on:
   push:
