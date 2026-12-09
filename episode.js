@@ -13,19 +13,23 @@ const playState=v=>{play.textContent=v?"Ⅱ Pause":"▶ Play"};
 async function start(){let activeSrc=src;
 if(!activeSrc&&!isTesting){
   msg("Checking the synced episode link…");
-  for(let attempt=0;attempt<40&&!window.frameSupabase;attempt++)await new Promise(resolve=>setTimeout(resolve,150));
-  if(!window.frameSupabase){msg("Could not connect to the episode database. Please refresh the page.");return}
+  msg("Finding this episode in Bunny Stream…");
   let lookupTimer;
   try{
+    const cfg=window.FRAME_SUPABASE_CONFIG;
+    if(!cfg?.url||!cfg?.publishableKey)throw new Error("FRAME database configuration is missing.");
     const controller=new AbortController();
     lookupTimer=setTimeout(()=>controller.abort(),15000);
-    const {data,error}=await window.frameSupabase.from("bunny_synced_videos").select("video_id,library_id").eq("show_slug",showSlug).eq("episode_number",n).maybeSingle().abortSignal(controller.signal);
+    const endpoint=cfg.url.replace(/\/$/,"")+"/rest/v1/bunny_synced_videos?select=video_id,library_id&show_slug=eq."+encodeURIComponent(showSlug)+"&episode_number=eq."+encodeURIComponent(String(n))+"&limit=1";
+    const response=await fetch(endpoint,{method:"GET",headers:{apikey:cfg.publishableKey,Authorization:"Bearer "+cfg.publishableKey,Accept:"application/json"},signal:controller.signal,cache:"no-store"});
     clearTimeout(lookupTimer);
-    if(error)throw error;
-    if(data)activeSrc={p:"bunny",library:data.library_id,id:data.video_id};
+    if(!response.ok)throw new Error("Database request failed (HTTP "+response.status+").");
+    const rows=await response.json();
+    const data=Array.isArray(rows)?rows[0]:null;
+    if(data?.video_id&&data?.library_id)activeSrc={p:"bunny",library:data.library_id,id:data.video_id};
   }catch(error){
     clearTimeout(lookupTimer);
-    msg(error?.name==="AbortError"?"The episode database took too long to respond. Please refresh and try again.":"Could not read the synced episode link: "+(error?.message||"Unknown database error"));
+    msg(error?.name==="AbortError"?"The episode lookup timed out. Please refresh and try again.":"Could not find the Bunny episode: "+(error?.message||"Unknown error"));
     return;
   }
 }
