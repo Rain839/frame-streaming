@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "d8353a55fc8b667ec4a3cd560ccffb9cb2b04320",
-  "generated_at": "2026-12-09T06:59:27.343Z",
+  "last_processed_sha": "20e5591ba28801a92844bab71a1e76cbb4e9b38c",
+  "generated_at": "2026-12-09T07:07:51.979Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1433,6 +1433,36 @@
         }
       ],
       "committed_at": "2026-12-09T14:58:58+08:00"
+    },
+    {
+      "source_sha": "20e5591ba28801a92844bab71a1e76cbb4e9b38c",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Fix synced Bunny episode lookup using direct Supabase REST.\n• catalog-episode.html: Run episode player before optional Supabase SDK.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/3fd9d1b5e2b0ba48b96cb880c8ab1fadf93f32e2",
+      "files": [
+        "catalog-episode.html",
+        "episode.js"
+      ],
+      "commits": [
+        {
+          "sha": "3fd9d1b5e2b0ba48b96cb880c8ab1fadf93f32e2",
+          "subject": "Fix synced Bunny episode lookup using direct Supabase REST",
+          "url": "https://github.com/Rain839/frame-streaming/commit/3fd9d1b5e2b0ba48b96cb880c8ab1fadf93f32e2",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "20e5591ba28801a92844bab71a1e76cbb4e9b38c",
+          "subject": "Run episode player before optional Supabase SDK",
+          "url": "https://github.com/Rain839/frame-streaming/commit/20e5591ba28801a92844bab71a1e76cbb4e9b38c",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T15:07:12+08:00"
     }
   ]
 }
