@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "7f3159562a57cfac681178ab7b6f2146976ff06f",
-  "generated_at": "2026-12-09T06:38:05.409Z",
+  "last_processed_sha": "eedb4c62e8382cf7d3df44524a8cfce75bd08953",
+  "generated_at": "2026-12-09T06:39:37.933Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1301,6 +1301,27 @@
         }
       ],
       "committed_at": "2026-12-09T14:14:06+08:00"
+    },
+    {
+      "source_sha": "eedb4c62e8382cf7d3df44524a8cfce75bd08953",
+      "title": "FRAME development bulletin",
+      "summary": "• database setup: Grant service role insert access to Bunny sync table.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/eedb4c62e8382cf7d3df44524a8cfce75bd08953",
+      "files": [
+        "supabase/migrations/20261209_grant_bunny_synced_videos_insert.sql"
+      ],
+      "commits": [
+        {
+          "sha": "eedb4c62e8382cf7d3df44524a8cfce75bd08953",
+          "subject": "Grant service role insert access to Bunny sync table",
+          "url": "https://github.com/Rain839/frame-streaming/commit/eedb4c62e8382cf7d3df44524a8cfce75bd08953",
+          "files": [
+            "supabase/migrations/20261209_grant_bunny_synced_videos_insert.sql"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T14:39:10+08:00"
     }
   ]
 }
