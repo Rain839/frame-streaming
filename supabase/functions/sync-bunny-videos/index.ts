@@ -52,10 +52,17 @@ Deno.serve(async (req) => {
     const { data: userData, error: userError } = await userClient.auth.getUser();
     if (userError || !userData.user) return json({ error: "Your session could not be verified. Sign in again." }, 401);
 
-    const adminClient = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
-    const { data: role } = await adminClient.from("user_roles").select("role")
+    // Check the role with the same signed-in client used by the admin dashboard.
+    // This avoids a service-key/schema mismatch hiding a role the user can already read.
+    const { data: role, error: roleError } = await userClient.from("user_roles").select("role")
       .eq("user_id", userData.user.id).maybeSingle();
-    if (role?.role !== "admin") return json({ error: "Administrator access required." }, 403);
+    if (roleError) {
+      console.error("Admin role lookup failed:", roleError);
+      return json({ error: "Could not verify administrator role: " + roleError.message }, 500);
+    }
+    if (role?.role !== "admin") return json({ error: "Administrator access required. The signed-in account has no visible admin role." }, 403);
+
+    const adminClient = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
 
     const collections: any[] = [];
     for (let page = 1; page <= 10; page++) {
