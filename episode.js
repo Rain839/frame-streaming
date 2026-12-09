@@ -45,7 +45,7 @@ if(!activeSrc&&!isTesting){
     return;
   }
 }
-if(!activeSrc){status.hidden=true;host.innerHTML='<div class="unavailable-card"><h2>Watch episode</h2><p>The video for this episode will appear here when it is available.</p><a href="index.html#shows">Back to shows</a></div>';return}
+if(!activeSrc){status.hidden=true;host.innerHTML='<div class="unavailable-card"><h2>Episode video not added yet</h2><p>Video playback will appear here when an authorized source is added.</p><a href="index.html#shows">Back to shows</a></div>';return}
 provider=activeSrc.p;
 if(provider==="bunny"){const f=document.createElement("iframe");f.title="FRAME Episode "+n;f.src="https://player.mediadelivery.net/embed/"+activeSrc.library+"/"+activeSrc.id+"?autoplay=false&preload=true";f.allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.loading="eager";f.referrerPolicy="strict-origin-when-cross-origin";f.style.width="100%";f.style.height="100%";f.style.border="0";let frameLoaded=false;const fallback=()=>{status.innerHTML="The player is taking too long to load. <a href='"+f.src+"' target='_blank' rel='noopener'>Open video directly</a>";status.hidden=false};f.addEventListener("load",()=>{frameLoaded=true;status.hidden=true},{once:true});f.addEventListener("error",()=>{status.textContent="The embedded player could not load. Try opening the video directly.";status.hidden=false},{once:true});host.replaceChildren(f);$("watch-controls").hidden=true;msg("Connecting to video…");setTimeout(()=>{if(!frameLoaded)fallback()},12000);return}
 $("watch-controls").hidden=false;
