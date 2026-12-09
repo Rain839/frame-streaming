@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "eedb4c62e8382cf7d3df44524a8cfce75bd08953",
-  "generated_at": "2026-12-09T06:39:37.933Z",
+  "last_processed_sha": "31445e4e5de8cd76ce3a304ca66d858c7cbc37ea",
+  "generated_at": "2026-12-09T06:44:01.712Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1322,6 +1322,45 @@
         }
       ],
       "committed_at": "2026-12-09T14:39:10+08:00"
+    },
+    {
+      "source_sha": "31445e4e5de8cd76ce3a304ca66d858c7cbc37ea",
+      "title": "FRAME development bulletin",
+      "summary": "• admin area: Add Bunny sync progress indicator.\n• admin area: Style Bunny sync loading bar.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/2ec78e4c0a29db5cfa246237be5da4e442887b9c",
+      "files": [
+        "admin.css",
+        "admin.html",
+        "admin.js"
+      ],
+      "commits": [
+        {
+          "sha": "2ec78e4c0a29db5cfa246237be5da4e442887b9c",
+          "subject": "Add Bunny sync progress status",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2ec78e4c0a29db5cfa246237be5da4e442887b9c",
+          "files": [
+            "admin.js"
+          ]
+        },
+        {
+          "sha": "2f7d76bf8ebb897118c37115be32bb9f00fc4c2d",
+          "subject": "Add Bunny sync progress indicator",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2f7d76bf8ebb897118c37115be32bb9f00fc4c2d",
+          "files": [
+            "admin.html"
+          ]
+        },
+        {
+          "sha": "31445e4e5de8cd76ce3a304ca66d858c7cbc37ea",
+          "subject": "Style Bunny sync loading bar",
+          "url": "https://github.com/Rain839/frame-streaming/commit/31445e4e5de8cd76ce3a304ca66d858c7cbc37ea",
+          "files": [
+            "admin.css"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T14:43:18+08:00"
     }
   ]
 }
