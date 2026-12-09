@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "b08aa3cf89467bf895302e03d6fa376547e0d394",
-  "generated_at": "2026-12-09T06:11:31.442Z",
+  "last_processed_sha": "bea282978a72bee00ff7de51da670d0df7f7c033",
+  "generated_at": "2026-12-09T06:14:34.431Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1280,6 +1280,27 @@
         }
       ],
       "committed_at": "2026-12-09T14:11:03+08:00"
+    },
+    {
+      "source_sha": "bea282978a72bee00ff7de51da670d0df7f7c033",
+      "title": "FRAME development bulletin",
+      "summary": "• admin area: Refresh Bunny sync diagnostics script.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/bea282978a72bee00ff7de51da670d0df7f7c033",
+      "files": [
+        "admin.html"
+      ],
+      "commits": [
+        {
+          "sha": "bea282978a72bee00ff7de51da670d0df7f7c033",
+          "subject": "Refresh Bunny sync diagnostics script",
+          "url": "https://github.com/Rain839/frame-streaming/commit/bea282978a72bee00ff7de51da670d0df7f7c033",
+          "files": [
+            "admin.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T14:14:06+08:00"
     }
   ]
 }
