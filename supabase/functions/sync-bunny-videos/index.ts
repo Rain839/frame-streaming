@@ -24,7 +24,10 @@ function episodeNumber(title: string): number | null {
 
 async function bunnyGet(url: string, key: string) {
   const response = await fetch(url, { headers: { AccessKey: key, Accept: "application/json" } });
-  if (!response.ok) throw new Error(`Bunny API returned HTTP ${response.status}`);
+  if (!response.ok) {
+    const detail = (await response.text()).slice(0, 500);
+    throw new Error(`Bunny API returned HTTP ${response.status}: ${detail || "No response details"}`);
+  }
   return await response.json();
 }
 
@@ -32,10 +35,13 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
+  let stage = "starting";
   try {
+    stage = "checking sign-in";
     const authHeader = req.headers.get("Authorization") || "";
     if (!authHeader.startsWith("Bearer ")) return json({ error: "Sign in as an administrator first." }, 401);
 
+    stage = "checking server configuration";
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const publishableKeys = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
     const secretKeys = Deno.env.get("SUPABASE_SECRET_KEYS");
@@ -45,6 +51,7 @@ Deno.serve(async (req) => {
     const libraryId = Deno.env.get("BUNNY_STREAM_LIBRARY_ID") || "833327";
     if (!anonKey || !serviceKey || !bunnyKey) return json({ error: "Server secrets are not configured yet." }, 500);
 
+    stage = "verifying signed-in user";
     const userClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false },
@@ -54,6 +61,7 @@ Deno.serve(async (req) => {
 
     // Check the role with the same signed-in client used by the admin dashboard.
     // This avoids a service-key/schema mismatch hiding a role the user can already read.
+    stage = "checking administrator role";
     const { data: role, error: roleError } = await userClient.from("user_roles").select("role")
       .eq("user_id", userData.user.id).maybeSingle();
     if (roleError) {
@@ -64,6 +72,7 @@ Deno.serve(async (req) => {
 
     const adminClient = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
 
+    stage = "reading Bunny collections";
     const collections: any[] = [];
     for (let page = 1; page <= 10; page++) {
       const data = await bunnyGet(`https://video.bunnycdn.com/library/${libraryId}/collections?page=${page}&itemsPerPage=100`, bunnyKey);
@@ -89,6 +98,7 @@ Deno.serve(async (req) => {
 
       // Collection names should match the show's URL slug (e.g. "100 Days of Deception").
       // The normalized collection name becomes the show URL slug; keep collection names aligned with FRAME show titles.
+      stage = `reading Bunny videos in collection: ${collectionName}`;
       const videos: any[] = [];
       for (let page = 1; page <= 20; page++) {
         const url = `https://video.bunnycdn.com/library/${libraryId}/videos?page=${page}&itemsPerPage=100&collection=${encodeURIComponent(collectionId)}`;
@@ -109,6 +119,7 @@ Deno.serve(async (req) => {
         const videoId = String(video.guid || video.videoId || "");
         if (!videoId) continue;
 
+        stage = `checking database episode ${showSlug} / ${ep}`;
         const { data: existing } = await adminClient.from("bunny_synced_videos")
           .select("video_id").eq("show_slug", showSlug).eq("episode_number", ep).maybeSingle();
         if (existing) {
@@ -117,6 +128,7 @@ Deno.serve(async (req) => {
           continue;
         }
 
+        stage = `saving episode ${showSlug} / ${ep}`;
         const { error } = await adminClient.from("bunny_synced_videos").insert({
           show_slug: showSlug,
           episode_number: ep,
@@ -137,7 +149,12 @@ Deno.serve(async (req) => {
     return json({ success: true, added, alreadyPresent, unfinished, unrecognizedTitles,
       conflicts, collectionsChecked: collections.length, matchedCollections: matched });
   } catch (error) {
-    console.error("sync-bunny-videos:", error);
-    return json({ error: error instanceof Error ? error.message : "Sync failed." }, 500);
+    console.error("sync-bunny-videos stage:", stage, "error:", error);
+    const detail = error instanceof Error
+      ? error.message
+      : (error && typeof error === "object"
+        ? [error.message, error.details, error.hint, error.code].filter(Boolean).join(" | ")
+        : String(error));
+    return json({ error: detail || "Unknown error", stage }, 500);
   }
 });
