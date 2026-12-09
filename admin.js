@@ -160,6 +160,29 @@
   const next=updateRows.find(row=>row.status==="pending");
   if(next)openReview(next);
  }
+ async function syncBunnyVideos(){
+  const button=$("sync-bunny-videos"),message=$("bunny-sync-message"),results=$("bunny-sync-results");
+  button.disabled=true;button.textContent="Syncing…";message.textContent="Checking your Bunny collections and finished videos…";results.innerHTML="";
+  try{
+   const {data,error}=await sb.functions.invoke("sync-bunny-videos",{body:{}});
+   if(error)throw error;
+   if(data?.error)throw new Error(data.error);
+   const conflicts=Array.isArray(data.conflicts)?data.conflicts:[];
+   message.textContent="Sync complete. "+(data.added||0)+" new episode link(s) added; "+(data.alreadyPresent||0)+" already synced.";
+   const lines=[
+    "Collections checked: "+(data.collectionsChecked||0),
+    "Matched collections: "+((data.matchedCollections||[]).join(", ")||"None"),
+    "Videos still encoding: "+(data.unfinished||0),
+    "Titles without an episode number: "+(data.unrecognizedTitles||0)
+   ];
+   if(conflicts.length)lines.push("Episode conflicts (existing links kept): "+conflicts.join("; "));
+   results.innerHTML=lines.map(line=>'<p class="admin-empty">'+esc(line)+'</p>').join("");
+  }catch(error){
+   console.error("Bunny sync:",error);
+   message.textContent="Sync could not run: "+(error.message||"Check the Edge Function setup and try again.");
+  }finally{button.disabled=false;button.textContent="Sync Bunny Videos";}
+ }
+ $("sync-bunny-videos").addEventListener("click",syncBunnyVideos);
  $("refresh-admin").addEventListener("click",()=>loadAll());
  $("announcement-form").addEventListener("submit",async e=>{
   e.preventDefault();
