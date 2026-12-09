@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "d554dc4f7ac80c22aa808e471a9e23f79d8538c5",
-  "generated_at": "2026-12-09T07:47:34.630Z",
+  "last_processed_sha": "3d76267a08d829895d4cb49f5b2ca9b03a315bdb",
+  "generated_at": "2026-12-09T07:52:56.720Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1578,6 +1578,36 @@
         }
       ],
       "committed_at": "2026-12-09T15:47:06+08:00"
+    },
+    {
+      "source_sha": "3d76267a08d829895d4cb49f5b2ca9b03a315bdb",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Use Supabase client for main Bunny episode lookup.\n• catalog-episode.html: Make Supabase lookup part of main episode player.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/94f694d1a6e6699b6607f7c7fea26d92276021d6",
+      "files": [
+        "catalog-episode.html",
+        "episode.js"
+      ],
+      "commits": [
+        {
+          "sha": "94f694d1a6e6699b6607f7c7fea26d92276021d6",
+          "subject": "Use Supabase client for main Bunny episode lookup",
+          "url": "https://github.com/Rain839/frame-streaming/commit/94f694d1a6e6699b6607f7c7fea26d92276021d6",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "3d76267a08d829895d4cb49f5b2ca9b03a315bdb",
+          "subject": "Make Supabase lookup part of main episode player",
+          "url": "https://github.com/Rain839/frame-streaming/commit/3d76267a08d829895d4cb49f5b2ca9b03a315bdb",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T15:52:12+08:00"
     }
   ]
 }
