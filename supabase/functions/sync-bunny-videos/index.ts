@@ -76,11 +76,11 @@ Deno.serve(async (req) => {
     for (const collection of collections) {
       const collectionName = String(collection.name || "").trim();
       const collectionId = String(collection.guid || collection.id || "");
-      const showSlug = slugify(collectionName);
+      const rawSlug = slugify(collectionName);\n      const showSlug = rawSlug === "tiger-sniff-the-rose" ? "tigers-sniff-the-rose" : rawSlug;
       if (!collectionName || !collectionId || !showSlug) continue;
 
       // Collection names should match the show's URL slug (e.g. "100 Days of Deception").
-      // Unmatched collections are deliberately ignored instead of guessing.
+      // The normalized collection name becomes the show URL slug; keep collection names aligned with FRAME show titles.
       const videos: any[] = [];
       for (let page = 1; page <= 20; page++) {
         const url = `https://video.bunnycdn.com/library/${libraryId}/videos?page=${page}&itemsPerPage=100&collection=${encodeURIComponent(collectionId)}`;
