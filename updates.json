@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "a64fad500729fa40f7dcdfe4d6fa5223e7f27ff4",
-  "generated_at": "2026-12-09T14:05:40.833Z",
+  "last_processed_sha": "87585828faae4ebf216230366afa740c6d492546",
+  "generated_at": "2026-12-09T14:06:38.888Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1698,6 +1698,36 @@
         }
       ],
       "committed_at": "2026-12-09T22:04:57+08:00"
+    },
+    {
+      "source_sha": "87585828faae4ebf216230366afa740c6d492546",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Update unavailable episode placeholder text.\n• catalog-episode.html: Refresh episode player script cache.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/cbf3cf66b3477a7d12bb93d5b01c4f455d53db4f",
+      "files": [
+        "catalog-episode.html",
+        "episode.js"
+      ],
+      "commits": [
+        {
+          "sha": "cbf3cf66b3477a7d12bb93d5b01c4f455d53db4f",
+          "subject": "Update unavailable episode placeholder text",
+          "url": "https://github.com/Rain839/frame-streaming/commit/cbf3cf66b3477a7d12bb93d5b01c4f455d53db4f",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "87585828faae4ebf216230366afa740c6d492546",
+          "subject": "Refresh episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/87585828faae4ebf216230366afa740c6d492546",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T22:05:54+08:00"
     }
   ]
 }
