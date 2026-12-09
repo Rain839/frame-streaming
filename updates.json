@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "36ac45346c1df4553a806fd5d7205761c8a235a1",
-  "generated_at": "2026-12-09T14:11:06.335Z",
+  "last_processed_sha": "58c9e47238006a51119f3179ee7ae764ce23a008",
+  "generated_at": "2026-12-09T14:19:02.630Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1767,6 +1767,36 @@
         }
       ],
       "committed_at": "2026-12-09T22:10:24+08:00"
+    },
+    {
+      "source_sha": "58c9e47238006a51119f3179ee7ae764ce23a008",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Mark Tiger Sniff the Rose episodes 1-25 as available.\n• show and episode pages: Refresh Tiger show episode tile availability.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/9a0dfc71aec0ea3d55f15338dfe85bfa82303f3a",
+      "files": [
+        "show-page.js",
+        "show-tigers-sniff-the-rose.html"
+      ],
+      "commits": [
+        {
+          "sha": "9a0dfc71aec0ea3d55f15338dfe85bfa82303f3a",
+          "subject": "Mark Tiger Sniff the Rose episodes 1-25 as available",
+          "url": "https://github.com/Rain839/frame-streaming/commit/9a0dfc71aec0ea3d55f15338dfe85bfa82303f3a",
+          "files": [
+            "show-page.js"
+          ]
+        },
+        {
+          "sha": "58c9e47238006a51119f3179ee7ae764ce23a008",
+          "subject": "Refresh Tiger show episode tile availability",
+          "url": "https://github.com/Rain839/frame-streaming/commit/58c9e47238006a51119f3179ee7ae764ce23a008",
+          "files": [
+            "show-tigers-sniff-the-rose.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T22:18:18+08:00"
     }
   ]
 }
