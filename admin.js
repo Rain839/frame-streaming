@@ -179,7 +179,20 @@
    results.innerHTML=lines.map(line=>'<p class="admin-empty">'+esc(line)+'</p>').join("");
   }catch(error){
    console.error("Bunny sync:",error);
-   message.textContent="Sync could not run: "+(error.message||"Check the Edge Function setup and try again.");
+   let detail="";
+   if(error?.context){
+    try{
+     const response=typeof error.context.clone==="function"?error.context.clone():error.context;
+     const body=await response.json();
+     detail=body?.error||body?.message||(typeof body==="string"?body:JSON.stringify(body));
+    }catch(parseError){
+     try{
+      const response=typeof error.context.clone==="function"?error.context.clone():error.context;
+      detail=await response.text();
+     }catch(textError){}
+    }
+   }
+   message.textContent="Sync failed: "+(detail||error.message||"Check the Edge Function logs.");
   }finally{button.disabled=false;button.textContent="Sync Bunny Videos";}
  }
  $("sync-bunny-videos").addEventListener("click",syncBunnyVideos);
