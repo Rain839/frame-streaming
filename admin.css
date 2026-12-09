@@ -39,3 +39,13 @@ html[data-theme="light"] .admin-category.major{color:#795c2c;background:rgba(173
 /* Independent expand/collapse controls for admin dashboard lists. */
 .admin-list-toggle{display:block;margin:12px auto 0;padding:8px 15px;border:1px solid var(--glass-border);border-radius:999px;background:var(--soft-surface);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;}
 .admin-list-toggle:hover{border-color:rgba(125,160,145,.55);transform:translateY(-1px);}
+
+
+/* Bunny Stream sync progress indicator. */
+.bunny-sync-progress{margin:16px 0 10px;max-width:560px}
+.bunny-sync-track{height:7px;overflow:hidden;border-radius:999px;background:var(--soft-surface);border:1px solid var(--glass-border)}
+.bunny-sync-track span{display:block;width:38%;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(190,211,199,.45),rgba(226,239,231,.95),rgba(190,211,199,.45));animation:bunnySyncSweep 1.35s ease-in-out infinite}
+.bunny-sync-progress p{margin:9px 0 0;color:var(--muted-ink);font-size:11px;line-height:1.5}
+#bunny-sync-message{font-size:12px;line-height:1.6;color:var(--ink)}
+@keyframes bunnySyncSweep{from{transform:translateX(-110%)}to{transform:translateX(290%)}}
+@media(prefers-reduced-motion:reduce){.bunny-sync-track span{animation:none;width:100%;opacity:.65}}
