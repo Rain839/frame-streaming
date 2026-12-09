@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "ba42f50d39868bb8db7f5086ae73137d83dc3edb",
-  "generated_at": "2026-12-09T06:54:07.130Z",
+  "last_processed_sha": "d8353a55fc8b667ec4a3cd560ccffb9cb2b04320",
+  "generated_at": "2026-12-09T06:59:27.343Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1412,6 +1412,27 @@
         }
       ],
       "committed_at": "2026-12-09T14:53:38+08:00"
+    },
+    {
+      "source_sha": "d8353a55fc8b667ec4a3cd560ccffb9cb2b04320",
+      "title": "FRAME development bulletin",
+      "summary": "• catalog-episode.html: Add backup player loader for synced episodes.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/d8353a55fc8b667ec4a3cd560ccffb9cb2b04320",
+      "files": [
+        "catalog-episode.html"
+      ],
+      "commits": [
+        {
+          "sha": "d8353a55fc8b667ec4a3cd560ccffb9cb2b04320",
+          "subject": "Add backup player loader for synced episodes",
+          "url": "https://github.com/Rain839/frame-streaming/commit/d8353a55fc8b667ec4a3cd560ccffb9cb2b04320",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T14:58:58+08:00"
     }
   ]
 }
