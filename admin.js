@@ -171,7 +171,7 @@
    message.textContent="Sync complete. "+(data.added||0)+" new episode link(s) added; "+(data.alreadyPresent||0)+" already synced.";
    const lines=[
     "Collections checked: "+(data.collectionsChecked||0),
-    "Matched collections: "+((data.matchedCollections||[]).join(", ")||"None"),
+    "Collections with videos: "+((data.matchedCollections||[]).join(", ")||"None"),
     "Videos still encoding: "+(data.unfinished||0),
     "Titles without an episode number: "+(data.unrecognizedTitles||0)
    ];
