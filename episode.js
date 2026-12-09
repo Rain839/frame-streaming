@@ -12,10 +12,21 @@ const speedOptions=items=>{speed.replaceChildren();[...new Set((items||[1]).map(
 const playState=v=>{play.textContent=v?"Ⅱ Pause":"▶ Play"};
 async function start(){let activeSrc=src;
 if(!activeSrc&&!isTesting){
+  msg("Checking the synced episode link…");
   for(let attempt=0;attempt<40&&!window.frameSupabase;attempt++)await new Promise(resolve=>setTimeout(resolve,150));
-  if(window.frameSupabase){
-    const {data,error}=await window.frameSupabase.from("bunny_synced_videos").select("video_id,library_id").eq("show_slug",showSlug).eq("episode_number",n).maybeSingle();
-    if(!error&&data)activeSrc={p:"bunny",library:data.library_id,id:data.video_id};
+  if(!window.frameSupabase){msg("Could not connect to the episode database. Please refresh the page.");return}
+  let lookupTimer;
+  try{
+    const controller=new AbortController();
+    lookupTimer=setTimeout(()=>controller.abort(),15000);
+    const {data,error}=await window.frameSupabase.from("bunny_synced_videos").select("video_id,library_id").eq("show_slug",showSlug).eq("episode_number",n).maybeSingle().abortSignal(controller.signal);
+    clearTimeout(lookupTimer);
+    if(error)throw error;
+    if(data)activeSrc={p:"bunny",library:data.library_id,id:data.video_id};
+  }catch(error){
+    clearTimeout(lookupTimer);
+    msg(error?.name==="AbortError"?"The episode database took too long to respond. Please refresh and try again.":"Could not read the synced episode link: "+(error?.message||"Unknown database error"));
+    return;
   }
 }
 if(!activeSrc){status.hidden=true;host.innerHTML='<div class="unavailable-card"><h2>Episode video not added yet</h2><p>Video playback will appear here when an authorized source is added.</p><a href="index.html#shows">Back to shows</a></div>';return}
