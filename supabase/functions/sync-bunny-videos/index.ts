@@ -1,0 +1,135 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "https://rain839.github.io",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+
+const slugify = (value: string) =>
+  value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function episodeNumber(title: string): number | null {
+  const match = title.match(/\b(?:episode|ep|e)[\s._-]*0*(\d{1,3})\b/i)
+    || title.match(/^\s*0*(\d{1,3})\s*$/);
+  return match ? Number(match[1]) : null;
+}
+
+async function bunnyGet(url: string, key: string) {
+  const response = await fetch(url, { headers: { AccessKey: key, Accept: "application/json" } });
+  if (!response.ok) throw new Error(`Bunny API returned HTTP ${response.status}`);
+  return await response.json();
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  try {
+    const authHeader = req.headers.get("Authorization") || "";
+    if (!authHeader.startsWith("Bearer ")) return json({ error: "Sign in as an administrator first." }, 401);
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const publishableKeys = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
+    const secretKeys = Deno.env.get("SUPABASE_SECRET_KEYS");
+    const anonKey = publishableKeys ? JSON.parse(publishableKeys).default : Deno.env.get("SUPABASE_ANON_KEY");
+    const serviceKey = secretKeys ? JSON.parse(secretKeys).default : Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const bunnyKey = Deno.env.get("BUNNY_STREAM_API_KEY");
+    const libraryId = Deno.env.get("BUNNY_STREAM_LIBRARY_ID") || "833327";
+    if (!anonKey || !serviceKey || !bunnyKey) return json({ error: "Server secrets are not configured yet." }, 500);
+
+    const userClient = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false },
+    });
+    const { data: userData, error: userError } = await userClient.auth.getUser();
+    if (userError || !userData.user) return json({ error: "Your session could not be verified. Sign in again." }, 401);
+
+    const adminClient = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+    const { data: role } = await adminClient.from("user_roles").select("role")
+      .eq("user_id", userData.user.id).maybeSingle();
+    if (role?.role !== "admin") return json({ error: "Administrator access required." }, 403);
+
+    const collections: any[] = [];
+    for (let page = 1; page <= 10; page++) {
+      const data = await bunnyGet(`https://video.bunnycdn.com/library/${libraryId}/collections?page=${page}&itemsPerPage=100`, bunnyKey);
+      const items = Array.isArray(data) ? data : (data.items || []);
+      collections.push(...items);
+      if (items.length < 100) break;
+    }
+
+    let added = 0;
+    let alreadyPresent = 0;
+    let unmatchedCollections = 0;
+    let unfinished = 0;
+    let unrecognizedTitles = 0;
+    const conflicts: string[] = [];
+    const matched: string[] = [];
+
+    for (const collection of collections) {
+      const collectionName = String(collection.name || "").trim();
+      const collectionId = String(collection.guid || collection.id || "");
+      const showSlug = slugify(collectionName);
+      if (!collectionName || !collectionId || !showSlug) continue;
+
+      // Collection names should match the show's URL slug (e.g. "100 Days of Deception").
+      // Unmatched collections are deliberately ignored instead of guessing.
+      const videos: any[] = [];
+      for (let page = 1; page <= 20; page++) {
+        const url = `https://video.bunnycdn.com/library/${libraryId}/videos?page=${page}&itemsPerPage=100&collection=${encodeURIComponent(collectionId)}`;
+        const data = await bunnyGet(url, bunnyKey);
+        const items = Array.isArray(data) ? data : (data.items || []);
+        videos.push(...items);
+        if (items.length < 100) break;
+      }
+      if (!videos.length) { unmatchedCollections++; continue; }
+      matched.push(collectionName);
+
+      for (const video of videos) {
+        const title = String(video.title || "").trim();
+        const ep = episodeNumber(title);
+        if (!ep) { unrecognizedTitles++; continue; }
+        const progress = Number(video.encodeProgress ?? 0);
+        if (progress < 100) { unfinished++; continue; }
+        const videoId = String(video.guid || video.videoId || "");
+        if (!videoId) continue;
+
+        const { data: existing } = await adminClient.from("bunny_synced_videos")
+          .select("video_id").eq("show_slug", showSlug).eq("episode_number", ep).maybeSingle();
+        if (existing) {
+          if (existing.video_id === videoId) alreadyPresent++;
+          else conflicts.push(`${collectionName} · Episode ${ep} (kept existing link)`);
+          continue;
+        }
+
+        const { error } = await adminClient.from("bunny_synced_videos").insert({
+          show_slug: showSlug,
+          episode_number: ep,
+          video_id: videoId,
+          library_id: libraryId,
+          collection_id: collectionId,
+          collection_name: collectionName,
+          video_title: title,
+          encode_progress: progress,
+        });
+        if (error) {
+          if (error.code === "23505") alreadyPresent++;
+          else throw error;
+        } else added++;
+      }
+    }
+
+    return json({ success: true, added, alreadyPresent, unfinished, unrecognizedTitles,
+      conflicts, collectionsChecked: collections.length, matchedCollections: matched });
+  } catch (error) {
+    console.error("sync-bunny-videos:", error);
+    return json({ error: error instanceof Error ? error.message : "Sync failed." }, 500);
+  }
+});
