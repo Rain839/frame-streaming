@@ -173,3 +173,10 @@ html[data-theme="light"] .discussion-date{color:#718078}
 .discussion-reply-form .discussion-upload-label{font-size:10px;padding:7px 9px}
 .discussion-reply-form .discussion-file-hint{font-size:9px}
 @media(max-width:600px){.discussion-delete-btn{padding:5px 7px;font-size:9px}.discussion-reply .discussion-media-image{max-height:220px}}
+
+
+/* Small playback note shown at the bottom of every episode */
+.player-loading-note{display:flex;align-items:center;gap:12px;margin:22px 0 8px;padding:12px 15px;border:1px solid var(--glass-border);border-radius:13px;background:var(--glass-bg,rgba(255,255,255,.045));color:var(--muted-ink)}
+.player-loading-badge{flex:0 0 auto;padding:5px 8px;border:1px solid var(--glass-border);border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--ink);white-space:nowrap}
+.player-loading-note p{margin:0;font-size:11px;line-height:1.5}
+@media(max-width:480px){.player-loading-note{align-items:flex-start;gap:9px;padding:11px}.player-loading-note p{font-size:10px}}
