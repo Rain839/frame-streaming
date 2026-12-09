@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "860a30180425e2d02b1b77e81e6d2988e49ff4d9",
-  "generated_at": "2026-12-08T13:39:46.647Z",
+  "last_processed_sha": "c4cc12d2f4fa4f398c0effbc829f50cbac2c6b89",
+  "generated_at": "2026-12-09T03:40:28.093Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -978,6 +978,287 @@
         }
       ],
       "committed_at": "2026-12-08T21:39:09+08:00"
+    },
+    {
+      "source_sha": "c4cc12d2f4fa4f398c0effbc829f50cbac2c6b89",
+      "title": "FRAME development bulletin",
+      "summary": "• admin area: Clarify Bunny sync collection results.\n• admin area: Refresh Bunny sync admin script.",
+      "category": "major",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/93137b46ef6f3ad11cedcdbf7fa76b6f7e640b3b",
+      "files": [
+        "admin.html",
+        "admin.js",
+        "catalog-episode.html",
+        "episode-01.html",
+        "episode-02.html",
+        "episode-03.html",
+        "episode-04.html",
+        "episode-05.html",
+        "episode-06.html",
+        "episode-07.html",
+        "episode-08.html",
+        "episode-09.html",
+        "episode-10.html",
+        "episode-11.html",
+        "episode-12.html",
+        "episode-13.html",
+        "episode-14.html",
+        "episode-15.html",
+        "episode-16.html",
+        "episode-17.html",
+        "episode-18.html",
+        "episode-19.html",
+        "episode-20.html",
+        "episode-21.html",
+        "episode-22.html",
+        "episode-23.html",
+        "episode-24.html",
+        "episode.js",
+        "supabase/migrations/20261209_bunny_video_sync.sql"
+      ],
+      "commits": [
+        {
+          "sha": "121ce3fb0b71ba4ab994d8a3c59c70fd6f1a1ac2",
+          "subject": "Add Bunny video sync panel to admin dashboard",
+          "url": "https://github.com/Rain839/frame-streaming/commit/121ce3fb0b71ba4ab994d8a3c59c70fd6f1a1ac2",
+          "files": [
+            "admin.html"
+          ]
+        },
+        {
+          "sha": "e9b329c746e24bb1f429d8d34f5e44b9d8f1c228",
+          "subject": "Connect admin dashboard to Bunny sync function",
+          "url": "https://github.com/Rain839/frame-streaming/commit/e9b329c746e24bb1f429d8d34f5e44b9d8f1c228",
+          "files": [
+            "admin.js"
+          ]
+        },
+        {
+          "sha": "88bd1fd6f44685c112c17730efc9ab1faf0afb52",
+          "subject": "Load newly synced Bunny episode sources from Supabase",
+          "url": "https://github.com/Rain839/frame-streaming/commit/88bd1fd6f44685c112c17730efc9ab1faf0afb52",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "faf4ebdd7c60df4e8a8b4976d69ceeb92ffd1ad0",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/faf4ebdd7c60df4e8a8b4976d69ceeb92ffd1ad0",
+          "files": [
+            "catalog-episode.html"
+          ]
+        },
+        {
+          "sha": "0a59a010b32ddd33a10019a3446a0019d7c9253e",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/0a59a010b32ddd33a10019a3446a0019d7c9253e",
+          "files": [
+            "episode-01.html"
+          ]
+        },
+        {
+          "sha": "35e9fdc2ad86379723b7e909657abb82f3405be0",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/35e9fdc2ad86379723b7e909657abb82f3405be0",
+          "files": [
+            "episode-02.html"
+          ]
+        },
+        {
+          "sha": "c6ce304ca5a5b4b164881b613c973e6a6bd1c8b3",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c6ce304ca5a5b4b164881b613c973e6a6bd1c8b3",
+          "files": [
+            "episode-03.html"
+          ]
+        },
+        {
+          "sha": "65f04f16ff88af0da74dcfeff1e59699c853f087",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/65f04f16ff88af0da74dcfeff1e59699c853f087",
+          "files": [
+            "episode-04.html"
+          ]
+        },
+        {
+          "sha": "c368a548522b00cf44895011974c9c9c4b09c76d",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c368a548522b00cf44895011974c9c9c4b09c76d",
+          "files": [
+            "episode-05.html"
+          ]
+        },
+        {
+          "sha": "e06e60393ebd9315280a757c72495725a275837b",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/e06e60393ebd9315280a757c72495725a275837b",
+          "files": [
+            "episode-06.html"
+          ]
+        },
+        {
+          "sha": "2a0f6d6bee645cfad4e615c4aba90b0c4247f5cc",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2a0f6d6bee645cfad4e615c4aba90b0c4247f5cc",
+          "files": [
+            "episode-07.html"
+          ]
+        },
+        {
+          "sha": "43fb6934a713c6cb8bf447d9e326f1bb114f45fb",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/43fb6934a713c6cb8bf447d9e326f1bb114f45fb",
+          "files": [
+            "episode-08.html"
+          ]
+        },
+        {
+          "sha": "9680e13e41552077c1e016dc546f941236f3b434",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/9680e13e41552077c1e016dc546f941236f3b434",
+          "files": [
+            "episode-09.html"
+          ]
+        },
+        {
+          "sha": "b0da2e153fa7ab8c4e0ecf7d38149f53012a57be",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b0da2e153fa7ab8c4e0ecf7d38149f53012a57be",
+          "files": [
+            "episode-10.html"
+          ]
+        },
+        {
+          "sha": "764a8c1ff70d51edad2637b5f45d3e51b679583c",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/764a8c1ff70d51edad2637b5f45d3e51b679583c",
+          "files": [
+            "episode-11.html"
+          ]
+        },
+        {
+          "sha": "d75c544a7469d54821bc5102eacedab63facacb5",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/d75c544a7469d54821bc5102eacedab63facacb5",
+          "files": [
+            "episode-12.html"
+          ]
+        },
+        {
+          "sha": "0e4834acc1351e3b105f62999c4ec1081511c3d7",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/0e4834acc1351e3b105f62999c4ec1081511c3d7",
+          "files": [
+            "episode-13.html"
+          ]
+        },
+        {
+          "sha": "026b0b58b7cb169651303c2c5b737b6957973715",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/026b0b58b7cb169651303c2c5b737b6957973715",
+          "files": [
+            "episode-14.html"
+          ]
+        },
+        {
+          "sha": "781df7b4bbf72990c6d0cf0ec6c16a25d4678e20",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/781df7b4bbf72990c6d0cf0ec6c16a25d4678e20",
+          "files": [
+            "episode-15.html"
+          ]
+        },
+        {
+          "sha": "4edc57ca7c0b6f1e8f88ab4e464a86372e274fd0",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/4edc57ca7c0b6f1e8f88ab4e464a86372e274fd0",
+          "files": [
+            "episode-16.html"
+          ]
+        },
+        {
+          "sha": "e17fd5d3a12460d373e46623f80340f45cd83e6c",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/e17fd5d3a12460d373e46623f80340f45cd83e6c",
+          "files": [
+            "episode-17.html"
+          ]
+        },
+        {
+          "sha": "8a223a0ec36fa95d05a962f4bf76a36121a25342",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8a223a0ec36fa95d05a962f4bf76a36121a25342",
+          "files": [
+            "episode-18.html"
+          ]
+        },
+        {
+          "sha": "4e7442f689fb87294a7f694fab135ed3e08b3ade",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/4e7442f689fb87294a7f694fab135ed3e08b3ade",
+          "files": [
+            "episode-19.html"
+          ]
+        },
+        {
+          "sha": "5a9a6024d70d3a2fd409c67f7b85b33e9e2bdcbc",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/5a9a6024d70d3a2fd409c67f7b85b33e9e2bdcbc",
+          "files": [
+            "episode-20.html"
+          ]
+        },
+        {
+          "sha": "b86b62848c31669b1001c7a5cf1b759bc9fc3fd8",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b86b62848c31669b1001c7a5cf1b759bc9fc3fd8",
+          "files": [
+            "episode-21.html"
+          ]
+        },
+        {
+          "sha": "5af0279f122b014973e9875ca4166dac13f11934",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/5af0279f122b014973e9875ca4166dac13f11934",
+          "files": [
+            "episode-22.html"
+          ]
+        },
+        {
+          "sha": "8a2eff448cd459cff91c3c5377d11391639b9528",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/8a2eff448cd459cff91c3c5377d11391639b9528",
+          "files": [
+            "episode-23.html"
+          ]
+        },
+        {
+          "sha": "368cfd06b3d068f4c58270fa9f91160534b17773",
+          "subject": "Refresh dynamic Bunny source loader",
+          "url": "https://github.com/Rain839/frame-streaming/commit/368cfd06b3d068f4c58270fa9f91160534b17773",
+          "files": [
+            "episode-24.html"
+          ]
+        },
+        {
+          "sha": "f78a5a6d5ad17de209d430ec5862f72b58b54b4b",
+          "subject": "Clarify Bunny sync collection results",
+          "url": "https://github.com/Rain839/frame-streaming/commit/f78a5a6d5ad17de209d430ec5862f72b58b54b4b",
+          "files": [
+            "admin.js"
+          ]
+        },
+        {
+          "sha": "c4cc12d2f4fa4f398c0effbc829f50cbac2c6b89",
+          "subject": "Refresh Bunny sync admin script",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c4cc12d2f4fa4f398c0effbc829f50cbac2c6b89",
+          "files": [
+            "admin.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T11:37:37+08:00"
     }
   ]
 }
