@@ -162,12 +162,26 @@
  }
  async function syncBunnyVideos(){
   const button=$("sync-bunny-videos"),message=$("bunny-sync-message"),results=$("bunny-sync-results");
-  button.disabled=true;button.textContent="Syncing…";message.textContent="Checking your Bunny collections and finished videos…";results.innerHTML="";
+  const progress=$("bunny-sync-progress"),phase=$("bunny-sync-phase"),bar=$("bunny-sync-bar");
+  const phases=[
+   "Connecting to the secure sync service…",
+   "Checking Bunny collections and finished videos…",
+   "Matching episode titles and saving links…"
+  ];
+  let phaseIndex=0;
+  button.disabled=true;button.textContent="Syncing…";message.textContent="";results.innerHTML="";
+  progress.hidden=false;phase.textContent=phases[0];bar.setAttribute("aria-valuetext",phases[0]);
+  const phaseTimer=setInterval(()=>{
+   phaseIndex=Math.min(phaseIndex+1,phases.length-1);
+   phase.textContent=phases[phaseIndex];
+   bar.setAttribute("aria-valuetext",phases[phaseIndex]);
+  },3500);
   try{
    const {data,error}=await sb.functions.invoke("sync-bunny-videos",{body:{}});
    if(error)throw error;
    if(data?.error)throw new Error(data.error);
    const conflicts=Array.isArray(data.conflicts)?data.conflicts:[];
+   phase.textContent="Sync finished successfully.";
    message.textContent="Sync complete. "+(data.added||0)+" new episode link(s) added; "+(data.alreadyPresent||0)+" already synced.";
    const lines=[
     "Collections checked: "+(data.collectionsChecked||0),
@@ -192,8 +206,13 @@
      }catch(textError){}
     }
    }
+   phase.textContent="Sync stopped — check the error message below.";
    message.textContent="Sync failed: "+(detail||error.message||"Check the Edge Function logs.");
-  }finally{button.disabled=false;button.textContent="Sync Bunny Videos";}
+  }finally{
+   clearInterval(phaseTimer);
+   button.disabled=false;button.textContent="Sync Bunny Videos";
+   progress.hidden=true;
+  }
  }
  $("sync-bunny-videos").addEventListener("click",syncBunnyVideos);
  $("refresh-admin").addEventListener("click",()=>loadAll());
