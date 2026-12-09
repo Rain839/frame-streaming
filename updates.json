@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "ed8a30fc6bc700c8cc5c723f9a602f429cd23e56",
-  "generated_at": "2026-12-09T06:48:06.564Z",
+  "last_processed_sha": "ba42f50d39868bb8db7f5086ae73137d83dc3edb",
+  "generated_at": "2026-12-09T06:54:07.130Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1382,6 +1382,36 @@
         }
       ],
       "committed_at": "2026-12-09T14:47:39+08:00"
+    },
+    {
+      "source_sha": "ba42f50d39868bb8db7f5086ae73137d83dc3edb",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Show database lookup errors for synced episodes.\n• catalog-episode.html: Refresh catalog episode player script.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/89fe1a996fb24c925768dc02d3b4cb2ae7cf9900",
+      "files": [
+        "catalog-episode.html",
+        "episode.js"
+      ],
+      "commits": [
+        {
+          "sha": "89fe1a996fb24c925768dc02d3b4cb2ae7cf9900",
+          "subject": "Show database lookup errors for synced episodes",
+          "url": "https://github.com/Rain839/frame-streaming/commit/89fe1a996fb24c925768dc02d3b4cb2ae7cf9900",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "ba42f50d39868bb8db7f5086ae73137d83dc3edb",
+          "subject": "Refresh catalog episode player script",
+          "url": "https://github.com/Rain839/frame-streaming/commit/ba42f50d39868bb8db7f5086ae73137d83dc3edb",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T14:53:38+08:00"
     }
   ]
 }
