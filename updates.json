@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "20e5591ba28801a92844bab71a1e76cbb4e9b38c",
-  "generated_at": "2026-12-09T07:07:51.979Z",
+  "last_processed_sha": "fbbdb5e37c76d89f823b66973f3421a2e05bc977",
+  "generated_at": "2026-12-09T07:13:42.092Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1463,6 +1463,44 @@
         }
       ],
       "committed_at": "2026-12-09T15:07:12+08:00"
+    },
+    {
+      "source_sha": "fbbdb5e37c76d89f823b66973f3421a2e05bc977",
+      "title": "FRAME development bulletin",
+      "summary": "• website's look and feel: Style episode playback loading note.\n• catalog-episode.html: Refresh episode stylesheet cache for playback note.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/72ba1fcef0454a2adbacc1fee768a4d3603bb32c",
+      "files": [
+        "catalog-episode.html",
+        "episode.css"
+      ],
+      "commits": [
+        {
+          "sha": "72ba1fcef0454a2adbacc1fee768a4d3603bb32c",
+          "subject": "Add playback loading note to episode pages",
+          "url": "https://github.com/Rain839/frame-streaming/commit/72ba1fcef0454a2adbacc1fee768a4d3603bb32c",
+          "files": [
+            "catalog-episode.html"
+          ]
+        },
+        {
+          "sha": "0b4a381e4383ec301c1fc57bd15dab56f2c5b8a4",
+          "subject": "Style episode playback loading note",
+          "url": "https://github.com/Rain839/frame-streaming/commit/0b4a381e4383ec301c1fc57bd15dab56f2c5b8a4",
+          "files": [
+            "episode.css"
+          ]
+        },
+        {
+          "sha": "fbbdb5e37c76d89f823b66973f3421a2e05bc977",
+          "subject": "Refresh episode stylesheet cache for playback note",
+          "url": "https://github.com/Rain839/frame-streaming/commit/fbbdb5e37c76d89f823b66973f3421a2e05bc977",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T15:13:11+08:00"
     }
   ]
 }
