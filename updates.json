@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "87585828faae4ebf216230366afa740c6d492546",
-  "generated_at": "2026-12-09T14:06:38.888Z",
+  "last_processed_sha": "36ac45346c1df4553a806fd5d7205761c8a235a1",
+  "generated_at": "2026-12-09T14:11:06.335Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1728,6 +1728,45 @@
         }
       ],
       "committed_at": "2026-12-09T22:05:54+08:00"
+    },
+    {
+      "source_sha": "36ac45346c1df4553a806fd5d7205761c8a235a1",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Restore episode unavailable message.\n• catalog-episode.html: Refresh fallback player script cache.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/6911a729630868da5e1d57bb4bf1622631ccf5ab",
+      "files": [
+        "catalog-episode.html",
+        "episode.js",
+        "player-fallback.js"
+      ],
+      "commits": [
+        {
+          "sha": "6911a729630868da5e1d57bb4bf1622631ccf5ab",
+          "subject": "Add Tiger episodes 6-25 to player fallback",
+          "url": "https://github.com/Rain839/frame-streaming/commit/6911a729630868da5e1d57bb4bf1622631ccf5ab",
+          "files": [
+            "player-fallback.js"
+          ]
+        },
+        {
+          "sha": "24e2934598ae47f2e9d3ca1ffefb4363b8461fb0",
+          "subject": "Restore episode unavailable message",
+          "url": "https://github.com/Rain839/frame-streaming/commit/24e2934598ae47f2e9d3ca1ffefb4363b8461fb0",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "36ac45346c1df4553a806fd5d7205761c8a235a1",
+          "subject": "Refresh fallback player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/36ac45346c1df4553a806fd5d7205761c8a235a1",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T22:10:24+08:00"
     }
   ]
 }
