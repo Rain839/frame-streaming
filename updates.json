@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "3d76267a08d829895d4cb49f5b2ca9b03a315bdb",
-  "generated_at": "2026-12-09T07:52:56.720Z",
+  "last_processed_sha": "2901e4c827ad90dbac55fd8db3a4984ede181f53",
+  "generated_at": "2026-12-09T08:01:57.430Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1608,6 +1608,36 @@
         }
       ],
       "committed_at": "2026-12-09T15:52:12+08:00"
+    },
+    {
+      "source_sha": "2901e4c827ad90dbac55fd8db3a4984ede181f53",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Add direct Bunny sources for Tiger Sniff the Rose episodes 6–15.\n• catalog-episode.html: Refresh episode player script cache after adding Tiger sources.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/f18079bba38504100bf6591d9202d1a351f6cb8f",
+      "files": [
+        "catalog-episode.html",
+        "episode.js"
+      ],
+      "commits": [
+        {
+          "sha": "f18079bba38504100bf6591d9202d1a351f6cb8f",
+          "subject": "Add direct Bunny sources for Tiger Sniff the Rose episodes 6–15",
+          "url": "https://github.com/Rain839/frame-streaming/commit/f18079bba38504100bf6591d9202d1a351f6cb8f",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "2901e4c827ad90dbac55fd8db3a4984ede181f53",
+          "subject": "Refresh episode player script cache after adding Tiger sources",
+          "url": "https://github.com/Rain839/frame-streaming/commit/2901e4c827ad90dbac55fd8db3a4984ede181f53",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T16:01:15+08:00"
     }
   ]
 }
