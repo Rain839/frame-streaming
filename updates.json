@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "3ae51450e8ab349d9e7aa24e035bf2673734db28",
-  "generated_at": "2026-12-09T08:07:36.464Z",
+  "last_processed_sha": "a64fad500729fa40f7dcdfe4d6fa5223e7f27ff4",
+  "generated_at": "2026-12-09T14:05:40.833Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1668,6 +1668,36 @@
         }
       ],
       "committed_at": "2026-12-09T16:06:47+08:00"
+    },
+    {
+      "source_sha": "a64fad500729fa40f7dcdfe4d6fa5223e7f27ff4",
+      "title": "FRAME development bulletin",
+      "summary": "• show and episode pages: Add Tiger Sniff the Rose episodes 16–25.\n• catalog-episode.html: Refresh catalog episode player script cache.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/9af50fbfc543b81b5c042ba81b45debee9001552",
+      "files": [
+        "catalog-episode.html",
+        "episode.js"
+      ],
+      "commits": [
+        {
+          "sha": "9af50fbfc543b81b5c042ba81b45debee9001552",
+          "subject": "Add Tiger Sniff the Rose episodes 16–25",
+          "url": "https://github.com/Rain839/frame-streaming/commit/9af50fbfc543b81b5c042ba81b45debee9001552",
+          "files": [
+            "episode.js"
+          ]
+        },
+        {
+          "sha": "a64fad500729fa40f7dcdfe4d6fa5223e7f27ff4",
+          "subject": "Refresh catalog episode player script cache",
+          "url": "https://github.com/Rain839/frame-streaming/commit/a64fad500729fa40f7dcdfe4d6fa5223e7f27ff4",
+          "files": [
+            "catalog-episode.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-09T22:04:57+08:00"
     }
   ]
 }
