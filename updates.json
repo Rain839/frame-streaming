@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "last_processed_sha": "58c9e47238006a51119f3179ee7ae764ce23a008",
-  "generated_at": "2026-12-09T14:19:02.630Z",
+  "last_processed_sha": "c74143cecac44d95b9d5bc67868317ec1c0639cf",
+  "generated_at": "2026-12-10T02:23:07.718Z",
   "updates": [
     {
       "source_sha": "1c5b064c4387283c551cd2604d85870c80d4a665",
@@ -1797,6 +1797,45 @@
         }
       ],
       "committed_at": "2026-12-09T22:18:18+08:00"
+    },
+    {
+      "source_sha": "c74143cecac44d95b9d5bc67868317ec1c0639cf",
+      "title": "FRAME development bulletin",
+      "summary": "• homepage: Refresh announcement popup script.\n• announcements.html: Refresh announcement popup script.",
+      "category": "minor",
+      "commit_url": "https://github.com/Rain839/frame-streaming/commit/b5caaba84c8b666f5f382aad5741016d6408009e",
+      "files": [
+        "announcement-feed.js",
+        "announcements.html",
+        "index.html"
+      ],
+      "commits": [
+        {
+          "sha": "b5caaba84c8b666f5f382aad5741016d6408009e",
+          "subject": "Show only the latest announcement popup",
+          "url": "https://github.com/Rain839/frame-streaming/commit/b5caaba84c8b666f5f382aad5741016d6408009e",
+          "files": [
+            "announcement-feed.js"
+          ]
+        },
+        {
+          "sha": "80cb7eaedd7f2f61d54198ae667c5ec769b98061",
+          "subject": "Refresh announcement popup script",
+          "url": "https://github.com/Rain839/frame-streaming/commit/80cb7eaedd7f2f61d54198ae667c5ec769b98061",
+          "files": [
+            "index.html"
+          ]
+        },
+        {
+          "sha": "c74143cecac44d95b9d5bc67868317ec1c0639cf",
+          "subject": "Refresh announcement popup script",
+          "url": "https://github.com/Rain839/frame-streaming/commit/c74143cecac44d95b9d5bc67868317ec1c0639cf",
+          "files": [
+            "announcements.html"
+          ]
+        }
+      ],
+      "committed_at": "2026-12-10T10:22:37+08:00"
     }
   ]
 }
