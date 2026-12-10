@@ -73,7 +73,10 @@
    }
    if(isAdmin)return;
    const seen=seenIds();
-   popupQueue=rows.filter(item=>!seen.includes(item.id)).slice().sort((a,b)=>new Date(a.published_at||a.created_at)-new Date(b.published_at||b.created_at));
+   // Show only the newest published update. Older unseen updates stay in the archive
+   // and are never queued as popups.
+   const latest=rows[0];
+   popupQueue=latest&&!seen.includes(latest.id)?[latest]:[];
    showNextPopup();
   }catch(error){
    console.warn("FRAME announcement popup skipped; published announcements remain visible:",error);
